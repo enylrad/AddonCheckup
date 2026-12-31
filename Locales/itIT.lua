@@ -107,6 +107,11 @@ ns.Locales.itIT = {
     FOUND_LATENCY_SLOW = "La rete era lenta: %s",
     FOUND_LATENCY_HELP = "Il momento peggiore è stato di %s.",
     FOUND_NOTHING = "Non c'è nulla da dire di questo momento.",
+    FOUND_SEE = "Vedi",
+
+    FREEZE_TITLE = "A %s il gioco si è fermato per %s",
+    FREEZE_GAME = "Il gioco stesso",
+    FREEZE_OTHERS = "Altri addon",
 
     COLUMN_WHEN = "Quando",
     COLUMN_WHERE = "Dove",

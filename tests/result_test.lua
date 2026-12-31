@@ -89,6 +89,16 @@ test("each moment has its own numbers, and what is not known of it is not told",
     HasAll({ "0", "18%" })
 end)
 
+test("a freeze tells who took each part of it, and there is a way back", function()
+    OpenPlace(CreatePlace())
+    screen.click("See")
+    HasAll({ "At 00:20 the game stopped for 0.20 s", "Out of combat" })
+    HasAll({ "The game itself", "190 ms", "OgreMath", "8 ms", "Other addons", "2 ms" })
+    equal(screen.has("The network was fine: 46 ms"), false)
+    screen.click("Back")
+    equal({ screen.has("The network was fine: 46 ms"), screen.has("190 ms") }, { true, false })
+end)
+
 test("when there were more freezes than the ones kept, it says that they are the longest", function()
     local place = CreatePlace()
     place.freezeCount = 70
