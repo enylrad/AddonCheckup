@@ -5,13 +5,16 @@
 ------------------------------------------------------------------------------]]
 
 local _, ns = ...
-local Database, Freeze, L, Report, Window = ns.Database, ns.Freeze, ns.L, ns.Report, ns.Window
+local Database, Freeze, History, L, Report, Window = ns.Database, ns.Freeze, ns.History, ns.L, ns.Report, ns.Window
 
 local isAsked = false -- whether the player typed the command before the measure was over
 local waiting -- the frame that hears the end of the combat, once it has been needed
 
 local function Open()
-    Window:Show(Report:Build())
+    local summary = Report:Build()
+    Report:CountMemory(summary)
+    History:Score(summary)
+    Window:Show(summary)
 end
 
 --- Opens the window now, or when the combat ends.

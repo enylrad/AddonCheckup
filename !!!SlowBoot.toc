@@ -36,6 +36,7 @@ Core\History.lua
 
 UI\Theme.lua
 UI\Format.lua
+UI\List.lua
 UI\Window.lua
 
 SlowBoot.lua

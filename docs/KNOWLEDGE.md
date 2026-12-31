@@ -44,4 +44,5 @@ to try something.** The other addons of the owner have a file like this one.
 
 | Fact | Proof | How it was tried | Not covered |
 | --- | --- | --- | --- |
-| Both games have the same pieces for a window: `DefaultPanelTemplate`, `UICheckButtonTemplate` and `UIPanelCloseButtonNoScripts` | `Read` | `Blizzard_SharedXML` | How they look |
+| Both games have the same pieces for a window: `DefaultPanelTemplate`, `InsetFrameTemplate`, `UIPanelButtonTemplate`, `UICheckButtonTemplate`, `UIPanelCloseButtonNoScripts` and `MinimalScrollBar` | `Read` | `Blizzard_SharedXML` | How they look |
+| `WowScrollBoxList` can have lines of several heights, with `SetElementExtentCalculator` and `SetElementFactory`. It only makes the lines that are seen, and uses them again | `Read` | `ScrollBoxListView.lua` and `ScrollBoxLinearView.lua`, the same in both games | |

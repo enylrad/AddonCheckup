@@ -1,16 +1,16 @@
 --[[----------------------------------------------------------------------------
     SlowBoot - Window
-    How long the game was frozen, and whose fault it was.
+    How long the game was frozen, whose fault it was, and the list of the addons.
     It is created the first time that it is shown.
 ------------------------------------------------------------------------------]]
 
 local _, ns = ...
-local Database, Format, L, Theme = ns.Database, ns.Format, ns.L, ns.Theme
+local Database, Format, L, List, Theme = ns.Database, ns.Format, ns.L, ns.List, ns.Theme
 
 local FRAME_NAME = "SlowBootWindow" -- the game needs one to close it with Escape
-local WIDTH, HEIGHT = 600, 130
+local WIDTH, HEIGHT = 600, 420
 local MARGIN = 14
-local TITLE_TOP, BAR_TOP, KEY_TOP = 34, 60, 80 -- from the top of the window
+local TITLE_TOP, BAR_TOP, KEY_TOP, LIST_TOP = 34, 60, 80, 98 -- from the top of the window
 local BAR_HEIGHT = 14
 local FOOT_HEIGHT = 34
 local KEY_SIZE, KEY_GAP, KEY_TEXT_GAP = 8, 14, 4
@@ -100,6 +100,11 @@ local function Create()
     AddPart(Theme.OTHER_ADDONS)
     AddPart(Theme.THE_GAME)
     AddFoot()
+
+    local inset = CreateFrame("Frame", nil, window, Theme.INSET)
+    inset:SetPoint("TOPLEFT", MARGIN, -LIST_TOP)
+    inset:SetPoint("BOTTOMRIGHT", -MARGIN, FOOT_HEIGHT)
+    List:Create(inset)
 end
 
 --- Shows a part as long as its milliseconds, with its text, or nothing if it is too small.
@@ -121,7 +126,7 @@ local function GetWorst(summary)
     return worst
 end
 
---- @param summary table of Report:Build
+--- @param summary table of Report:Build, with its memory and its scores
 function Window:Show(summary)
     if not window then
         Create()
@@ -140,6 +145,7 @@ function Window:Show(summary)
     window.check:SetChecked(Database:IsWarningOn())
     window.own:SetText(L.WINDOW_OWN:format(Format:Milliseconds(summary.own)))
     window:Show()
+    List:Show(summary)
 end
 
 --- @return boolean isHidden whether there was a window to hide

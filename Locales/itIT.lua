@@ -9,6 +9,32 @@ ns.Locales.itIT = {
     PART_OTHERS = "Altri addon %s",
     PART_GAME = "Il gioco stesso %s",
 
+    COLUMN_SCORE = "Voto",
+    COLUMN_NAME = "Addon",
+    COLUMN_FREEZE = "Blocchi",
+    COLUMN_LOAD = "Carica",
+    COLUMN_MEMORY = "Memoria",
+    COLUMN_HISTORY = "Ultimi",
+
+    HELP_SCORE = "Da 0 a 100, in base a quanto l'addon blocca di solito il gioco all'accesso.",
+    HELP_GRADES = "Verde: si nota appena. Arancione: fino a un secondo. Rosso: più di un secondo.",
+    HELP_FREEZE = "Per quanto ha bloccato il gioco, finita la schermata di caricamento.",
+    HELP_LOAD = "Quanto hanno impiegato i suoi file a caricarsi, dietro la schermata di caricamento.",
+    HELP_MEMORY = "La memoria che usa adesso.",
+    HELP_HISTORY = "Gli ultimi accessi, il più recente a destra.",
+    HELP_PATTERN = "Sempre rosso: succede sempre. Uno solo: è stato solo quella volta. Un /reload non conta.",
+
+    ROW_WORST = "Il suo blocco più lungo: %s",
+    ROW_USUAL = "Di solito, negli ultimi accessi: %s",
+    ROW_SHARED = "Il lavoro di una libreria condivisa da più addon viene contato in uno solo di essi.",
+
+    SKIP_QUESTION = "Ignorare questo addon nel controllo?",
+    SKIP_YES = "Ignora",
+    SKIP_NO = "Continua ad avvisare",
+    SKIP_NAME = "%s (ignorato)",
+    SKIP_NOTE = "Non è un motivo per avvisare.",
+    SKIP_UNDO = "Avvisa di nuovo",
+
     OPTION_WARN = "Avvisami all'accesso se il gioco si è bloccato",
 
     COMMAND_MEASURING = "SlowBoot sta ancora misurando. La finestra si aprirà alla fine.",
@@ -18,4 +44,5 @@ ns.Locales.itIT = {
     DECIMAL_SEPARATOR = ",",
     UNIT_SECONDS = "%s s",
     UNIT_MILLISECONDS = "%s ms",
+    UNIT_MEGABYTES = "%s MB",
 }

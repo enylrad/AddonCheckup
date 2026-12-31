@@ -9,6 +9,32 @@ ns.Locales.ptBR = {
     PART_OTHERS = "Outros addons %s",
     PART_GAME = "O próprio jogo %s",
 
+    COLUMN_SCORE = "Nota",
+    COLUMN_NAME = "Addon",
+    COLUMN_FREEZE = "Travadas",
+    COLUMN_LOAD = "Carga",
+    COLUMN_MEMORY = "Memória",
+    COLUMN_HISTORY = "Últimas",
+
+    HELP_SCORE = "De 0 a 100, conforme o tempo que o addon costuma congelar o jogo ao entrar.",
+    HELP_GRADES = "Verde: quase não se nota. Laranja: até um segundo. Vermelho: mais de um segundo.",
+    HELP_FREEZE = "Quanto tempo congelou o jogo, já sem a tela de carregamento.",
+    HELP_LOAD = "Quanto tempo seus arquivos levaram para carregar, atrás da tela de carregamento.",
+    HELP_MEMORY = "A memória que ele usa agora.",
+    HELP_HISTORY = "As últimas entradas, a mais recente à direita.",
+    HELP_PATTERN = "Sempre vermelho: acontece sempre. Só um: foi só dessa vez. Um /reload não conta.",
+
+    ROW_WORST = "Sua travada mais longa: %s",
+    ROW_USUAL = "O normal nas últimas entradas: %s",
+    ROW_SHARED = "O trabalho de uma biblioteca que vários addons compartilham é contado em apenas um deles.",
+
+    SKIP_QUESTION = "Ignorar este addon na verificação?",
+    SKIP_YES = "Ignorar",
+    SKIP_NO = "Continuar avisando",
+    SKIP_NAME = "%s (ignorado)",
+    SKIP_NOTE = "Ele não é motivo para avisar.",
+    SKIP_UNDO = "Voltar a avisar",
+
     OPTION_WARN = "Avisar ao entrar se o jogo congelou",
 
     COMMAND_MEASURING = "O SlowBoot ainda está medindo. A janela abrirá no final.",
@@ -18,4 +44,5 @@ ns.Locales.ptBR = {
     DECIMAL_SEPARATOR = ",",
     UNIT_SECONDS = "%s s",
     UNIT_MILLISECONDS = "%s ms",
+    UNIT_MEGABYTES = "%s MB",
 }

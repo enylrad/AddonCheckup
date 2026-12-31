@@ -9,6 +9,32 @@ ns.Locales.deDE = {
     PART_OTHERS = "Andere Addons %s",
     PART_GAME = "Das Spiel selbst %s",
 
+    COLUMN_SCORE = "Note",
+    COLUMN_NAME = "Addon",
+    COLUMN_FREEZE = "Ruckler",
+    COLUMN_LOAD = "Laden",
+    COLUMN_MEMORY = "Speicher",
+    COLUMN_HISTORY = "Zuletzt",
+
+    HELP_SCORE = "Von 0 bis 100, je nachdem, wie lange das Addon das Spiel beim Einloggen meistens einfriert.",
+    HELP_GRADES = "Grün: kaum zu merken. Orange: bis zu einer Sekunde. Rot: mehr als eine Sekunde.",
+    HELP_FREEZE = "Wie lange es das Spiel eingefroren hat, nachdem der Ladebildschirm weg war.",
+    HELP_LOAD = "Wie lange seine Dateien hinter dem Ladebildschirm geladen haben.",
+    HELP_MEMORY = "Der Speicher, den es jetzt belegt.",
+    HELP_HISTORY = "Die letzten Anmeldungen, die neueste rechts.",
+    HELP_PATTERN = "Immer rot: Es passiert immer. Nur eine: Es war nur dieses Mal. Ein /reload zählt nicht.",
+
+    ROW_WORST = "Sein längster Ruckler: %s",
+    ROW_USUAL = "Üblich bei den letzten Anmeldungen: %s",
+    ROW_SHARED = "Die Arbeit einer Bibliothek, die sich mehrere Addons teilen, wird nur bei einem davon gezählt.",
+
+    SKIP_QUESTION = "Dieses Addon bei der Prüfung auslassen?",
+    SKIP_YES = "Auslassen",
+    SKIP_NO = "Weiter warnen",
+    SKIP_NAME = "%s (ausgelassen)",
+    SKIP_NOTE = "Es löst keine Warnung aus.",
+    SKIP_UNDO = "Wieder warnen",
+
     OPTION_WARN = "Beim Einloggen warnen, wenn das Spiel eingefroren war",
 
     COMMAND_MEASURING = "SlowBoot misst noch. Das Fenster öffnet sich danach.",
@@ -18,4 +44,5 @@ ns.Locales.deDE = {
     DECIMAL_SEPARATOR = ",",
     UNIT_SECONDS = "%s s",
     UNIT_MILLISECONDS = "%s ms",
+    UNIT_MEGABYTES = "%s MB",
 }
