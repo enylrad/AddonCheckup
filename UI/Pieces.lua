@@ -57,7 +57,9 @@ end
 
 --- Lights up the button of what is seen, when there are several ways to see it.
 function Pieces:SetChosen(button, isChosen)
-    button:SetNormalFontObject(isChosen and Theme.BUTTON_FONT or Theme.OTHER_BUTTON_FONT)
+    local font = isChosen and Theme.BUTTON_FONT or Theme.OTHER_BUTTON_FONT
+    button:SetNormalFontObject(font)
+    button:SetHighlightFontObject(font) -- a button that is lit up has this one
     if isChosen then
         button:LockHighlight()
     else

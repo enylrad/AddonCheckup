@@ -89,7 +89,7 @@ ns.Locales.deDE = {
     CARD_RATE = "FPS im Schnitt",
     CARD_LOW = "FPS im Tief",
     CARD_FREEZES = "Ruckler",
-    CARD_SHARE = "brauchen die Addons",
+    CARD_SHARE = "für die Addons",
     CARD_LATENCY = "Netzwerk",
 
     MOMENT_WHOLE = "Der ganze Ort",

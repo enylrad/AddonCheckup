@@ -21,3 +21,13 @@ end)
 test("a language that the addon does not speak is English", function()
     equal(Read("koKR")[1], "Both")
 end)
+
+test("what the cards of a place say fits in them", function()
+    local longest = 17 -- letters, which was seen in the game
+    local ns = suite.load()
+    for language, texts in pairs(ns.Locales) do
+        for _, key in ipairs({ "CARD_RATE", "CARD_LOW", "CARD_FREEZES", "CARD_SHARE", "CARD_LATENCY" }) do
+            equal(ns.Format:Shorten(texts[key], longest), texts[key], language)
+        end
+    end
+end)

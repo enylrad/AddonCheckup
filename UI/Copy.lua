@@ -5,7 +5,7 @@
 ------------------------------------------------------------------------------]]
 
 local _, ns = ...
-local Format, L, Pieces, Theme = ns.Format, ns.L, ns.Pieces, ns.Theme
+local Format, L, Pieces, Report, Theme = ns.Format, ns.L, ns.Pieces, ns.Report, ns.Theme
 
 local MARGIN = 14
 local SCROLL_BAR_ROOM = 18
@@ -32,7 +32,7 @@ function Copy:DescribeLogin(title, addons, sum)
             Format:Seconds(addon.load, 2),
             Format:Megabytes(addon.memory),
             addon.score,
-            addon.name,
+            Report:GetTitle(addon.name),
         }, separator)
     end
     return table.concat(lines, "\n")

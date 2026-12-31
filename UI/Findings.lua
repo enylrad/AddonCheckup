@@ -4,7 +4,7 @@
 ------------------------------------------------------------------------------]]
 
 local _, ns = ...
-local Format, L, Pieces, Theme = ns.Format, ns.L, ns.Pieces, ns.Theme
+local Format, L, Pieces, Report, Theme = ns.Format, ns.L, ns.Pieces, ns.Report, ns.Theme
 
 local MARGIN = 10
 local ROW_HEIGHT = 33 -- the six that there can be fit without scrolling
@@ -40,7 +40,7 @@ function DESCRIBE.BLAMED(finding, view)
         end
         help = help .. " " .. where
     end
-    return L.FOUND_BLAMED:format(finding.name, DescribeFreezes(finding, view)), help
+    return L.FOUND_BLAMED:format(Report:GetTitle(finding.name), DescribeFreezes(finding, view)), help
 end
 
 function DESCRIBE.GAME(finding, view)
@@ -52,12 +52,14 @@ function DESCRIBE.RATE(finding)
 end
 
 function DESCRIBE.SHARE(finding)
+    local name = Report:GetTitle(finding.name)
     local cost, overall = Format:Milliseconds(finding.cost, 2), Format:Milliseconds(finding.overall, 2)
-    return L.FOUND_SHARE:format(Format:Percent(finding.share)), L.FOUND_SHARE_HELP:format(finding.name, cost, overall)
+    return L.FOUND_SHARE:format(Format:Percent(finding.share)), L.FOUND_SHARE_HELP:format(name, cost, overall)
 end
 
 function DESCRIBE.GROWTH(finding)
-    return L.FOUND_GROWTH:format(finding.name, Format:Megabytes(finding.growth)), L.FOUND_GROWTH_HELP
+    local name = Report:GetTitle(finding.name)
+    return L.FOUND_GROWTH:format(name, Format:Megabytes(finding.growth)), L.FOUND_GROWTH_HELP
 end
 
 function DESCRIBE.LATENCY(finding)

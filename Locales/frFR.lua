@@ -89,7 +89,7 @@ ns.Locales.frFR = {
     CARD_RATE = "IPS en moyenne",
     CARD_LOW = "IPS au pire",
     CARD_FREEZES = "blocages",
-    CARD_SHARE = "pris par les addons",
+    CARD_SHARE = "pour les addons",
     CARD_LATENCY = "de réseau",
 
     MOMENT_WHOLE = "Toute la partie",

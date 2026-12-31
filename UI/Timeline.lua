@@ -91,7 +91,9 @@ local function ShowFreezes(place, chosen)
         local height = math.min(MARK_SHORTEST + freeze.milliseconds / MILLISECONDS_PER_POINT, MARK_LONGEST)
         mark.freeze = freeze
         mark:SetSize(MARK_WIDTH, height)
-        mark:SetPoint("BOTTOM", frame, "BOTTOMLEFT", math.min(freeze.at / place.seconds, 1) * width, 0)
+        local center = freeze.at / place.seconds * width
+        center = math.min(math.max(center, MARK_WIDTH / 2), width - MARK_WIDTH / 2) -- the ones of the ends, inside
+        mark:SetPoint("BOTTOM", frame, "BOTTOMLEFT", center, 0)
         mark.bar:SetColorTexture(unpack(PlaceReport:IsOfGame(freeze) and Theme.GRADES.FAIR or Theme.GRADES.POOR))
         mark.light:SetShown(freeze == chosen)
     end

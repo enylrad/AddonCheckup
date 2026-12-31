@@ -8,7 +8,7 @@
 local _, ns = ...
 local Copy, Database, Filter, Format, L = ns.Copy, ns.Database, ns.Filter, ns.Format, ns.L
 local History, List, Pieces, Places = ns.History, ns.List, ns.Pieces, ns.Places
-local Theme, Tools = ns.Theme, ns.Tools
+local Report, Theme, Tools = ns.Report, ns.Theme, ns.Tools
 
 local FRAME_NAME = "AddonCheckupWindow" -- the game needs one to close it with Escape
 local WIDTH, HEIGHT = 600, 470
@@ -206,7 +206,7 @@ function Window:Show(newSummary)
     window.title:SetText(DescribeFreeze(Theme.GRADES[History:GetGrade(History:Rate(summary.total))]))
     local worst = GetWorst(summary.addons)
     local others = summary.total - summary.game - worst.freeze
-    FillPart(parts[1], worst.freeze, summary.total, worst.name .. " %s")
+    FillPart(parts[1], worst.freeze, summary.total, Report:GetTitle(worst.name) .. " %s")
     FillPart(parts[2], others, summary.total, L.PART_OTHERS)
     FillPart(parts[3], summary.game, summary.total, L.PART_GAME)
     window.check:SetChecked(Database:IsWarningOn())

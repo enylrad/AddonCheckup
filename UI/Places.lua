@@ -7,7 +7,7 @@
 
 local ADDON_NAME, ns = ...
 local Database, Format, L, Log, Pieces = ns.Database, ns.Format, ns.L, ns.Log, ns.Pieces
-local PlaceReport, Play, Result, Theme = ns.PlaceReport, ns.Play, ns.Result, ns.Theme
+local PlaceReport, Play, Report, Result, Theme = ns.PlaceReport, ns.Play, ns.Report, ns.Result, ns.Theme
 
 local MARGIN = 14
 local TITLE_TOP, HELP_TOP, LIST_TOP = 34, 62, 88 -- from the top of the window
@@ -116,7 +116,8 @@ local function FillRow(row, place, when)
     texts.length:SetText(SecondsToClock(place.seconds))
     texts.rate:SetText(Format:Whole(PlaceReport:GetRate(place)))
     texts.freezes:SetText(place.freezeCount)
-    texts.addon:SetText(PlaceReport:GetMostFrequent(place) or NOBODY)
+    local most = PlaceReport:GetMostFrequent(place)
+    texts.addon:SetText(most and Report:GetTitle(most) or NOBODY)
 end
 
 local function RefreshNow()

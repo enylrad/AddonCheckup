@@ -351,7 +351,13 @@ end
 
 --- What the line of the list says that has this name in it, by the fields of an addon.
 function screen.getLine(name)
-    local row = assert(Find(name), "nothing says " .. name).parent
+    local row
+    for _, widget in ipairs(widgets) do
+        if widget.text == name and IsVisible(widget) and widget.parent.texts then
+            row = widget.parent
+        end
+    end
+    assert(row, "no line says " .. name)
     local line = { order = row.order }
     for field, text in pairs(row.texts) do
         line[field] = text.text

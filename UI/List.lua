@@ -47,7 +47,7 @@ local opened = {} -- { [name of a group] = true }
 
 --- The name of an addon, or of a group: the one of the addons without a creator has none of its own.
 local function GetName(addon)
-    return addon.name == Filter.NO_CREATOR and L.FILTER_NO_CREATOR or addon.name
+    return addon.name == Filter.NO_CREATOR and L.FILTER_NO_CREATOR or Report:GetTitle(addon.name)
 end
 
 --- What its line says, with the sign of a group, or what an addon is there.
@@ -56,7 +56,8 @@ local function DescribeName(line, isSkipped)
     if addon.addons then
         return GROUP_NAME:format(opened[addon.name] and OPEN_SIGN or CLOSED_SIGN, GetName(addon), #addon.addons)
     end
-    local name = isSkipped and L.SKIP_NAME:format(addon.name) or addon.name
+    local name = GetName(addon)
+    name = isSkipped and L.SKIP_NAME:format(name) or name
     return line.isInGroup and INDENT .. name or name
 end
 
