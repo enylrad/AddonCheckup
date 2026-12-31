@@ -1,5 +1,9 @@
 # Packaging metadata for the BigWigs packager. The folder is the name of the addon in the game: see docs/KNOWLEDGE.md.
-package-as: "!!!SlowBoot"
+package-as: "!!!AddonCheckup"
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
 
 ignore:
   - Dev
@@ -8,6 +12,7 @@ ignore:
   - README.md
   - CLAUDE.md
   - AGENTS.md
+  - CONTRIBUTING.md
   - docs
   - tests
   - package.json

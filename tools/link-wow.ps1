@@ -3,7 +3,7 @@
     Links this repository into the AddOns folder of World of Warcraft.
 
 .DESCRIPTION
-    Creates a directory junction named !!!SlowBoot inside <WowRoot>\<flavor>\Interface\AddOns.
+    Creates a directory junction named !!!AddonCheckup inside <WowRoot>\<flavor>\Interface\AddOns.
     Junctions do not require administrator rights and let the game load the working copy
     directly, so a /reload picks up code changes.
 
@@ -27,7 +27,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$addonName = "!!!SlowBoot" # the game loads the addons by the name of their folder: this one goes first
+$addonName = "!!!AddonCheckup" # the game loads the addons by the name of their folder: this one goes first
 $source = Split-Path -Parent $PSScriptRoot
 
 if (-not (Test-Path $WowRoot)) {

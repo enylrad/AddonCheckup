@@ -4,7 +4,7 @@
     each test, so no test sees what another one left behind.
 ------------------------------------------------------------------------------]]
 
-local ADDON_NAME = "!!!SlowBoot"
+local ADDON_NAME = "!!!AddonCheckup"
 
 local readSource, addonFiles = ...
 local traceback = debug.traceback
@@ -14,6 +14,10 @@ local function LoadFile(path, ...)
 end
 
 local suite = { game = LoadFile("tests/game.lua") }
+suite.screen = LoadFile("tests/widgets.lua")
+
+--- What the addon leaves running: the frame of Play, which is always on.
+suite.ALWAYS_BUSY = 1
 
 local tests = {}
 
@@ -31,6 +35,25 @@ function suite.load()
     for path in addonFiles:gmatch("[^\n]+") do
         LoadFile(path, ADDON_NAME, ns)
     end
+    return ns
+end
+
+--- Logs the character in, with `saved` as the saved variables, and lets the loading screen go away. Every addon of
+--- game.addons loads in a millisecond. Returns the namespace.
+function suite.login(saved, isReload)
+    _G.AddonCheckupDB = saved
+    local ns = suite.load()
+    suite.game.loadAddOn(ADDON_NAME, 1)
+    for _, name in ipairs(suite.game.addons) do
+        if name ~= ADDON_NAME then
+            suite.game.loadAddOn(name, 1)
+        end
+    end
+    suite.game.fire("PLAYER_LOGIN")
+    suite.game.fire("PLAYER_ENTERING_WORLD", not isReload, isReload == true)
+    suite.game.fire("LOADING_SCREEN_DISABLED")
+    suite.game.frame(10)
+    suite.namespace = ns
     return ns
 end
 
