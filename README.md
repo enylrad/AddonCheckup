@@ -69,7 +69,8 @@ Once after cloning, install the tools and turn on the git hooks (needs Node.js, 
 ```
 
 `npm run check` runs every check. How a change is made is in [docs/WORKFLOW.md](docs/WORKFLOW.md), and what the game
-answers is in [docs/KNOWLEDGE.md](docs/KNOWLEDGE.md).
+answers is in [docs/KNOWLEDGE.md](docs/KNOWLEDGE.md). How a version is published is in
+[docs/RELEASING.md](docs/RELEASING.md).
 
 ## License
 
