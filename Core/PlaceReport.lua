@@ -14,7 +14,6 @@ local PART_OF_GAME = 0.5 -- when all the addons together took less, the freeze i
 
 local HIGH_SHARE = 0.15 -- of each frame, for all the addons
 local LOW_RATE = 0.6 -- of the average, for the worst seconds
-local HIGH_GROWTH = 10 * 1024 -- kilobytes
 local HIGH_LATENCY = 150 -- milliseconds
 
 local PlaceReport = {
@@ -22,6 +21,7 @@ local PlaceReport = {
     WHOLE = "WHOLE",
     COMBAT = "COMBAT",
     QUIET = "QUIET",
+    HIGH_GROWTH = 10 * 1024, -- kilobytes that an addon grew in a place
 }
 ns.PlaceReport = PlaceReport
 
@@ -247,7 +247,7 @@ function PlaceReport:GetFindings(place, view)
     end
     local isWhole = view.moment == self.WHOLE
     local grown = isWhole and GetFirst(view.addons, "growth")
-    if grown and grown.growth > HIGH_GROWTH then
+    if grown and grown.growth > self.HIGH_GROWTH then
         Add("GROWTH", "FAIR", { name = grown.name, growth = grown.growth })
     end
     local latency = isWhole and place.latency

@@ -1,24 +1,28 @@
 --[[----------------------------------------------------------------------------
     AddonCheckup - Result
-    The page of one place: its numbers, its line of time, and what happened in the
-    whole of it, in its combats, out of them or against a boss.
+    The page of one place: its numbers, its line of time, and what happened in
+    words or addon by addon. It can be of the whole place, of its combats, of what
+    was out of them or of a boss.
 ------------------------------------------------------------------------------]]
 
 local _, ns = ...
-local Findings, Format, FreezeParts, L = ns.Findings, ns.Format, ns.FreezeParts, ns.L
-local Pieces, PlaceReport, Theme, Timeline = ns.Pieces, ns.PlaceReport, ns.Theme, ns.Timeline
+local Copy, Findings, Format, FreezeParts, L = ns.Copy, ns.Findings, ns.Format, ns.FreezeParts, ns.L
+local Pieces, PlaceAddons, PlaceReport = ns.Pieces, ns.PlaceAddons, ns.PlaceReport
+local Theme, Timeline = ns.Theme, ns.Timeline
 
 local MARGIN = 14
-local TITLE_GAP = 10
 local BACK_TOP, CARDS_TOP, LINE_TOP, TOOLS_TOP, BODY_TOP = 32, 58, 106, 174, 202 -- from the top of the window
 local LINE_WIDTH = 572
 local SUM_HEIGHT, FOOT_HEIGHT = 26, 34
 local CARD_WIDTH, CARD_HEIGHT, CARD_GAP = 110, 42, 5.5 -- five, from side to side
 local VALUE_TOP, LABEL_TOP, CARD_MARGIN = 7, 25, 9
+local BUTTON_GAP, TITLE_GAP = 6, 10
 local UNKNOWN = "·"
 local AT_LEAST = "%s+"
 local TITLE = "%s, %s" -- the place, and how long
 local FIGHT = "%s (%s)" -- the boss, and when: there can be several tries
+
+local SORT_BY = { BLAMED = "count", SHARE = "cost", GROWTH = "growth" } -- to see more of a finding, by its kind
 
 local CARDS = { "CARD_RATE", "CARD_LOW", "CARD_FREEZES", "CARD_SHARE", "CARD_LATENCY" }
 
@@ -28,6 +32,7 @@ ns.Result = Result
 local page, moments
 local place, view -- the one that is seen, and the moment of it
 local freeze -- the one that is seen apart, or nil
+local isByAddon = false -- whether the addons are seen, and not what happened
 
 local function DescribeMoment(moment)
     if moment == PlaceReport.WHOLE then
@@ -54,22 +59,45 @@ local function GetValues()
     }
 end
 
-local function ShowBody()
+local function CanSeeMore(finding)
+    return finding.freeze ~= nil or SORT_BY[finding.kind] ~= nil
+end
+
+--- @param sortBy string|nil a field of the addons, to order them by
+local function ShowBody(sortBy)
+    Copy:Hide()
+    Findings:Hide()
+    FreezeParts:Hide()
+    PlaceAddons:Hide()
     if freeze then
-        Findings:Hide()
         FreezeParts:Show(freeze)
+    elseif isByAddon then
+        PlaceAddons:Show(view.addons, sortBy)
     else
-        FreezeParts:Hide()
-        Findings:Show(PlaceReport:GetFindings(place, view), view, function(finding)
-            return finding.freeze ~= nil
-        end)
+        Findings:Show(PlaceReport:GetFindings(place, view), view, CanSeeMore)
     end
     Timeline:Show(place, view.moment, freeze)
+    page.search:SetShown(isByAddon and not freeze)
+    Pieces:SetChosen(page.words, not isByAddon)
+    Pieces:SetChosen(page.addons, isByAddon)
 end
 
 local function SetFreeze(newFreeze)
     freeze = newFreeze
     ShowBody()
+end
+
+local function SetByAddon(isSet, sortBy)
+    freeze, isByAddon = nil, isSet
+    ShowBody(sortBy)
+end
+
+local function SeeMore(finding)
+    if finding.freeze then
+        SetFreeze(finding.freeze)
+    else
+        SetByAddon(true, SORT_BY[finding.kind])
+    end
 end
 
 local function SetMoment(moment)
@@ -79,6 +107,21 @@ local function SetMoment(moment)
         page.values[i]:SetText(value)
     end
     SetFreeze(nil)
+end
+
+--- What the page tells of this moment, as a text.
+local function Describe()
+    local title = page.title:GetText()
+    local lines = { table.concat({ "AddonCheckup", title, DescribeMoment(view.moment) }, Copy.SEPARATOR) }
+    for _, finding in ipairs(PlaceReport:GetFindings(place, view)) do
+        local text, help = Findings:Describe(finding, view)
+        lines[#lines + 1] = text .. ". " .. help
+    end
+    lines[#lines + 1] = ""
+    for _, line in ipairs(PlaceAddons:Describe(view.addons, Copy.SEPARATOR)) do
+        lines[#lines + 1] = line
+    end
+    return table.concat(lines, "\n")
 end
 
 local function FillMoments(_, menu)
@@ -93,9 +136,11 @@ end
 
 --- Shows what happened in a place, the whole of it first.
 function Result:Show(newPlace)
-    place = newPlace
+    place, isByAddon = newPlace, false
     page.title:SetText(TITLE:format(place.name, SecondsToClock(place.seconds)))
     page.when:SetText(Format:Moment(place.startedAt))
+    page.search:SetText("")
+    page.search:ClearFocus()
     SetMoment(PlaceReport.WHOLE)
     moments:SetupMenu(FillMoments) -- the game fills it at once, so there has to be a place
     page:Show()
@@ -148,17 +193,34 @@ function Result:Create(window, onBack)
         SetMoment(view.moment ~= fight and fight or PlaceReport.WHOLE)
     end)
 
+    page.words = Pieces:AddButton(page, L.RESULT_WORDS, function()
+        SetByAddon(false)
+    end)
+    page.words:SetPoint("TOPLEFT", MARGIN, -TOOLS_TOP)
+    page.addons = Pieces:AddButton(page, L.RESULT_ADDONS, function()
+        SetByAddon(true)
+    end)
+    page.addons:SetPoint("LEFT", page.words, "RIGHT", BUTTON_GAP, 0)
     moments = CreateFrame("DropdownButton", nil, page, Theme.FILTER_BUTTON)
     moments:SetPoint("TOPRIGHT", -MARGIN, -TOOLS_TOP)
+    page.search = Pieces:AddSearch(page, L.RESULT_SEARCH, function(text)
+        PlaceAddons:SetSearch(text)
+        Copy:Hide() -- its text is the one of the list before
+    end)
+    page.search:SetPoint("LEFT", page.addons, "RIGHT", BUTTON_GAP + Pieces.SEARCH_BORDER, 0)
+    page.search:SetPoint("RIGHT", moments, "LEFT", -BUTTON_GAP, 0)
 
     local body = CreateFrame("Frame", nil, page, Theme.INSET)
     body:SetPoint("TOPLEFT", MARGIN, -BODY_TOP)
     body:SetPoint("BOTTOMRIGHT", -MARGIN, FOOT_HEIGHT + SUM_HEIGHT)
-    Findings:Create(body, function(finding)
-        SetFreeze(finding.freeze)
-    end)
+    Findings:Create(body, SeeMore)
+    PlaceAddons:Create(body)
     FreezeParts:Create(body)
 
     page.when = Pieces:AddText(page, Theme.TEXT_FONT, "LEFT")
     page.when:SetPoint("LEFT", page, "BOTTOMLEFT", MARGIN, FOOT_HEIGHT + SUM_HEIGHT / 2)
+    local copy = Pieces:AddButton(page, L.COPY_BUTTON, function()
+        Copy:Show(body, Describe())
+    end)
+    copy:SetPoint("BOTTOMRIGHT", -MARGIN, (FOOT_HEIGHT - Pieces.BUTTON_HEIGHT) / 2)
 end

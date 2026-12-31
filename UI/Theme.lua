@@ -25,6 +25,8 @@ ns.Theme = {
     TEXT_FONT = "GameFontHighlightSmall",
     HEADER_FONT = "GameFontNormalSmall", -- the yellow one, also for a question
     FAINT_FONT = "GameFontDisableSmall",
+    BUTTON_FONT = "GameFontNormal", -- the one that a button has, in yellow
+    OTHER_BUTTON_FONT = "GameFontHighlight", -- of the ways to see something that are not chosen, in white
 
     -- How much an addon freezes the game: see History:GetGrade.
     GRADES = {

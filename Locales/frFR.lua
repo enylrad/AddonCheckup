@@ -46,6 +46,7 @@ ns.Locales.frFR = {
     HELP_HISTORY = "Les dernières connexions, la plus récente à droite.",
     HELP_PATTERN = "Toujours rouge : cela arrive toujours. Un seul : c'était ponctuel. Un /reload ne compte pas.",
 
+    ROW_OWN = "(mesure)",
     ROW_CREATOR = "Créateur : %s",
     ROW_WORST = "Son plus long blocage : %s",
     ROW_USUAL = "D'habitude, aux dernières connexions : %s",
@@ -74,6 +75,9 @@ ns.Locales.frFR = {
     PLACES_CLEAR = "Tout effacer",
     PLACES_CLEAR_SURE = "Sûr ? Tout effacer",
 
+    RESULT_WORDS = "Ce qui s'est passé",
+    RESULT_ADDONS = "Addon par addon",
+    RESULT_SEARCH = "Chercher un addon",
     RESULT_BACK = "Retour",
 
     CARD_RATE = "IPS en moyenne",
@@ -119,7 +123,15 @@ ns.Locales.frFR = {
     COLUMN_RATE = "IPS",
     COLUMN_FREEZES = "Blocages",
     COLUMN_MOST = "Plus de blocages",
+    COLUMN_COST = "Par image",
+    COLUMN_SHARE = "Part",
+    COLUMN_WORST = "Le pire",
 
+    HELP_COST = "Le temps qu'il prend à chaque image, en moyenne.",
+    HELP_SHARE = "Sa part de ce que prennent tous les addons.",
+    HELP_COUNT = "Les blocages dont il a pris un quart ou plus.",
+    HELP_WORST = "Ce qu'il a pris dans le pire d'entre eux.",
+    HELP_GROWTH = "Celle qu'il occupe à la sortie, et ce qu'il a grossi. Comptée seulement en donjon et en raid.",
     HELP_RATE = "Les images par seconde, en moyenne.",
     HELP_FREEZES = "Les images qui ont pris bien plus de temps que d'habitude.",
     HELP_MOST = "L'addon qui a pris au moins un quart du plus grand nombre de blocages. Sans nom, aucun ne l'a fait.",

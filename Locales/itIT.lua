@@ -46,6 +46,7 @@ ns.Locales.itIT = {
     HELP_HISTORY = "Gli ultimi accessi, il più recente a destra.",
     HELP_PATTERN = "Sempre rosso: succede sempre. Uno solo: è stato solo quella volta. Un /reload non conta.",
 
+    ROW_OWN = "(misura)",
     ROW_CREATOR = "Creatore: %s",
     ROW_WORST = "Il suo blocco più lungo: %s",
     ROW_USUAL = "Di solito, negli ultimi accessi: %s",
@@ -74,6 +75,9 @@ ns.Locales.itIT = {
     PLACES_CLEAR = "Elimina tutto",
     PLACES_CLEAR_SURE = "Sicuro? Elimina tutto",
 
+    RESULT_WORDS = "Cosa è successo",
+    RESULT_ADDONS = "Addon per addon",
+    RESULT_SEARCH = "Cerca addon",
     RESULT_BACK = "Indietro",
 
     CARD_RATE = "FPS in media",
@@ -119,7 +123,15 @@ ns.Locales.itIT = {
     COLUMN_RATE = "FPS",
     COLUMN_FREEZES = "Blocchi",
     COLUMN_MOST = "Più blocchi",
+    COLUMN_COST = "Per fotogr.",
+    COLUMN_SHARE = "Parte",
+    COLUMN_WORST = "Il peggiore",
 
+    HELP_COST = "Quanto impiega in ogni fotogramma, in media.",
+    HELP_SHARE = "La sua parte di quello che usano tutti gli addon.",
+    HELP_COUNT = "I blocchi di cui ha occupato un quarto o più.",
+    HELP_WORST = "Quanto ha impiegato nel peggiore.",
+    HELP_GROWTH = "Quella che occupa all'uscita e quanto è cresciuta. Contata solo in spedizioni e incursioni.",
     HELP_RATE = "I fotogrammi al secondo, in media.",
     HELP_FREEZES = "I fotogrammi che hanno impiegato molto più del solito.",
     HELP_MOST = "L'addon che ha occupato almeno un quarto di più blocchi. Senza nome, non è stato nessuno.",

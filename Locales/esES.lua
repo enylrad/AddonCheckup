@@ -46,6 +46,7 @@ ns.Locales.esES = {
     HELP_HISTORY = "Las últimas entradas, la más reciente a la derecha.",
     HELP_PATTERN = "Siempre rojo: pasa siempre. Uno solo: fue puntual. Un /reload no cuenta.",
 
+    ROW_OWN = "(midiendo)",
     ROW_CREATOR = "Creador: %s",
     ROW_WORST = "Su tirón más largo: %s",
     ROW_USUAL = "Lo normal en las últimas entradas: %s",
@@ -74,6 +75,9 @@ ns.Locales.esES = {
     PLACES_CLEAR = "Borrar todo",
     PLACES_CLEAR_SURE = "¿Seguro? Borrar todo",
 
+    RESULT_WORDS = "Qué pasó",
+    RESULT_ADDONS = "Addon por addon",
+    RESULT_SEARCH = "Buscar addon",
     RESULT_BACK = "Atrás",
 
     CARD_RATE = "FPS de media",
@@ -119,7 +123,15 @@ ns.Locales.esES = {
     COLUMN_RATE = "FPS",
     COLUMN_FREEZES = "Tirones",
     COLUMN_MOST = "Más tirones",
+    COLUMN_COST = "Por fotogr.",
+    COLUMN_SHARE = "Parte",
+    COLUMN_WORST = "El peor",
 
+    HELP_COST = "Cuánto tarda en cada fotograma, de media.",
+    HELP_SHARE = "Su parte de lo que gastan todos los addons.",
+    HELP_COUNT = "Los tirones en los que se llevó una cuarta parte o más.",
+    HELP_WORST = "Lo que tardó en el peor de ellos.",
+    HELP_GROWTH = "La que ocupa al salir y lo que creció. Solo se cuenta en mazmorras y bandas.",
     HELP_RATE = "Los fotogramas por segundo, de media.",
     HELP_FREEZES = "Los fotogramas que tardaron mucho más que los normales.",
     HELP_MOST = "El addon que se llevó al menos una cuarta parte de más tirones. Si no hay nombre, no fue ninguno.",
