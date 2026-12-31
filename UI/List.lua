@@ -2,14 +2,14 @@
     SlowBoot - List
     The addons, one in each line, with their numbers. Under the one that is asked
     about there is a second line with the question, and under a skipped one the
-    way to undo it.
+    way to undo it. A group is a line that opens to show its addons.
 
     The game only makes the lines that are seen, and uses them again while the
     list scrolls: each time that one is filled, everything of it is written.
 ------------------------------------------------------------------------------]]
 
 local _, ns = ...
-local Database, Filter, Format, History = ns.Database, ns.Filter, ns.Format, ns.History
+local Database, Filter, Format, Groups, History = ns.Database, ns.Filter, ns.Format, ns.Groups, ns.History
 local L, Report, Theme, Tools = ns.L, ns.Report, ns.Theme, ns.Tools
 
 local ROW_HEIGHT, ANSWER_HEIGHT, HEADER_HEIGHT = 20, 26, 22
@@ -17,6 +17,9 @@ local BUTTON_HEIGHT = 20
 local BUTTON_PADDING = 24 -- of a button, for its text
 local MARGIN = 6
 local SCROLL_BAR_ROOM = 20
+local GROUP_NAME = "%s %s (%d)" -- the sign, the name and how many addons
+local OPEN_SIGN, CLOSED_SIGN = "-", "+"
+local INDENT = "      " -- of an addon in its group
 local EMPTY_GAP = 10 -- between the text of an empty list and its button
 local SHOWN_LOGINS = 5
 local LOGIN_WIDTH, LOGIN_HEIGHT, LOGIN_GAP = 8, 10, 3
@@ -38,7 +41,8 @@ local summary, box, empty
 local onSeen
 local headers = {}
 local sortedBy = "freeze"
-local biggest -- the longest freeze of an addon, which fills its line
+local biggest -- the longest freeze of a line, which fills it
+local opened = {} -- { [name of a group] = true }
 
 local function AddText(parent, font, align)
     local text = parent:CreateFontString(nil, "ARTWORK", font)
@@ -92,21 +96,49 @@ end
 -- The line of an addon
 --------------------------------------------------------------------------------
 
+--- The name of an addon, or of a group: the one of the addons without a creator has none of its own.
+local function GetName(addon)
+    return addon.name == Filter.NO_CREATOR and L.FILTER_NO_CREATOR or addon.name
+end
+
+--- What its line says, with the sign of a group, or what an addon is there.
+local function DescribeName(line, isSkipped)
+    local addon = line.addon
+    if addon.addons then
+        return GROUP_NAME:format(opened[addon.name] and OPEN_SIGN or CLOSED_SIGN, GetName(addon), #addon.addons)
+    end
+    local name = isSkipped and L.SKIP_NAME:format(addon.name) or addon.name
+    return line.isInGroup and INDENT .. name or name
+end
+
 local function ShowHelp(row)
     local addon = row.addon
     GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
-    GameTooltip:SetText(addon.name)
-    if addon.creator ~= Filter.NO_CREATOR then
-        GameTooltip:AddLine(L.ROW_CREATOR:format(addon.creator), unpack(Theme.TEXT))
+    GameTooltip:SetText(GetName(addon))
+    if not addon.addons then
+        if addon.creator ~= Filter.NO_CREATOR then
+            GameTooltip:AddLine(L.ROW_CREATOR:format(addon.creator), unpack(Theme.TEXT))
+        end
+        GameTooltip:AddLine(L.ROW_WORST:format(Format:Seconds(addon.worst, 2)), unpack(Theme.TEXT))
     end
-    GameTooltip:AddLine(L.ROW_WORST:format(Format:Seconds(addon.worst, 2)), unpack(Theme.TEXT))
     GameTooltip:AddLine(L.ROW_USUAL:format(Format:Seconds(History:GetUsual(addon), 2)), unpack(Theme.TEXT))
-    GameTooltip:AddLine(L.ROW_SHARED, nil, nil, nil, true)
+    if not addon.addons then
+        GameTooltip:AddLine(L.ROW_SHARED, nil, nil, nil, true)
+    end
     GameTooltip:Show()
 end
 
 local function HideHelp()
     GameTooltip:Hide()
+end
+
+--- Opens or closes a group.
+local function OnRowClick(row)
+    local name = row.addon.name
+    if row.addon.addons then
+        opened[name] = not opened[name] or nil
+        List:Refresh()
+    end
 end
 
 local function CreateRow(row)
@@ -130,6 +162,7 @@ local function CreateRow(row)
         login:SetPoint("RIGHT", -MARGIN - (SHOWN_LOGINS - i) * (LOGIN_WIDTH + LOGIN_GAP), 0)
         row.logins[i] = login
     end
+    row:SetScript("OnClick", OnRowClick)
     row:SetScript("OnEnter", ShowHelp)
     row:SetScript("OnLeave", HideHelp)
 end
@@ -139,14 +172,14 @@ local function FillRow(row, line)
         CreateRow(row)
     end
     local addon, texts = line.addon, row.texts
-    local isSkipped = Database:GetAnswer(addon.name) == Database.SKIP
+    local isSkipped = Report:IsSkipped(addon)
     row.addon = addon
     row.stripe:SetShown(line.isStriped)
     row.fill:SetShown(addon.freeze > 0 and not isSkipped)
     row.fill:SetWidth(math.max(1, row:GetWidth() * addon.freeze / biggest))
 
     texts.score:SetText(addon.score)
-    texts.name:SetText(isSkipped and L.SKIP_NAME:format(addon.name) or addon.name)
+    texts.name:SetText(DescribeName(line, isSkipped))
     texts.freeze:SetText(Format:Seconds(addon.freeze, 2))
     texts.load:SetText(Format:Seconds(addon.load, 2))
     texts.memory:SetText(Format:Megabytes(addon.memory))
@@ -156,8 +189,11 @@ local function FillRow(row, line)
     if not isSkipped then
         texts.score:SetTextColor(unpack(Theme.GRADES[History:GetGrade(addon.score)]))
     end
+    if addon.addons then
+        texts.name:SetTextColor(unpack(Theme.GROUP_TEXT))
+    end
 
-    local logins = History:Get(addon.name)
+    local logins = History:GetLogins(addon)
     for i, texture in ipairs(row.logins) do
         local milliseconds = logins[#logins - SHOWN_LOGINS + i]
         local color = milliseconds and Theme.GRADES[History:GetGrade(History:Rate(milliseconds))] or Theme.NO_DATA
@@ -217,16 +253,30 @@ end
 -- The whole list
 --------------------------------------------------------------------------------
 
---- The lines in their order: the ones of the addons, and the ones that go under them.
-local function BuildLines(addons)
+--- The lines in their order: the ones of the addons and the groups, and the ones that go under them.
+--- @param entries table[] see Groups:Build
+local function BuildLines(entries)
     local lines = {}
     local question = Report:GetQuestion(summary)
-    for i, addon in ipairs(addons) do
-        lines[#lines + 1] = { addon = addon, isStriped = i % 2 == 0 }
+    local count = 0
+    local function Add(addon, isInGroup)
+        count = count + 1
+        lines[#lines + 1] = { addon = addon, isInGroup = isInGroup, isStriped = count % 2 == 0 }
+        if addon.addons then
+            if opened[addon.name] then
+                for _, member in ipairs(addon.addons) do
+                    Add(member, true)
+                end
+            end
+            return
+        end
         local isQuestion = addon.name == question
-        if isQuestion or Database:GetAnswer(addon.name) == Database.SKIP then
+        if isQuestion or Report:IsSkipped(addon) then
             lines[#lines + 1] = { addon = addon, isAnswer = true, isQuestion = isQuestion }
         end
+    end
+    for _, entry in ipairs(entries) do
+        Add(entry, false)
     end
     return lines
 end
@@ -237,17 +287,21 @@ function List:Refresh()
         header.arrow:SetShown(header.field == sortedBy)
     end
     local seen = Filter:Apply(summary.addons)
+    local entries = Groups:Build(seen, Tools.groupKind)
+    Report:Sort({ addons = entries }, sortedBy)
+    -- Without groups a line is as full with a filter as without it.
+    biggest = 1
+    for _, entry in ipairs(Tools.groupKind == Groups.NONE and summary.addons or entries) do
+        biggest = math.max(biggest, entry.freeze)
+    end
     empty:SetShown(#seen == 0)
-    box:SetDataProvider(CreateDataProvider(BuildLines(seen)), ScrollBoxConstants.RetainScrollPosition)
+    box:SetDataProvider(CreateDataProvider(BuildLines(entries)), ScrollBoxConstants.RetainScrollPosition)
     onSeen(seen)
 end
 
---- Shows the addons of a summary that has its memory and its scores.
+--- Shows the addons of a summary that is described, and has its memory and its scores.
 function List:Show(newSummary)
-    summary, biggest = newSummary, 1
-    for _, addon in ipairs(summary.addons) do
-        biggest = math.max(biggest, addon.freeze)
-    end
+    summary, opened = newSummary, {}
     Tools:Show(summary.addons) -- it clears the search, and that refreshes the list too
     self:Refresh()
 end

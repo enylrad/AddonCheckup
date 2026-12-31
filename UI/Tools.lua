@@ -1,11 +1,12 @@
 --[[----------------------------------------------------------------------------
     SlowBoot - Tools
-    What is above the list: the box to search and the button to filter, whose
-    menu is the one of the game.
+    What is above the list: the box to search, the button to filter and the one
+    to join the addons in groups. The menus are the ones of the game.
 ------------------------------------------------------------------------------]]
 
 local _, ns = ...
-local Filter, Format, L, Theme = ns.Filter, ns.Format, ns.L, ns.Theme
+local Filter, Format, Groups = ns.Filter, ns.Format, ns.Groups
+local L, Theme = ns.L, ns.Theme
 
 local GAP = 10
 local SEARCH_HEIGHT = 20
@@ -15,11 +16,18 @@ local MENU_NAME_LENGTH = 30 -- in letters: some addons name everybody who ever h
 local CREATOR_LINE = "%s  %s" -- the name, and then its numbers
 local CREATOR_NUMBERS = "%d · %s" -- how many addons, and how long they froze the game
 local GRADES = { "POOR", "FAIR", "GOOD" }
+local GROUPS = {
+    { kind = Groups.NONE, title = "GROUP_BUTTON", choice = "GROUP_NONE" },
+    { kind = Groups.FAMILY, title = "GROUP_FAMILY", choice = "GROUP_FAMILY" },
+    { kind = Groups.CREATOR, title = "GROUP_CREATOR", choice = "GROUP_CREATOR" },
+}
 
-local Tools = {}
+local Tools = {
+    groupKind = Groups.NONE, -- how the addons are joined
+}
 ns.Tools = Tools
 
-local search, filter
+local search, filter, group
 local addons -- the ones that can be filtered
 local onChange
 
@@ -60,6 +68,18 @@ local function FillMenu(_, menu)
     AddChoice(menu, "hidden", Filter.SKIPPED, L.FILTER_SKIPPED)
 end
 
+local function FillGroupMenu(_, menu)
+    for _, option in ipairs(GROUPS) do
+        menu:CreateRadio(L[option.choice], function()
+            return Tools.groupKind == option.kind
+        end, function()
+            Tools.groupKind = option.kind
+            group:SetText(L[option.title])
+            onChange()
+        end)
+    end
+end
+
 --- Every addon is seen again. Who calls it refreshes the list.
 function Tools:Clear()
     Filter:Clear()
@@ -80,8 +100,13 @@ end
 function Tools:Create(parent, onChanged)
     addons, onChange = {}, onChanged
 
+    group = CreateFrame("DropdownButton", nil, parent, Theme.FILTER_BUTTON)
+    group:SetPoint("RIGHT")
+    group:SetText(L.GROUP_BUTTON)
+    group:SetupMenu(FillGroupMenu)
+
     filter = CreateFrame("DropdownButton", nil, parent, Theme.FILTER_BUTTON)
-    filter:SetPoint("RIGHT")
+    filter:SetPoint("RIGHT", group, "LEFT", -GAP, 0)
     -- The game shows a cross on the button while there is something to clear.
     filter:SetIsDefaultCallback(function()
         return Filter:Count() == 0

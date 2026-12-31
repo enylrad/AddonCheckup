@@ -19,6 +19,11 @@ ns.Locales.frFR = {
     FILTER_CLEAR = "Effacer les filtres",
     FILTER_EMPTY = "Aucun addon ne correspond au filtre.",
 
+    GROUP_BUTTON = "Grouper",
+    GROUP_NONE = "Ne pas grouper",
+    GROUP_FAMILY = "Par famille",
+    GROUP_CREATOR = "Par créateur",
+
     GRADE_POOR = "Rouge : plus d'une seconde",
     GRADE_FAIR = "Orange : cela se remarque",
     GRADE_GOOD = "Vert : à peine perceptible",

@@ -29,11 +29,34 @@ function History:Get(name)
     return Database:GetHistory()[name] or {}
 end
 
+--- The logins of an addon of a summary, or the ones of a group: see Groups.
+--- @return number[]
+function History:GetLogins(addon)
+    return addon.logins or self:Get(addon.name)
+end
+
+--- What several addons froze the game all together in each login. The last one is the same for all of them.
+--- @return number[] milliseconds as many as the addon that has more
+function History:Join(addons)
+    local newestFirst = {}
+    for _, addon in ipairs(addons) do
+        local logins = self:GetLogins(addon)
+        for i = 1, #logins do
+            newestFirst[i] = (newestFirst[i] or 0) + logins[#logins - i + 1]
+        end
+    end
+    local joined = {}
+    for i = #newestFirst, 1, -1 do
+        joined[#joined + 1] = newestFirst[i]
+    end
+    return joined
+end
+
 --- What an addon usually freezes the game: the middle one of its logins, so that a single bad one does not count.
---- @param addon table of a summary, see Report:Build
+--- @param addon table of a summary, see Report:Build, or a group
 --- @return number milliseconds of this time if it has no logins
 function History:GetUsual(addon)
-    local ordered = { unpack(self:Get(addon.name)) }
+    local ordered = { unpack(self:GetLogins(addon)) }
     if #ordered == 0 then
         return addon.freeze
     end

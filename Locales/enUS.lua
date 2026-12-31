@@ -19,6 +19,11 @@ ns.Locales.enUS = {
     FILTER_CLEAR = "Clear filters",
     FILTER_EMPTY = "No addon matches the filter.",
 
+    GROUP_BUTTON = "Group",
+    GROUP_NONE = "Do not group",
+    GROUP_FAMILY = "By family",
+    GROUP_CREATOR = "By creator",
+
     GRADE_POOR = "Red: more than a second",
     GRADE_FAIR = "Orange: it is noticed",
     GRADE_GOOD = "Green: hardly noticed",

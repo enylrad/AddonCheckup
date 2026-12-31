@@ -5,7 +5,7 @@
 ------------------------------------------------------------------------------]]
 
 local _, ns = ...
-local Database, History = ns.Database, ns.History
+local History, Report = ns.History, ns.Report
 
 local QUIET_TIME = 5 -- milliseconds: less than this reads "0.00 s" in the list
 
@@ -74,7 +74,7 @@ local function IsSeen(addon)
         and (not next(grades) or grades[History:GetGrade(addon.score)] == true)
         and (not next(creators) or creators[addon.creator] == true)
         and not (hidden.QUIET and addon.freeze < QUIET_TIME)
-        and not (hidden.SKIPPED and Database:GetAnswer(addon.name) == Database.SKIP)
+        and not (hidden.SKIPPED and Report:IsSkipped(addon))
 end
 
 --- @param addons table[] of a summary that has its scores and is described: see Report:Describe

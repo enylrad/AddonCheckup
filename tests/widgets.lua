@@ -142,7 +142,7 @@ function methods:SetDefaultCallback(reset)
 end
 
 function methods:ValidateResetState()
-    self.ResetButton:SetShown(not self.isDefault())
+    self.ResetButton:SetShown(self.isDefault ~= nil and not self.isDefault())
 end
 
 local function IsVisible(widget)
@@ -306,21 +306,23 @@ end
 --- What the menu of a button has, line by line: a title is its text, and a choice is { text, isChosen, choose }.
 function screen.openMenu(button)
     local owner, lines = assert(Find(button), "nothing says " .. button), {}
+    local function AddChoice(_, text, isSelected, setSelected)
+        lines[#lines + 1] = {
+            text = text,
+            isChosen = isSelected(),
+            choose = function()
+                setSelected()
+                owner:ValidateResetState()
+            end,
+        }
+    end
     owner.fillMenu(owner, {
         SetScrollMode = function() end,
         CreateTitle = function(_, text)
             lines[#lines + 1] = text
         end,
-        CreateCheckbox = function(_, text, isSelected, setSelected)
-            lines[#lines + 1] = {
-                text = text,
-                isChosen = isSelected(),
-                choose = function()
-                    setSelected()
-                    owner:ValidateResetState()
-                end,
-            }
-        end,
+        CreateCheckbox = AddChoice,
+        CreateRadio = AddChoice,
     })
     return lines
 end

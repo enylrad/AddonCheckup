@@ -34,6 +34,7 @@ Core\Database.lua
 Core\Report.lua
 Core\History.lua
 Core\Filter.lua
+Core\Groups.lua
 
 UI\Theme.lua
 UI\Format.lua
