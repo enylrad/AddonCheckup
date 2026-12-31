@@ -62,6 +62,21 @@ test("each addon has what it took of a frame there, and not what it took before"
     equal(Round(dungeon.overall), 2.25)
 end)
 
+test("what an addon took at the login does not count in the place that comes after", function()
+    game.addons = { "!!!AddonCheckup", "GnollYoga", "OgreMath" }
+    local ns, places = suite.login(), {}
+    ns.Play:OnPlaceFinished(function(place)
+        places[#places + 1] = place
+    end)
+    game.frame(12000, { GnollYoga = 11000 })
+    game.quiet(3000)
+    game.travel(DUNGEON)
+    Play(10, 50, { GnollYoga = 1, OgreMath = 0.5 })
+    game.travel(WORLD)
+    local dungeon = places[#places]
+    equal({ Round(dungeon.costs.GnollYoga), Round(dungeon.costs.OgreMath) }, { 1, 0.5 })
+end)
+
 test("a loading screen inside the same place does not finish it, and is not counted", function()
     local places = EnterDungeon()
     Play(2, 50, { GnollYoga = 2 })
