@@ -4,14 +4,14 @@ local test, equal, game, screen = suite.test, suite.equal, suite.game, suite.scr
 local QUIET_TIME = 3000
 
 local function Command(text)
-    _G.SlashCmdList.SLOWBOOT(text)
+    _G.SlashCmdList.ADDONCHECKUP(text)
 end
 
 --- Logs in with an addon that freezes the game for 3 seconds, and with the warning off. `before` is called before the
 --- measure ends.
 local function LogIn(before)
-    game.addons = { "!!!SlowBoot", "RealAddon" }
-    game.memory = { ["!!!SlowBoot"] = 1024, RealAddon = 1024 }
+    game.addons = { "!!!AddonCheckup", "RealAddon" }
+    game.memory = { ["!!!AddonCheckup"] = 1024, RealAddon = 1024 }
     local ns = suite.login({ isWarningOn = false })
     if before then
         before()
@@ -21,13 +21,13 @@ local function LogIn(before)
     return ns
 end
 
-test("the example shows none of the addons of the player, and tells the truth about SlowBoot", function()
+test("the example shows none of the addons of the player, and tells the truth about AddonCheckup", function()
     LogIn()
     Command("demo")
     equal(screen.has("RealAddon"), false)
     equal(screen.has("MurlocKaraoke 2.2 s"), true)
-    equal(screen.getLine("!!!SlowBoot").memory, "1.0 MB")
-    equal(game.chat, { "SlowBoot: this is an example, and these addons do not exist. Type /slowboot to see yours." })
+    equal(screen.getLine("!!!AddonCheckup").memory, "1.0 MB")
+    equal(game.chat, { "AddonCheckup: this is an example, and these addons do not exist. Type /checkup to see yours." })
 end)
 
 test("what is answered in the example is not saved", function()
@@ -35,11 +35,11 @@ test("what is answered in the example is not saved", function()
     Command("demo")
     screen.click("Skip")
     equal(ns.Database:GetAnswer("MurlocKaraoke"), "SKIP")
-    equal(_G.SlowBootDB, {
+    equal(_G.AddonCheckupDB, {
         schema = 1,
         isWarningOn = false,
         answers = {},
-        history = { ["!!!SlowBoot"] = { 0 }, RealAddon = { 3000 } },
+        history = { ["!!!AddonCheckup"] = { 0 }, RealAddon = { 3000 } },
     })
 end)
 

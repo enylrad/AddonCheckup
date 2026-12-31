@@ -1,5 +1,5 @@
 --[[----------------------------------------------------------------------------
-    SlowBoot - Theme
+    AddonCheckup - Theme
     The looks of the window. Its pieces are the ones of the game, so there is no
     image of the addon to load.
 ------------------------------------------------------------------------------]]

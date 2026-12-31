@@ -1,4 +1,4 @@
-# SlowBoot
+# AddonCheckup
 
 An addon for **World of Warcraft: Forever** and **Retail** that tells which addons freeze the game when you log in, and
 how much each one weighs.
@@ -18,8 +18,8 @@ be copied as a text.
 The first time that an addon is to blame, it asks whether to skip it in the check. A skipped addon is not a reason to
 warn, and it can be undone in the list. A `/reload` never opens the window by itself.
 
-`/slowboot` opens and closes the window at any moment, and `/slowboot demo` shows an example with addons that do not
-exist. It speaks English, Spanish, French, German, Portuguese and Italian.
+`/checkup` or `/addoncheckup` opens and closes the window at any moment, and `/checkup demo` shows an example with
+addons that do not exist. It speaks English, Spanish, French, German, Portuguese and Italian.
 
 It is in development, and there is no published version yet.
 
@@ -31,8 +31,8 @@ From a clone, link it into both games:
 ./tools/link-wow.ps1 -WowRoot "D:\Games\World of Warcraft"
 ```
 
-The folder in the game is `!!!SlowBoot`, and it has to be: the game loads the addons in the order of the names of their
-folders, and only who loads first can measure the others.
+The folder in the game is `!!!AddonCheckup`, and it has to be: the game loads the addons in the order of the names of
+their folders, and only who loads first can measure the others.
 
 ## Development
 

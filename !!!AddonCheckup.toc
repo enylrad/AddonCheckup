@@ -1,5 +1,5 @@
 ## Interface: 120107, 16001
-## Title: SlowBoot
+## Title: AddonCheckup
 ## Notes: Tells you which addons freeze the game when you log in, and how much each one weighs.
 ## Notes-esES: Te dice qué addons congelan el juego al entrar y cuánto pesa cada uno.
 ## Notes-esMX: Te dice qué addons congelan el juego al entrar y cuánto pesa cada uno.
@@ -17,7 +17,7 @@
 ## Category-ptBR: Ferramentas de desenvolvimento
 ## Category-itIT: Strumenti di sviluppo
 ## IconTexture: Interface\Icons\INV_Misc_PocketWatch_01
-## SavedVariables: SlowBootDB
+## SavedVariables: AddonCheckupDB
 
 Core\Clock.lua
 Core\Freeze.lua
@@ -45,4 +45,4 @@ UI\Copy.lua
 UI\Window.lua
 UI\Demo.lua
 
-SlowBoot.lua
+AddonCheckup.lua

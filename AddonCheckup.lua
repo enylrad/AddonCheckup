@@ -1,8 +1,8 @@
 --[[----------------------------------------------------------------------------
-    SlowBoot - Bootstrap
+    AddonCheckup - Bootstrap
     Loaded last. When the measure is over it opens the window if it is worth it,
-    and never in combat. /slowboot opens it at any moment, and
-    /slowboot demo opens an example.
+    and never in combat. /checkup opens it at any moment, and /checkup demo opens
+    an example.
 ------------------------------------------------------------------------------]]
 
 local _, ns = ...
@@ -60,8 +60,9 @@ Freeze:OnFinished(function()
     end
 end)
 
-SLASH_SLOWBOOT1 = "/slowboot"
-SlashCmdList.SLOWBOOT = function(text)
+SLASH_ADDONCHECKUP1 = "/addoncheckup"
+SLASH_ADDONCHECKUP2 = "/checkup"
+SlashCmdList.ADDONCHECKUP = function(text)
     local isMeasured = C_AddOnProfiler.IsEnabled()
     local open = text:lower():match("%a+") == DEMO and OpenDemo or Open
     if open == Open and not isMeasured then

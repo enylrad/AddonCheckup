@@ -1,5 +1,5 @@
 --[[----------------------------------------------------------------------------
-    SlowBoot - Copy
+    AddonCheckup - Copy
     The addons of the list as a text, to paste it somewhere else. An addon cannot
     write in the clipboard, so the text is shown selected, over the list, for the
     player to copy it.
@@ -23,7 +23,7 @@ local box
 --- @return string
 local function BuildText(title, addons, sum)
     local columns = { L.COLUMN_FREEZE, L.COLUMN_LOAD, L.COLUMN_MEMORY, L.COLUMN_SCORE, L.COLUMN_NAME }
-    local lines = { "SlowBoot" .. SEPARATOR .. title, sum, "", table.concat(columns, SEPARATOR) }
+    local lines = { "AddonCheckup" .. SEPARATOR .. title, sum, "", table.concat(columns, SEPARATOR) }
     for _, addon in ipairs(addons) do
         lines[#lines + 1] = table.concat({
             Format:Seconds(addon.freeze, 2),

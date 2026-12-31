@@ -1,5 +1,5 @@
 --[[----------------------------------------------------------------------------
-    SlowBoot - History
+    AddonCheckup - History
     What each addon froze the game in the last logins, to tell the one that does
     it always from the one that did it once, and the score that comes out of it.
 

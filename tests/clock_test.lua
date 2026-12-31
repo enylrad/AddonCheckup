@@ -3,11 +3,11 @@ local test, equal, game = suite.test, suite.equal, suite.game
 
 test("each addon took what went by since the one before", function()
     local ns = suite.load()
-    game.loadAddOn("!!!SlowBoot", 1)
+    game.loadAddOn("!!!AddonCheckup", 1)
     game.loadAddOn("GnollYoga", 250)
     game.loadAddOn("OgreMath", 30)
     equal(ns.Clock.loads, {
-        { name = "!!!SlowBoot", milliseconds = 1 },
+        { name = "!!!AddonCheckup", milliseconds = 1 },
         { name = "GnollYoga", milliseconds = 250 },
         { name = "OgreMath", milliseconds = 30 },
     })

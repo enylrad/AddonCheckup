@@ -1,4 +1,4 @@
--- SlowBoot - English texts. The other languages have the same keys, in the same place.
+-- AddonCheckup - English texts. The other languages have the same keys, in the same place.
 local _, ns = ...
 
 ns.Locales = ns.Locales or {}
@@ -28,7 +28,7 @@ ns.Locales.enUS = {
     GRADE_FAIR = "Orange: it is noticed",
     GRADE_GOOD = "Green: hardly noticed",
 
-    SUM_ALL = "%d addons · SlowBoot took %s",
+    SUM_ALL = "%d addons · AddonCheckup took %s",
     SUM_SEEN = "%d of %d addons · froze %s · load %s · %s",
 
     COLUMN_SCORE = "Score",
@@ -64,10 +64,10 @@ ns.Locales.enUS = {
 
     OPTION_WARN = "Warn me when I log in if there was a freeze",
 
-    COMMAND_MEASURING = "SlowBoot is still measuring. The window opens when it ends.",
-    COMMAND_COMBAT = "SlowBoot: the window opens when the combat ends.",
-    COMMAND_NO_PROFILER = "SlowBoot: this game does not measure its addons, so there is nothing to show.",
-    COMMAND_DEMO = "SlowBoot: this is an example, and these addons do not exist. Type /slowboot to see yours.",
+    COMMAND_MEASURING = "AddonCheckup is still measuring. The window opens when it ends.",
+    COMMAND_COMBAT = "AddonCheckup: the window opens when the combat ends.",
+    COMMAND_NO_PROFILER = "AddonCheckup: this game does not measure its addons, so there is nothing to show.",
+    COMMAND_DEMO = "AddonCheckup: this is an example, and these addons do not exist. Type /checkup to see yours.",
 
     DECIMAL_SEPARATOR = ".",
     UNIT_SECONDS = "%s s",

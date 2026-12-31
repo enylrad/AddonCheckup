@@ -1,5 +1,5 @@
 --[[----------------------------------------------------------------------------
-    SlowBoot - Freeze
+    AddonCheckup - Freeze
     Which frames were slow as the character entered the world, and what the game
     says that each addon took of them.
 

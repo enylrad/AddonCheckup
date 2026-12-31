@@ -10,7 +10,7 @@ paths:
   `debug`. `time()` and `date()` are globals of the game.
 - **One namespace.** Every file starts with `local _, ns = ...` and hangs its module from `ns`. No new global: the ones
   that exist are listed in `.luacheckrc`.
-- **A new file goes into `!!!SlowBoot.toc` in the same commit**, after what it needs.
+- **A new file goes into `!!!AddonCheckup.toc` in the same commit**, after what it needs.
 - **Two games, one code.** Forever and Retail share every API used here. One that is only in one of them is not used.
 - **Say how sure you are of an API.** The source is [Gethe/wow-ui-source](https://github.com/Gethe/wow-ui-source),
   branches `forever` and `live`. What only the game can answer is asked with the probe before anything is built on it.

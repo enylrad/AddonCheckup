@@ -1,5 +1,5 @@
 --[[----------------------------------------------------------------------------
-    SlowBoot - Localization
+    AddonCheckup - Localization
     Gives the texts in the language of the client, and in English when there is
     no translation. The files of Locales/ load before this one.
 ------------------------------------------------------------------------------]]

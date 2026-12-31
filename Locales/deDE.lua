@@ -1,4 +1,4 @@
--- SlowBoot - German texts.
+-- AddonCheckup - German texts.
 local _, ns = ...
 
 ns.Locales = ns.Locales or {}
@@ -28,7 +28,7 @@ ns.Locales.deDE = {
     GRADE_FAIR = "Orange: man merkt es",
     GRADE_GOOD = "Grün: kaum zu merken",
 
-    SUM_ALL = "%d Addons · SlowBoot brauchte %s",
+    SUM_ALL = "%d Addons · AddonCheckup brauchte %s",
     SUM_SEEN = "%d von %d Addons · Ruckler %s · Laden %s · %s",
 
     COLUMN_SCORE = "Note",
@@ -64,10 +64,10 @@ ns.Locales.deDE = {
 
     OPTION_WARN = "Beim Einloggen warnen, wenn das Spiel eingefroren war",
 
-    COMMAND_MEASURING = "SlowBoot misst noch. Das Fenster öffnet sich danach.",
-    COMMAND_COMBAT = "SlowBoot: Das Fenster öffnet sich nach dem Kampf.",
-    COMMAND_NO_PROFILER = "SlowBoot: Dieses Spiel misst seine Addons nicht, daher gibt es nichts zu zeigen.",
-    COMMAND_DEMO = "SlowBoot: Dies ist ein Beispiel, und diese Addons gibt es nicht. Eure zeigt /slowboot.",
+    COMMAND_MEASURING = "AddonCheckup misst noch. Das Fenster öffnet sich danach.",
+    COMMAND_COMBAT = "AddonCheckup: Das Fenster öffnet sich nach dem Kampf.",
+    COMMAND_NO_PROFILER = "AddonCheckup: Dieses Spiel misst seine Addons nicht, daher gibt es nichts zu zeigen.",
+    COMMAND_DEMO = "AddonCheckup: Dies ist ein Beispiel, und diese Addons gibt es nicht. Eure zeigt /checkup.",
 
     DECIMAL_SEPARATOR = ",",
     UNIT_SECONDS = "%s s",

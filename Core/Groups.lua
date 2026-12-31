@@ -1,5 +1,5 @@
 --[[----------------------------------------------------------------------------
-    SlowBoot - Groups
+    AddonCheckup - Groups
     Joins addons by family or by creator, to see what they cost all together.
 ------------------------------------------------------------------------------]]
 

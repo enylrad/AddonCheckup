@@ -1,10 +1,10 @@
 --[[----------------------------------------------------------------------------
-    SlowBoot - Demo
+    AddonCheckup - Demo
     An example of the window, with addons that do not exist: to see what it
     tells before there is a freeze, and for the screenshots, where a real addon
     would be shown in public as the fault of a slow login.
 
-    Only what SlowBoot says of itself is true. The example is created when
+    Only what AddonCheckup says of itself is true. The example is created when
     somebody asks for it.
 ------------------------------------------------------------------------------]]
 
@@ -49,7 +49,7 @@ local function CreateAddons()
     return addons
 end
 
---- What SlowBoot measured of itself in this login.
+--- What AddonCheckup measured of itself in this login.
 local function GetOwnLine(summary)
     for _, addon in ipairs(summary.addons) do
         if addon.name == ADDON_NAME then

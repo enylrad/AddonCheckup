@@ -1,5 +1,5 @@
 --[[----------------------------------------------------------------------------
-    SlowBoot - Report
+    AddonCheckup - Report
     What the measures mean: how long the game was frozen, which part was of each
     addon, and whether it is worth a warning.
 
@@ -24,7 +24,7 @@ ns.Report = Report
 --- @return table summary
 ---   total   milliseconds that the game was frozen
 ---   game    the part that was not of any addon
----   own     milliseconds that SlowBoot itself took, frozen or not
+---   own     milliseconds that AddonCheckup itself took, frozen or not
 ---   addons  of each one: name, and in milliseconds freeze, worst (its longest frame) and load
 function Report:Build()
     local summary = { total = 0, game = 0, own = Freeze.own, addons = {} }

@@ -1,4 +1,4 @@
--- SlowBoot - Italian texts.
+-- AddonCheckup - Italian texts.
 local _, ns = ...
 
 ns.Locales = ns.Locales or {}
@@ -28,7 +28,7 @@ ns.Locales.itIT = {
     GRADE_FAIR = "Arancione: si nota",
     GRADE_GOOD = "Verde: si nota appena",
 
-    SUM_ALL = "%d addon · SlowBoot ha impiegato %s",
+    SUM_ALL = "%d addon · AddonCheckup ha impiegato %s",
     SUM_SEEN = "%d di %d addon · blocchi %s · caricamento %s · %s",
 
     COLUMN_SCORE = "Voto",
@@ -64,10 +64,10 @@ ns.Locales.itIT = {
 
     OPTION_WARN = "Avvisami all'accesso se il gioco si è bloccato",
 
-    COMMAND_MEASURING = "SlowBoot sta ancora misurando. La finestra si aprirà alla fine.",
-    COMMAND_COMBAT = "SlowBoot: la finestra si aprirà alla fine del combattimento.",
-    COMMAND_NO_PROFILER = "SlowBoot: questo gioco non misura i suoi addon, quindi non c'è nulla da mostrare.",
-    COMMAND_DEMO = "SlowBoot: questo è un esempio, e questi addon non esistono. Scrivi /slowboot per vedere i tuoi.",
+    COMMAND_MEASURING = "AddonCheckup sta ancora misurando. La finestra si aprirà alla fine.",
+    COMMAND_COMBAT = "AddonCheckup: la finestra si aprirà alla fine del combattimento.",
+    COMMAND_NO_PROFILER = "AddonCheckup: questo gioco non misura i suoi addon, quindi non c'è nulla da mostrare.",
+    COMMAND_DEMO = "AddonCheckup: questo è un esempio, e questi addon non esistono. Scrivi /checkup per vedere i tuoi.",
 
     DECIMAL_SEPARATOR = ",",
     UNIT_SECONDS = "%s s",

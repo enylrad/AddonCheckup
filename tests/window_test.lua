@@ -8,7 +8,7 @@ local QUESTION = "Skip this addon in the check?"
 --- was saved, whether it is a /reload, and a function to call before the measure ends.
 local function LogIn(options)
     options = options or {}
-    game.addons = { "!!!SlowBoot", "GnollYoga", "OgreMath", "TrollDentist" }
+    game.addons = { "!!!AddonCheckup", "GnollYoga", "OgreMath", "TrollDentist" }
     game.memory = { GnollYoga = 2048, OgreMath = 512 }
     local ns = suite.login(options.saved, options.isReload)
     if options.before then
@@ -21,7 +21,7 @@ local function LogIn(options)
 end
 
 local function Command()
-    _G.SlashCmdList.SLOWBOOT("")
+    _G.SlashCmdList.ADDONCHECKUP("")
 end
 
 test("after a freeze it says how long it was and whose fault it was", function()
@@ -63,7 +63,7 @@ end)
 test("clicking a column orders by it", function()
     LogIn()
     screen.click("Addon")
-    equal(screen.getLine("!!!SlowBoot").order, 1)
+    equal(screen.getLine("!!!AddonCheckup").order, 1)
     screen.click("Memory")
     equal(screen.getLine("GnollYoga").order, 1)
 end)
@@ -99,7 +99,7 @@ end)
 
 test("nothing of the window is created if there was no freeze", function()
     local widgets = screen.count()
-    game.addons = { "!!!SlowBoot", "GnollYoga" }
+    game.addons = { "!!!AddonCheckup", "GnollYoga" }
     suite.login()
     game.quiet(QUIET_TIME)
     equal(screen.count(), widgets)
@@ -108,7 +108,7 @@ test("nothing of the window is created if there was no freeze", function()
 end)
 
 test("the command opens it without a freeze, and closes it", function()
-    game.addons = { "!!!SlowBoot", "GnollYoga" }
+    game.addons = { "!!!AddonCheckup", "GnollYoga" }
     suite.login()
     game.quiet(QUIET_TIME)
     Command()
@@ -149,7 +149,7 @@ end)
 
 test("the command in the middle of the measure opens it when it ends", function()
     LogIn({ isReload = true, before = Command })
-    equal(game.chat, { "SlowBoot is still measuring. The window opens when it ends." })
+    equal(game.chat, { "AddonCheckup is still measuring. The window opens when it ends." })
     equal(screen.has("GnollYoga 3.0 s"), true)
 end)
 
@@ -162,7 +162,7 @@ test("without the profiler of the game the command says why there is nothing", f
 end)
 
 test("a part that would read 0.0 s is not shown", function()
-    game.addons = { "!!!SlowBoot", "GnollYoga", "OgreMath" }
+    game.addons = { "!!!AddonCheckup", "GnollYoga", "OgreMath" }
     suite.login()
     game.frame(100.1, { GnollYoga = 40.1, OgreMath = 0.3 })
     game.frame(2000.2, { GnollYoga = 1000.3 })
@@ -172,7 +172,7 @@ test("a part that would read 0.0 s is not shown", function()
 end)
 
 test("it also opens when there is no other addon", function()
-    game.addons = { "!!!SlowBoot" }
+    game.addons = { "!!!AddonCheckup" }
     suite.login()
     game.frame(2000, {})
     game.quiet(QUIET_TIME)

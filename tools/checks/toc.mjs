@@ -9,7 +9,7 @@ import { TOC_FILE, createReport, listFiles, readText, repositoryRoot } from './l
 /** Its frame has to be the first one to hear each event: it is what measures the others. */
 const FIRST_LUA_FILE = 'Core/Clock.lua';
 /** The bootstrap: it uses the modules, so all of them must be loaded before. */
-const LAST_LUA_FILE = 'SlowBoot.lua';
+const LAST_LUA_FILE = 'AddonCheckup.lua';
 /** The game cuts a longer TOC line. */
 const MAX_TOC_LINE_LENGTH = 1024;
 /** Languages the product speaks besides English. Each needs its own description and category in the TOC. */

@@ -1,5 +1,5 @@
 --[[----------------------------------------------------------------------------
-    SlowBoot - Format
+    AddonCheckup - Format
     How the numbers are written in the language of the player.
 ------------------------------------------------------------------------------]]
 
