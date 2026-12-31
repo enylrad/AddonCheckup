@@ -1,0 +1,17 @@
+# Editor and OS artifacts
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
+
+# Packaging output
+.release/
+*.zip
+
+# Tools installed by tools/setup.ps1 and by npm
+tools/bin/
+node_modules/
+
+# Personal settings of Claude Code
+.claude/settings.local.json
