@@ -60,7 +60,7 @@ test("the score of an addon is the one of what is usual, and the worst goes firs
     local ns = suite.login({ history = { GnollYoga = { 1000, 1000, 0 }, OgreMath = { 0, 0, 9000 } } })
     local summary = ns.Report:Build()
     ns.History:Score(summary)
-    ns.Report:Sort(summary, "score")
+    ns.Report:Sort(summary, { field = "score" })
     equal({ summary.addons[1].name, summary.addons[1].score }, { "GnollYoga", 50 })
     equal({ summary.addons[3].name, summary.addons[3].score }, { "OgreMath", 100 })
 end)

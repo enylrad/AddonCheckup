@@ -37,7 +37,7 @@ ns.List = List
 local summary, box, empty
 local onSeen
 local headers = {}
-local sortedBy = "freeze"
+local order = { field = "freeze", isReversed = false }
 local biggest -- the longest freeze of a line, which fills it
 local opened = {} -- { [name of a group] = true }
 
@@ -215,13 +215,11 @@ local function BuildLines(entries)
 end
 
 function List:Refresh()
-    Report:Sort(summary, sortedBy)
-    for _, header in ipairs(headers) do
-        header.arrow:SetShown(header.field == sortedBy)
-    end
+    Report:Sort(summary, order)
+    Pieces:ShowOrder(headers, order)
     local seen = Filter:Apply(summary.addons)
     local entries = Groups:Build(seen, Tools.groupKind)
-    Report:Sort({ addons = entries }, sortedBy)
+    Report:Sort({ addons = entries }, order)
     -- Without groups a line is as full with a filter as without it.
     biggest = 1
     for _, entry in ipairs(Tools.groupKind == Groups.NONE and summary.addons or entries) do
@@ -244,8 +242,7 @@ local function AddHeader(parent, column, left, right)
         Pieces:AddHeader(parent, column, left, right)
         return
     end
-    headers[#headers + 1] = Pieces:AddSortHeader(parent, column, left, right, function()
-        sortedBy = column.field
+    headers[#headers + 1] = Pieces:AddSortHeader(parent, column, left, right, order, function()
         List:Refresh()
     end)
 end

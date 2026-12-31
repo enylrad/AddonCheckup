@@ -97,14 +97,20 @@ function Report:IsSkipped(addon)
     return not addon.addons and Database:GetAnswer(addon.name) == Database.SKIP
 end
 
---- Orders the addons by one of their fields, the worst first, or by name. The skipped ones go last.
---- @param field string "name", "score", "freeze", "load" or "memory"
-function Report:Sort(summary, field)
+--- Orders the addons by one of their fields, the worst first, or by name. The skipped ones go last, also when the order
+--- is turned around.
+--- @param order table { field, isReversed }: the field is "name", "score", "freeze", "load" or "memory"
+function Report:Sort(summary, order)
+    local field = order.field
     table.sort(summary.addons, function(one, other)
         local isOneSkipped, isOtherSkipped = self:IsSkipped(one), self:IsSkipped(other)
         if isOneSkipped ~= isOtherSkipped then
             return isOtherSkipped
-        elseif field ~= "name" and one[field] ~= other[field] then
+        end
+        if order.isReversed then
+            one, other = other, one
+        end
+        if field ~= "name" and one[field] ~= other[field] then
             if field == "score" then
                 return one.score < other.score -- the only one that is worse when it is lower
             end

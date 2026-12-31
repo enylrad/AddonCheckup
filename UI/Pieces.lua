@@ -155,9 +155,11 @@ function Pieces:AddHeader(parent, column, left, right)
     return header
 end
 
---- A header that orders the list when it is clicked. Its arrow is shown by the list.
---- @param onClick function
-function Pieces:AddSortHeader(parent, column, left, right, onClick)
+--- A header that orders the list when it is clicked, and turns the order around when it is clicked again. ShowOrder
+--- shows its arrow.
+--- @param order table { field, isReversed } of the list, which it changes
+--- @param onChange function called when the order is another one
+function Pieces:AddSortHeader(parent, column, left, right, order, onChange)
     local header = self:AddHeader(parent, column, left, right)
     local gap = self.LIST_MARGIN / 2
     header.field = column.field
@@ -166,8 +168,26 @@ function Pieces:AddSortHeader(parent, column, left, right, onClick)
     local side = column.align == "LEFT" and "RIGHT" or "LEFT"
     header.arrow:SetPoint(column.align, header.label, side, column.align == "LEFT" and gap or -gap, 0)
     header.arrow:Hide()
-    header:SetScript("OnClick", onClick)
+    header:SetScript("OnClick", function()
+        order.isReversed = order.field == column.field and not order.isReversed
+        order.field = column.field
+        onChange()
+    end)
     return header
+end
+
+--- Leaves only the arrow of the column that the list is ordered by, upside down if the order is turned around.
+--- @param headers table[] the ones of AddSortHeader
+--- @param order table { field, isReversed }
+function Pieces:ShowOrder(headers, order)
+    local top, bottom = 0, 1 -- of the picture
+    if order.isReversed then
+        top, bottom = bottom, top
+    end
+    for _, header in ipairs(headers) do
+        header.arrow:SetShown(header.field == order.field)
+        header.arrow:SetTexCoord(0, 1, top, bottom)
+    end
 end
 
 --- A list that scrolls and fills `parent`, under the room of its headers.

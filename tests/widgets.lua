@@ -49,6 +49,7 @@ for _, name in ipairs({
     "SetPoint",
     "SetSize",
     "SetStartPoint",
+    "SetTexCoord",
     "SetThickness",
     "SetWordWrap",
     "StartMoving",
