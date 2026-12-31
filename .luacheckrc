@@ -3,7 +3,8 @@
 std = "lua51"
 max_line_length = 120
 
-exclude_files = { ".release/", "node_modules/" }
+-- .claude/worktrees/ can hold whole copies of the repository, one for each session that works on it.
+exclude_files = { ".claude/worktrees/", ".release/", "node_modules/" }
 
 ignore = {
     -- A method that does not use its object still takes it, so that it is called like the others.

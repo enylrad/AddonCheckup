@@ -10,8 +10,8 @@ export const repositoryRoot = join(dirname(fileURLToPath(import.meta.url)), '..'
 export const ADDON_NAME = '!!!SlowBoot';
 export const TOC_FILE = `${ADDON_NAME}.toc`;
 
-/** Folders whose Lua is not the addon's own code. */
-const FOREIGN_FOLDERS = new Set(['.git', '.release', 'Libs', 'node_modules', 'tests', 'tools']);
+/** Folders whose Lua is not the addon's own code. `.claude` can hold whole copies of the repository, in `worktrees`. */
+const FOREIGN_FOLDERS = new Set(['.claude', '.git', '.release', 'Libs', 'node_modules', 'tests', 'tools']);
 
 export function readText(relativePath) {
     return readFileSync(join(repositoryRoot, relativePath), 'utf8');
