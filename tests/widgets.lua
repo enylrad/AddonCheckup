@@ -39,6 +39,7 @@ for _, name in ipairs({
     "SetFrameStrata",
     "SetHeight",
     "SetHitRectInsets",
+    "SetFocus",
     "SetJustifyH",
     "SetMovable",
     "SetPoint",
@@ -91,6 +92,10 @@ end
 
 function methods:SetScript(name, script)
     self.scripts[name] = script
+end
+
+function methods:HighlightText()
+    screen.selected = self.text
 end
 
 function methods:HookScript(name, script)
@@ -171,6 +176,8 @@ function _G.CreateFrame(kind, _, parent, template)
         frame.TitleContainer.TitleText = NewWidget("FontString", frame.TitleContainer)
     elseif template == "UICheckButtonTemplate" then
         frame.Text = NewWidget("FontString", frame)
+    elseif template == "InputScrollFrameTemplate" then
+        frame.EditBox, frame.CharCount = NewWidget("EditBox", frame), NewWidget("FontString", frame)
     elseif template == "SearchBoxTemplate" then
         frame.Instructions = NewWidget("FontString", frame)
     elseif template == "WowStyle1FilterDropdownTemplate" then

@@ -58,6 +58,10 @@ ns.Locales.deDE = {
     SKIP_NOTE = "Es löst keine Warnung aus.",
     SKIP_UNDO = "Wieder warnen",
 
+    COPY_BUTTON = "Bericht kopieren",
+    COPY_HELP = "Drückt Strg+C, um zu kopieren, was die Liste zeigt.",
+    COPY_CLOSE = "Schließen",
+
     OPTION_WARN = "Beim Einloggen warnen, wenn das Spiel eingefroren war",
 
     COMMAND_MEASURING = "SlowBoot misst noch. Das Fenster öffnet sich danach.",

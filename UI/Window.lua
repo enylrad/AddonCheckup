@@ -5,8 +5,8 @@
 ------------------------------------------------------------------------------]]
 
 local _, ns = ...
-local Database, Filter, Format, L = ns.Database, ns.Filter, ns.Format, ns.L
-local List, Pieces, Theme, Tools = ns.List, ns.Pieces, ns.Theme, ns.Tools
+local Copy, Database, Filter, Format, L = ns.Copy, ns.Database, ns.Filter, ns.Format, ns.L
+local History, List, Pieces, Theme, Tools = ns.History, ns.List, ns.Pieces, ns.Theme, ns.Tools
 
 local FRAME_NAME = "SlowBootWindow" -- the game needs one to close it with Escape
 local WIDTH, HEIGHT = 600, 470
@@ -23,6 +23,7 @@ local Window = {}
 ns.Window = Window
 
 local window, summary
+local seen = {} -- the addons of the list, in its order
 local parts = {} -- of the bar: the worst addon, the others and the game
 
 --- A part of the bar, with its square and its text below.
@@ -45,6 +46,27 @@ local function AddPart(color)
     parts[#parts + 1] = part
 end
 
+--- How long the game was frozen.
+--- @param color number[]|nil of Theme, to paint the time
+local function DescribeFreeze(color)
+    if summary.total <= 0 then
+        return L.WINDOW_SMOOTH
+    end
+    local time = Format:Seconds(summary.total)
+    return L.WINDOW_FROZEN:format(color and Format:Paint(time, color) or time)
+end
+
+--- What the addons of the list add up to.
+local function DescribeSum()
+    if not Filter:IsOn() then
+        return L.SUM_ALL:format(#seen, Format:Milliseconds(summary.own))
+    end
+    local sum = Filter:Sum(seen)
+    local freeze, load, memory =
+        Format:Seconds(sum.freeze, 2), Format:Seconds(sum.load, 2), Format:Megabytes(sum.memory)
+    return L.SUM_SEEN:format(#seen, #summary.addons, freeze, load, memory)
+end
+
 local function AddFoot()
     local check = CreateFrame("CheckButton", nil, window, Theme.CHECK_BOX)
     check:SetSize(CHECK_SIZE, CHECK_SIZE)
@@ -61,15 +83,10 @@ local function AddFoot()
 end
 
 --- Says what the addons of the list add up to. The title and the bar always tell the whole login.
-local function ShowSum(seen)
-    if not Filter:IsOn() then
-        window.sum:SetText(L.SUM_ALL:format(#seen, Format:Milliseconds(summary.own)))
-        return
-    end
-    local sum = Filter:Sum(seen)
-    local freeze, load, memory =
-        Format:Seconds(sum.freeze, 2), Format:Seconds(sum.load, 2), Format:Megabytes(sum.memory)
-    window.sum:SetText(L.SUM_SEEN:format(#seen, #summary.addons, freeze, load, memory))
+local function ShowSum(newSeen)
+    seen = newSeen
+    Copy:Hide() -- its text is the one of the list before
+    window.sum:SetText(DescribeSum())
 end
 
 local function Create()
@@ -112,6 +129,11 @@ local function Create()
     inset:SetPoint("TOPLEFT", MARGIN, -LIST_TOP)
     inset:SetPoint("BOTTOMRIGHT", -MARGIN, FOOT_HEIGHT + SUM_HEIGHT)
     List:Create(inset, ShowSum)
+
+    local copy = Pieces:AddButton(window, L.COPY_BUTTON, function()
+        Copy:Show(inset, DescribeFreeze(), seen, DescribeSum())
+    end)
+    copy:SetPoint("BOTTOMRIGHT", -MARGIN, (FOOT_HEIGHT - Pieces.BUTTON_HEIGHT) / 2)
 end
 
 --- Shows a part as long as its milliseconds, with its text, or nothing if it is too small.
@@ -139,12 +161,7 @@ function Window:Show(newSummary)
     if not window then
         Create()
     end
-    if summary.total > 0 then
-        local color = Theme.GRADES[ns.History:GetGrade(ns.History:Rate(summary.total))]
-        window.title:SetText(L.WINDOW_FROZEN:format(Format:Paint(Format:Seconds(summary.total), color)))
-    else
-        window.title:SetText(L.WINDOW_SMOOTH)
-    end
+    window.title:SetText(DescribeFreeze(Theme.GRADES[History:GetGrade(History:Rate(summary.total))]))
     local worst = GetWorst(summary.addons)
     local others = summary.total - summary.game - worst.freeze
     FillPart(parts[1], worst.freeze, summary.total, worst.name .. " %s")

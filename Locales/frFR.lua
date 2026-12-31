@@ -58,6 +58,10 @@ ns.Locales.frFR = {
     SKIP_NOTE = "Il ne déclenche pas d'avertissement.",
     SKIP_UNDO = "Avertir à nouveau",
 
+    COPY_BUTTON = "Copier le rapport",
+    COPY_HELP = "Appuyez sur Ctrl+C pour copier ce que montre la liste.",
+    COPY_CLOSE = "Fermer",
+
     OPTION_WARN = "M'avertir à la connexion si le jeu s'est figé",
 
     COMMAND_MEASURING = "SlowBoot mesure encore. La fenêtre s'ouvrira à la fin.",

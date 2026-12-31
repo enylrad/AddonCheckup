@@ -12,7 +12,8 @@ for more than a second, a window opens by itself, never in combat, and says:
   happens from what happened once.
 
 The list can be searched by addon or creator, and filtered by score and by creator. It can also join the parts of an
-addon, or everything of a creator, in one line. Under it is what the addons that are seen add up to.
+addon, or everything of a creator, in one line. Under it is what the addons that are seen add up to, and all of it can
+be copied as a text.
 
 The first time that an addon is to blame, it asks whether to skip it in the check. A skipped addon is not a reason to
 warn, and it can be undone in the list. A `/reload` never opens the window by itself.
