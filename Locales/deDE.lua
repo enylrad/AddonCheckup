@@ -140,6 +140,8 @@ ns.Locales.deDE = {
     DAY_YESTERDAY = "Gestern %s",
 
     OPTION_WARN = "Beim Einloggen warnen, wenn das Spiel eingefroren war",
+    ADDON_LIST = "Addon-Liste",
+    ADDON_LIST_COMBAT = "AddonCheckup: Die Addon-Liste lässt sich im Kampf nicht öffnen.",
 
     COMMAND_MEASURING = "AddonCheckup misst noch. Das Fenster öffnet sich danach.",
     COMMAND_COMBAT = "AddonCheckup: Das Fenster öffnet sich nach dem Kampf.",

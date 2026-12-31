@@ -140,6 +140,8 @@ ns.Locales.enUS = {
     DAY_YESTERDAY = "Yesterday %s",
 
     OPTION_WARN = "Warn me when I log in if there was a freeze",
+    ADDON_LIST = "Addon list",
+    ADDON_LIST_COMBAT = "AddonCheckup: the list of addons cannot be opened in combat.",
 
     COMMAND_MEASURING = "AddonCheckup is still measuring. The window opens when it ends.",
     COMMAND_COMBAT = "AddonCheckup: the window opens when the combat ends.",

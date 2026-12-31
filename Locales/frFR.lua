@@ -140,6 +140,8 @@ ns.Locales.frFR = {
     DAY_YESTERDAY = "Hier %s",
 
     OPTION_WARN = "M'avertir à la connexion si le jeu s'est figé",
+    ADDON_LIST = "Liste des addons",
+    ADDON_LIST_COMBAT = "AddonCheckup : la liste des addons ne peut pas s'ouvrir en combat.",
 
     COMMAND_MEASURING = "AddonCheckup mesure encore. La fenêtre s'ouvrira à la fin.",
     COMMAND_COMBAT = "AddonCheckup : la fenêtre s'ouvrira à la fin du combat.",

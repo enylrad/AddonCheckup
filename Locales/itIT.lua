@@ -140,6 +140,8 @@ ns.Locales.itIT = {
     DAY_YESTERDAY = "Ieri %s",
 
     OPTION_WARN = "Avvisami all'accesso se il gioco si è bloccato",
+    ADDON_LIST = "Lista addon",
+    ADDON_LIST_COMBAT = "AddonCheckup: la lista degli addon non si può aprire in combattimento.",
 
     COMMAND_MEASURING = "AddonCheckup sta ancora misurando. La finestra si aprirà alla fine.",
     COMMAND_COMBAT = "AddonCheckup: la finestra si aprirà alla fine del combattimento.",
