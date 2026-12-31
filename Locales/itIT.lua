@@ -74,12 +74,12 @@ ns.Locales.itIT = {
     PLACES_CLEAR = "Elimina tutto",
     PLACES_CLEAR_SURE = "Sicuro? Elimina tutto",
 
-    RESULT_BACK = "Torna alla lista",
+    RESULT_BACK = "Indietro",
 
     CARD_RATE = "FPS in media",
     CARD_LOW = "FPS al peggio",
     CARD_FREEZES = "blocchi",
-    CARD_SHARE = "per gli addon",
+    CARD_SHARE = "usano gli addon",
     CARD_LATENCY = "di rete",
 
     MOMENT_WHOLE = "Tutta la partita",

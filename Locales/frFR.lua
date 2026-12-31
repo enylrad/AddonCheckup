@@ -74,12 +74,12 @@ ns.Locales.frFR = {
     PLACES_CLEAR = "Tout effacer",
     PLACES_CLEAR_SURE = "Sûr ? Tout effacer",
 
-    RESULT_BACK = "Retour à la liste",
+    RESULT_BACK = "Retour",
 
     CARD_RATE = "IPS en moyenne",
     CARD_LOW = "IPS au pire",
     CARD_FREEZES = "blocages",
-    CARD_SHARE = "pour les addons",
+    CARD_SHARE = "pris par les addons",
     CARD_LATENCY = "de réseau",
 
     MOMENT_WHOLE = "Toute la partie",
