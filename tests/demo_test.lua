@@ -44,6 +44,34 @@ test("what is answered in the example is not saved", function()
     })
 end)
 
+test("the example has its own places, and what is deleted there or played meanwhile is safe", function()
+    local ns = LogIn()
+    _G.AddonCheckupDB.places[1] = ns.PlaceText.Write({
+        id = 1,
+        name = "Kitchen",
+        kind = "none",
+        startedAt = 0,
+        seconds = 60,
+        frames = 3600,
+        overall = 0,
+        costs = {},
+        rates = {},
+        secondsPerRate = 1,
+        freezeCount = 0,
+        freezes = {},
+        combat = { seconds = 0, frames = 0, overall = 0, costs = {} },
+        fights = {},
+    })
+    Command("demo")
+    equal({ #ns.Log:GetPlaces(), ns.Log:GetPlaces()[1].name }, { 5, "Golem Burrow" })
+    ns.Log:Clear()
+    game.quiet(61000)
+    game.travel({ name = "Corridor", kind = "none", id = 7 })
+    equal(#ns.Log:GetPlaces(), 0)
+    Command("")
+    equal({ ns.Log:GetPlaces()[1].name, ns.Log:GetPlaces()[2].name }, { "Azeroth", "Kitchen" })
+end)
+
 test("the command goes from the example to the addons of the player, and back", function()
     LogIn()
     Command(" Demo ")

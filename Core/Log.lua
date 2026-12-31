@@ -16,13 +16,17 @@ local Log = {
 }
 ns.Log = Log
 
---- @return number kilobytes that it takes
-function Log:GetSize()
+local function Measure(texts)
     local bytes = 0
-    for _, text in ipairs(Database:GetPlaces()) do
+    for _, text in ipairs(texts) do
         bytes = bytes + #text
     end
     return bytes / BYTES_PER_KILOBYTE
+end
+
+--- @return number kilobytes that it takes
+function Log:GetSize()
+    return Measure(Database:GetPlaces())
 end
 
 --- @return table[] places as Play tells them, the last one first
@@ -55,9 +59,9 @@ Play:OnPlaceFinished(function(place)
     if place.seconds < LEAST_SECONDS then
         return
     end
-    local texts = Database:GetPlaces()
+    local texts = Database:GetSavedPlaces()
     table.insert(texts, 1, PlaceText.Write(place))
-    while #texts > MAX_PLACES or Log:GetSize() > Log.MAX_SIZE do
+    while #texts > MAX_PLACES or Measure(texts) > Log.MAX_SIZE do
         table.remove(texts)
     end
 end)

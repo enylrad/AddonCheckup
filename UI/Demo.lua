@@ -9,10 +9,11 @@
 ------------------------------------------------------------------------------]]
 
 local ADDON_NAME, ns = ...
-local Database, Report = ns.Database, ns.Report
+local Database, PlaceText, Report = ns.Database, ns.PlaceText, ns.Report
 
 local GAME_FREEZE = 1140 -- milliseconds that were of no addon
 local SKIPPED_ADDON = "YetiHairdryer"
+local HOUR = 3600 -- seconds
 
 local Demo = {}
 ns.Demo = Demo
@@ -49,6 +50,39 @@ local function CreateAddons()
     return addons
 end
 
+--- The made-up places. In each line: name, kind, hours since then, seconds, frames per second, freezes, and the addon
+--- that took part in them.
+local function CreatePlaces()
+    local texts = {}
+    for i, line in ipairs({
+        { "Golem Burrow", "party", 1, 372, 75, 14, "GnollYoga" },
+        { "Golem Burrow", "party", 2, 184, 75, 8, "GnollYoga" },
+        { "Duckville Market", "none", 26, 768, 94, 1, "GoblinTaxes" },
+        { "Tower of Naps", "raid", 75, 5460, 58, 41, "MurlocKaraoke" },
+        { "Sleepy Meadow", "none", 98, 95, 120, 0 },
+    }) do
+        local name, kind, hours, seconds, rate, freezeCount, addon = unpack(line)
+        local freeze = addon and { at = 10, milliseconds = 90, overall = 60, addons = { [addon] = 55 } }
+        texts[i] = PlaceText.Write({
+            id = i,
+            name = name,
+            kind = kind,
+            startedAt = time() - hours * HOUR,
+            seconds = seconds,
+            frames = seconds * rate,
+            overall = 0,
+            costs = {},
+            rates = {},
+            secondsPerRate = 1,
+            freezeCount = freezeCount,
+            freezes = { freeze },
+            combat = { seconds = 0, frames = 0, overall = 0, costs = {} },
+            fights = {},
+        })
+    end
+    return texts
+end
+
 --- What AddonCheckup measured of itself in this login.
 local function GetOwnLine(summary)
     for _, addon in ipairs(summary.addons) do
@@ -58,8 +92,8 @@ local function GetOwnLine(summary)
     end
 end
 
---- Builds the example, and puts its answers and its history in the place of the ones of the player, which stay as they
---- are: see Database:UseExample.
+--- Builds the example, and shows its answers, its history and its places instead of the ones of the player, which stay
+--- as they are: see Database:UseExample.
 --- @return table summary as the one of Report:Build, with its memory
 function Demo:Build()
     Database:UseSaved()
@@ -74,6 +108,6 @@ function Demo:Build()
         summary.addons[#summary.addons + 1] = addon
         history[addon.name] = addon.logins
     end
-    Database:UseExample(answers, history)
+    Database:UseExample(answers, history, CreatePlaces())
     return summary
 end

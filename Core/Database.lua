@@ -23,7 +23,7 @@ local Database = {
 ns.Database = Database
 
 local db
-local answers, history -- the ones of the player, or the ones of the example
+local answers, history, places -- the ones of the player, or the ones of the example
 
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("ADDON_LOADED")
@@ -42,14 +42,14 @@ frame:SetScript("OnEvent", function(_, _, name)
     Database:UseSaved()
 end)
 
---- Works with other answers and another history, which are never saved, until UseSaved.
-function Database:UseExample(exampleAnswers, exampleHistory)
-    answers, history = exampleAnswers, exampleHistory
+--- Works with other answers, another history and other places, which are never saved, until UseSaved.
+function Database:UseExample(exampleAnswers, exampleHistory, examplePlaces)
+    answers, history, places = exampleAnswers, exampleHistory, examplePlaces
 end
 
 --- Goes back to the ones of the player.
 function Database:UseSaved()
-    answers, history = db.answers, db.history
+    answers, history, places = db.answers, db.history, db.places
 end
 
 --- @return boolean
@@ -67,8 +67,13 @@ function Database:GetHistory()
     return history
 end
 
---- @return string[] places what is written in it is saved
+--- @return string[] places the ones to show. What is written in it is saved
 function Database:GetPlaces()
+    return places
+end
+
+--- @return string[] places the ones of the player, also while the example is shown. What is written in it is saved
+function Database:GetSavedPlaces()
     return db.places
 end
 
