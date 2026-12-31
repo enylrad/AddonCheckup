@@ -14,7 +14,6 @@ local L, Pieces, Report, Theme, Tools = ns.L, ns.Pieces, ns.Report, ns.Theme, ns
 
 local ANSWER_HEIGHT = 26
 local MARGIN = Pieces.LIST_MARGIN
-local SCROLL_BAR_ROOM = 20
 local GROUP_NAME = "%s %s (%d)" -- the sign, the name and how many addons
 local OPEN_SIGN, CLOSED_SIGN = "-", "+"
 local INDENT = "      " -- of an addon in its group
@@ -241,20 +240,14 @@ function List:Show(newSummary)
 end
 
 local function AddHeader(parent, column, left, right)
-    local header = Pieces:AddHeader(parent, column, left, right)
-    header.field = column.field
-    header.arrow = header:CreateTexture(nil, "ARTWORK")
-    header.arrow:SetAtlas(Theme.SORT_ARROW, true)
-    local side = column.align == "LEFT" and "RIGHT" or "LEFT"
-    header.arrow:SetPoint(column.align, header.label, side, column.align == "LEFT" and MARGIN / 2 or -MARGIN / 2, 0)
-    header.arrow:Hide()
-    if column.field then
-        header:SetScript("OnClick", function()
-            sortedBy = column.field
-            List:Refresh()
-        end)
+    if not column.field then
+        Pieces:AddHeader(parent, column, left, right)
+        return
     end
-    headers[#headers + 1] = header
+    headers[#headers + 1] = Pieces:AddSortHeader(parent, column, left, right, function()
+        sortedBy = column.field
+        List:Refresh()
+    end)
 end
 
 --- What is in the list when no addon is seen.
@@ -275,21 +268,6 @@ end
 --- @param onAddonsSeen function called with the addons that are seen, each time that they can be others
 function List:Create(parent, onAddonsSeen)
     onSeen = onAddonsSeen
-    local top = CreateFrame("Frame", nil, parent)
-    top:SetPoint("TOPLEFT", MARGIN, 0)
-    top:SetPoint("TOPRIGHT", -SCROLL_BAR_ROOM, 0)
-    top:SetHeight(Pieces.HEADER_HEIGHT)
-    Pieces:ForEachColumn(COLUMNS, MARGIN, function(column, left, right)
-        AddHeader(top, column, left, right)
-    end)
-
-    box = CreateFrame("Frame", nil, parent, Theme.LIST)
-    box:SetPoint("TOPLEFT", top, "BOTTOMLEFT")
-    box:SetPoint("BOTTOMRIGHT", -SCROLL_BAR_ROOM, MARGIN)
-    local bar = CreateFrame("EventFrame", nil, parent, Theme.SCROLL_BAR)
-    bar:SetPoint("TOPLEFT", box, "TOPRIGHT", MARGIN, 0)
-    bar:SetPoint("BOTTOMLEFT", box, "BOTTOMRIGHT", MARGIN, 0)
-
     local view = CreateScrollBoxListLinearView()
     view:SetElementExtentCalculator(function(_, line)
         return line.isAnswer and ANSWER_HEIGHT or Pieces.ROW_HEIGHT
@@ -301,6 +279,10 @@ function List:Create(parent, onAddonsSeen)
             factory("Button", FillRow)
         end
     end)
-    ScrollUtil.InitScrollBoxListWithScrollBar(box, bar, view)
+    local top
+    top, box = Pieces:AddScrollList(parent, view)
+    Pieces:ForEachColumn(COLUMNS, MARGIN, function(column, left, right)
+        AddHeader(top, column, left, right)
+    end)
     CreateEmpty(parent)
 end

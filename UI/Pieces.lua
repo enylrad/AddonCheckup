@@ -15,6 +15,7 @@ local Pieces = {
     HEADER_HEIGHT = 22,
     ROW_HEIGHT = 20,
     LIST_MARGIN = 6,
+    SCROLL_BAR_ROOM = 20,
 }
 ns.Pieces = Pieces
 
@@ -112,6 +113,40 @@ function Pieces:AddHeader(parent, column, left, right)
         header:SetScript("OnLeave", self.HideHelp)
     end
     return header
+end
+
+--- A header that orders the list when it is clicked. Its arrow is shown by the list.
+--- @param onClick function
+function Pieces:AddSortHeader(parent, column, left, right, onClick)
+    local header = self:AddHeader(parent, column, left, right)
+    local gap = self.LIST_MARGIN / 2
+    header.field = column.field
+    header.arrow = header:CreateTexture(nil, "ARTWORK")
+    header.arrow:SetAtlas(Theme.SORT_ARROW, true)
+    local side = column.align == "LEFT" and "RIGHT" or "LEFT"
+    header.arrow:SetPoint(column.align, header.label, side, column.align == "LEFT" and gap or -gap, 0)
+    header.arrow:Hide()
+    header:SetScript("OnClick", onClick)
+    return header
+end
+
+--- A list that scrolls and fills `parent`, under the room of its headers.
+--- @param view table of CreateScrollBoxListLinearView, which knows how to fill a line
+--- @return table top the frame for the headers
+--- @return table box the list, which takes its lines with SetDataProvider
+function Pieces:AddScrollList(parent, view)
+    local top = CreateFrame("Frame", nil, parent)
+    top:SetPoint("TOPLEFT", self.LIST_MARGIN, 0)
+    top:SetPoint("TOPRIGHT", -self.SCROLL_BAR_ROOM, 0)
+    top:SetHeight(self.HEADER_HEIGHT)
+    local box = CreateFrame("Frame", nil, parent, Theme.LIST)
+    box:SetPoint("TOPLEFT", top, "BOTTOMLEFT")
+    box:SetPoint("BOTTOMRIGHT", -self.SCROLL_BAR_ROOM, self.LIST_MARGIN)
+    local bar = CreateFrame("EventFrame", nil, parent, Theme.SCROLL_BAR)
+    bar:SetPoint("TOPLEFT", box, "TOPRIGHT", self.LIST_MARGIN, 0)
+    bar:SetPoint("BOTTOMLEFT", box, "BOTTOMRIGHT", self.LIST_MARGIN, 0)
+    ScrollUtil.InitScrollBoxListWithScrollBar(box, bar, view)
+    return top, box
 end
 
 --- Puts something in its column, across the whole height of the line.
