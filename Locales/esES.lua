@@ -74,12 +74,12 @@ ns.Locales.esES = {
     PLACES_CLEAR = "Borrar todo",
     PLACES_CLEAR_SURE = "¿Seguro? Borrar todo",
 
-    RESULT_BACK = "Volver a las partidas",
+    RESULT_BACK = "Atrás",
 
     CARD_RATE = "FPS de media",
     CARD_LOW = "FPS en lo peor",
     CARD_FREEZES = "tirones",
-    CARD_SHARE = "para los addons",
+    CARD_SHARE = "gastan los addons",
     CARD_LATENCY = "de red",
 
     MOMENT_WHOLE = "Toda la partida",

@@ -74,12 +74,12 @@ ns.Locales.deDE = {
     PLACES_CLEAR = "Alles löschen",
     PLACES_CLEAR_SURE = "Sicher? Alles löschen",
 
-    RESULT_BACK = "Zurück zur Liste",
+    RESULT_BACK = "Zurück",
 
     CARD_RATE = "FPS im Schnitt",
     CARD_LOW = "FPS im Tief",
     CARD_FREEZES = "Ruckler",
-    CARD_SHARE = "für die Addons",
+    CARD_SHARE = "brauchen die Addons",
     CARD_LATENCY = "Netzwerk",
 
     MOMENT_WHOLE = "Der ganze Ort",

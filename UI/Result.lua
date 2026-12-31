@@ -9,7 +9,8 @@ local Findings, Format, L = ns.Findings, ns.Format, ns.L
 local Pieces, PlaceReport, Theme = ns.Pieces, ns.PlaceReport, ns.Theme
 
 local MARGIN = 14
-local TITLE_TOP, CARDS_TOP, TOOLS_TOP, BODY_TOP = 34, 60, 110, 138 -- from the top of the window
+local TITLE_GAP = 10
+local BACK_TOP, CARDS_TOP, TOOLS_TOP, BODY_TOP = 32, 60, 110, 138 -- from the top of the window
 local SUM_HEIGHT, FOOT_HEIGHT = 26, 34
 local CARD_WIDTH, CARD_HEIGHT, CARD_GAP = 110, 42, 5.5 -- five, from side to side
 local VALUE_TOP, LABEL_TOP, CARD_MARGIN = 7, 25, 9
@@ -103,8 +104,10 @@ function Result:Create(window, onBack)
     page = CreateFrame("Frame", nil, window)
     page:SetAllPoints()
     page:Hide()
+    local back = Pieces:AddButton(page, L.RESULT_BACK, onBack)
+    back:SetPoint("TOPLEFT", MARGIN, -BACK_TOP)
     page.title = Pieces:AddText(page, Theme.TITLE_FONT, "LEFT")
-    page.title:SetPoint("TOPLEFT", MARGIN, -TITLE_TOP)
+    page.title:SetPoint("LEFT", back, "RIGHT", TITLE_GAP, 0)
     page.values = {}
     for i, label in ipairs(CARDS) do
         AddCard(i, label)
@@ -118,9 +121,6 @@ function Result:Create(window, onBack)
     body:SetPoint("BOTTOMRIGHT", -MARGIN, FOOT_HEIGHT + SUM_HEIGHT)
     Findings:Create(body)
 
-    local back = Pieces:AddLink(page, Theme.HEADER_FONT, onBack)
-    back:SetPoint("LEFT", page, "BOTTOMLEFT", MARGIN, FOOT_HEIGHT + SUM_HEIGHT / 2)
-    Pieces:SetLinkText(back, L.RESULT_BACK)
     page.when = Pieces:AddText(page, Theme.TEXT_FONT, "LEFT")
-    page.when:SetPoint("LEFT", back, "RIGHT", MARGIN, 0)
+    page.when:SetPoint("LEFT", page, "BOTTOMLEFT", MARGIN, FOOT_HEIGHT + SUM_HEIGHT / 2)
 end

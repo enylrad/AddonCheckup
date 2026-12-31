@@ -74,12 +74,12 @@ ns.Locales.enUS = {
     PLACES_CLEAR = "Delete all",
     PLACES_CLEAR_SURE = "Sure? Delete all",
 
-    RESULT_BACK = "Back to the list",
+    RESULT_BACK = "Back",
 
     CARD_RATE = "FPS on average",
     CARD_LOW = "FPS at the worst",
     CARD_FREEZES = "freezes",
-    CARD_SHARE = "for the addons",
+    CARD_SHARE = "taken by the addons",
     CARD_LATENCY = "of network",
 
     MOMENT_WHOLE = "The whole place",

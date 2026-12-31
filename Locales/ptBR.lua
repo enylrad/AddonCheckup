@@ -74,12 +74,12 @@ ns.Locales.ptBR = {
     PLACES_CLEAR = "Excluir tudo",
     PLACES_CLEAR_SURE = "Certeza? Excluir tudo",
 
-    RESULT_BACK = "Voltar à lista",
+    RESULT_BACK = "Voltar",
 
     CARD_RATE = "QPS em média",
     CARD_LOW = "QPS no pior",
     CARD_FREEZES = "travadas",
-    CARD_SHARE = "para os addons",
+    CARD_SHARE = "gastam os addons",
     CARD_LATENCY = "de rede",
 
     MOMENT_WHOLE = "A partida toda",

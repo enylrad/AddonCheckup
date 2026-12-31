@@ -70,7 +70,7 @@ test("a click on a place tells its numbers and what happened, and there is a way
         "The network was fine: 46 ms",
         "The worst moment was 120 ms.",
     })
-    screen.click("Back to the list")
+    screen.click("Back")
     equal({ screen.has("Kitchen, 06:00"), screen.has("Kitchen") }, { false, true })
 end)
 
