@@ -28,6 +28,7 @@ local Window = {}
 ns.Window = Window
 
 local window, loginPage, summary
+local hasPlaces = false -- they are created when they are first seen, so that the window opens sooner
 local seen = {} -- the addons of the list, in its order
 local parts = {} -- of the bar: the worst addon, the others and the game
 
@@ -91,7 +92,13 @@ end
 local function ShowTab(tab)
     PanelTemplates_SetTab(window, tab)
     loginPage:SetShown(tab == LOGIN_TAB)
-    Places:SetShown(tab == PLAY_TAB)
+    if tab == PLAY_TAB and not hasPlaces then
+        hasPlaces = true
+        Places:Create(window)
+    end
+    if hasPlaces then
+        Places:SetShown(tab == PLAY_TAB)
+    end
 end
 
 --- The template puts each tab in window.Tabs, and the game places all of them after the first one.
@@ -168,7 +175,6 @@ local function Create()
     end)
     copy:SetPoint("RIGHT", window.addonList, "LEFT", -BUTTON_GAP, 0)
 
-    Places:Create(window)
     AddTabs()
 end
 

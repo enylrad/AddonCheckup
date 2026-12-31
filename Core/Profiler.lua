@@ -12,6 +12,7 @@ local Profiler = {
 ns.Profiler = Profiler
 
 local names
+local counted = {} -- the last memory that was counted
 
 local function GetNames()
     if not names then
@@ -36,7 +37,7 @@ function Profiler:Read(metric)
     return values
 end
 
---- Stops the game for some tenths of a second.
+--- Stops the game for some tenths of a second, so it is only done behind a loading screen.
 --- @return table memory { [name] = the kilobytes of that addon }, without the ones that are not loaded
 function Profiler:CountMemory()
     UpdateAddOnMemoryUsage()
@@ -47,5 +48,11 @@ function Profiler:CountMemory()
             memory[name] = kilobytes
         end
     end
+    counted = memory
     return memory
+end
+
+--- @return table memory the one of the last time that it was counted, which stops nothing
+function Profiler:GetMemory()
+    return counted
 end

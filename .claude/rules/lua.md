@@ -28,8 +28,8 @@ paths:
 - In each frame, `Core/Play.lua` only adds up. It asks for every addon only in a slow frame, and when a place, a combat
   or a boss begins and ends.
 - The window is created only when it is going to be seen.
-- What stops the game, such as counting the memory, is only done when somebody is going to read it, or behind the
-  loading screen of a dungeon or a raid.
+- What stops the game, such as counting the memory, is only done behind a loading screen: the one of the login, and the
+  ones of a dungeon or a raid. The window never does it.
 
 ## What the addon never does
 

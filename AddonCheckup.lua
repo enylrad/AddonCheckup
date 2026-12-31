@@ -19,7 +19,7 @@ local function Open()
     isDemo = false
     Database:UseSaved()
     local summary = Report:Build()
-    Report:CountMemory(summary)
+    Report:AddMemory(summary)
     Report:Describe(summary)
     History:Score(summary)
     Window:Show(summary)

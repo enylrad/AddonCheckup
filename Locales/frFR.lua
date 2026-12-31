@@ -42,7 +42,7 @@ ns.Locales.frFR = {
     HELP_GRADES = "Vert : à peine visible. Orange : jusqu'à une seconde. Rouge : plus d'une seconde.",
     HELP_FREEZE = "Le temps pendant lequel il a figé le jeu, une fois l'écran de chargement passé.",
     HELP_LOAD = "Le temps de chargement de ses fichiers, derrière l'écran de chargement.",
-    HELP_MEMORY = "La mémoire qu'il utilise maintenant.",
+    HELP_MEMORY = "Celle qu'il utilisait à la connexion, ou au dernier donjon ou raid.",
     HELP_HISTORY = "Les dernières connexions, la plus récente à droite.",
     HELP_PATTERN = "Toujours rouge : cela arrive toujours. Un seul : c'était ponctuel. Un /reload ne compte pas.",
 

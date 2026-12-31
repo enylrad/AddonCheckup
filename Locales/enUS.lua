@@ -42,7 +42,7 @@ ns.Locales.enUS = {
     HELP_GRADES = "Green: hardly noticed. Orange: up to a second. Red: more than a second.",
     HELP_FREEZE = "How long it froze the game once the loading screen was gone.",
     HELP_LOAD = "How long its files took to load, behind the loading screen.",
-    HELP_MEMORY = "The memory that it uses now.",
+    HELP_MEMORY = "What it used when you logged in, or at the last dungeon or raid.",
     HELP_HISTORY = "The last logins, the latest one at the right.",
     HELP_PATTERN = "Always red: it always happens. Only one: it was just that time. A /reload does not count.",
 

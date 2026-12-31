@@ -64,7 +64,7 @@ end
 function Demo:Build()
     Database:UseSaved()
     local real = Report:Build()
-    Report:CountMemory(real)
+    Report:AddMemory(real)
     Report:Describe(real)
     local own = GetOwnLine(real)
     local summary = { total = GAME_FREEZE + own.freeze, game = GAME_FREEZE, own = real.own, addons = { own } }
