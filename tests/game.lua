@@ -28,6 +28,7 @@ local errors = {}
 local lastFrame = { application = 0, overall = 0, addons = {} }
 -- Milliseconds of each addon since the start, and the frames that they are of.
 local session = { frames = 0, addons = {} }
+local encounter = { frames = 0, addons = {} } -- the same, since the last boss began
 
 --- The errors of the addon since the last time, which the game would have shown.
 function game.takeErrors()
@@ -83,9 +84,11 @@ function game.frame(milliseconds, addons, ahead)
         overall = overall + taken
     end
     lastFrame = { application = milliseconds, overall = overall, addons = addons or {} }
-    session.frames = session.frames + 1
-    for name, taken in pairs(addons or {}) do
-        session.addons[name] = (session.addons[name] or 0) + taken
+    for _, stretch in ipairs({ session, encounter }) do
+        stretch.frames = stretch.frames + 1
+        for name, taken in pairs(addons or {}) do
+            stretch.addons[name] = (stretch.addons[name] or 0) + taken
+        end
     end
     game.now = game.now + milliseconds + (ahead or 0)
     for _, widget in ipairs(widgets) do
@@ -106,6 +109,21 @@ function game.quiet(milliseconds)
     for _ = 1, milliseconds / SMOOTH_FRAME do
         game.frame(SMOOTH_FRAME)
     end
+end
+
+--- Puts the character in combat, or out of it.
+function game.setCombat(isInCombat)
+    game.isInCombat = isInCombat
+    game.fire(isInCombat and "PLAYER_REGEN_DISABLED" or "PLAYER_REGEN_ENABLED")
+end
+
+function game.startBoss(name)
+    encounter = { frames = 0, addons = {} }
+    game.fire("ENCOUNTER_START", 1, name, 1, 5)
+end
+
+function game.endBoss(name, isWon)
+    game.fire("ENCOUNTER_END", 1, name, 1, 5, isWon and 1 or 0, {})
 end
 
 --- Takes the character through a loading screen to a place, or to another part of the same one.
@@ -166,11 +184,13 @@ end
 _G.Enum = {
     AddOnProfilerMetric = {
         SessionAverageTime = 0,
+        EncounterAverageTime = 2,
         LastTime = 3,
     },
 }
 
 local SESSION_AVERAGE = _G.Enum.AddOnProfilerMetric.SessionAverageTime
+local ENCOUNTER_AVERAGE = _G.Enum.AddOnProfilerMetric.EncounterAverageTime
 local LAST_TIME = _G.Enum.AddOnProfilerMetric.LastTime
 
 _G.C_AddOnProfiler = {
@@ -178,8 +198,9 @@ _G.C_AddOnProfiler = {
         return game.isProfilerOn
     end,
     GetAddOnMetric = function(name, metric)
-        if metric == SESSION_AVERAGE then
-            return (session.addons[name] or 0) / math.max(session.frames, 1)
+        if metric == SESSION_AVERAGE or metric == ENCOUNTER_AVERAGE then
+            local stretch = metric == SESSION_AVERAGE and session or encounter
+            return (stretch.addons[name] or 0) / math.max(stretch.frames, 1)
         end
         return metric == LAST_TIME and lastFrame.addons[name] or 0
     end,

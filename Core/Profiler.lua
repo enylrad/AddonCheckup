@@ -1,7 +1,7 @@
 --[[----------------------------------------------------------------------------
     AddonCheckup - Profiler
-    What the game says of each addon. It measures them by itself: here it is only
-    asked.
+    What the game says of each addon. It measures their time by itself: here it is
+    only asked. Their memory it counts when it is told to.
 ------------------------------------------------------------------------------]]
 
 local _, ns = ...
@@ -13,21 +13,39 @@ ns.Profiler = Profiler
 
 local names
 
---- @param metric number one of Enum.AddOnProfilerMetric
---- @return table values { [name] = what the game says of that addon }, without the ones that did nothing
-function Profiler:Read(metric)
+local function GetNames()
     if not names then
         names = {}
         for i = 1, C_AddOns.GetNumAddOns() do
             names[i] = C_AddOns.GetAddOnName(i)
         end
     end
+    return names
+end
+
+--- @param metric number one of Enum.AddOnProfilerMetric
+--- @return table values { [name] = what the game says of that addon }, without the ones that did nothing
+function Profiler:Read(metric)
     local values, getMetric = {}, C_AddOnProfiler.GetAddOnMetric
-    for i = 1, #names do
-        local value = getMetric(names[i], metric)
+    for _, name in ipairs(GetNames()) do
+        local value = getMetric(name, metric)
         if value > 0 then
-            values[names[i]] = value
+            values[name] = value
         end
     end
     return values
+end
+
+--- Stops the game for some tenths of a second.
+--- @return table memory { [name] = the kilobytes of that addon }, without the ones that are not loaded
+function Profiler:CountMemory()
+    UpdateAddOnMemoryUsage()
+    local memory = {}
+    for _, name in ipairs(GetNames()) do
+        local kilobytes = GetAddOnMemoryUsage(name)
+        if kilobytes > 0 then
+            memory[name] = kilobytes
+        end
+    end
+    return memory
 end

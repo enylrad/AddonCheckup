@@ -21,9 +21,10 @@ warn, and it can be undone in the list. A `/reload` never opens the window by it
 `/checkup` or `/addoncheckup` opens and closes the window at any moment, and `/checkup demo` shows an example with
 addons that do not exist. It speaks English, Spanish, French, German, Portuguese and Italian.
 
-While you play it goes on measuring, place by place: the frame rate, the freezes, the latency and what each addon takes.
-What it finds is not saved or shown yet. It takes about a thousandth of the time of a frame, as the game does most of the
-work.
+While you play it goes on measuring, place by place: the frame rate, the freezes, the latency and what each addon takes,
+with the combats and each boss apart. In a dungeon or a raid it also counts the memory, when you enter and when you
+leave, which makes those two loading screens some tenths of a second longer. What it finds is not saved or shown yet. It
+takes about a thousandth of the time of a frame, as the game does most of the work.
 
 It is in development, and there is no published version yet.
 
