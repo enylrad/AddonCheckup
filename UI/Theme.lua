@@ -12,6 +12,7 @@ ns.Theme = {
     CLOSE_BUTTON = "UIPanelCloseButtonNoScripts",
     BUTTON = "UIPanelButtonTemplate", -- the red one
     CHECK_BOX = "UICheckButtonTemplate",
+    TAB = "PanelTabButtonTemplate",
     INSET = "InsetFrameTemplate", -- what the list is in
     SEARCH_BOX = "SearchBoxTemplate",
     FILTER_BUTTON = "WowStyle1FilterDropdownTemplate",
@@ -23,6 +24,7 @@ ns.Theme = {
     TITLE_FONT = "GameFontHighlightLarge",
     TEXT_FONT = "GameFontHighlightSmall",
     HEADER_FONT = "GameFontNormalSmall", -- the yellow one, also for a question
+    FAINT_FONT = "GameFontDisableSmall",
 
     -- How much an addon freezes the game: see History:GetGrade.
     GRADES = {

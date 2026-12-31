@@ -62,6 +62,32 @@ ns.Locales.esES = {
     COPY_HELP = "Pulsa Ctrl+C para copiar lo que muestra la lista.",
     COPY_CLOSE = "Cerrar",
 
+    TAB_LOGIN = "Al entrar",
+    TAB_PLAY = "Jugando",
+
+    PLACES_TITLE = "Tus partidas",
+    PLACES_HELP = "AddonCheckup mide mientras juegas y guarda cada sitio al salir de él.",
+    PLACES_EMPTY = "Aún no hay nada guardado. Un sitio se guarda al salir de él, si has estado un minuto.",
+    PLACES_DELETE = "Borrar",
+    PLACES_SURE = "¿Seguro?",
+    PLACES_SIZE = "El registro ocupa %s, y nunca más de %s.",
+    PLACES_CLEAR = "Borrar todo",
+    PLACES_CLEAR_SURE = "¿Seguro? Borrar todo",
+
+    COLUMN_WHEN = "Cuándo",
+    COLUMN_WHERE = "Dónde",
+    COLUMN_LENGTH = "Duró",
+    COLUMN_RATE = "FPS",
+    COLUMN_FREEZES = "Tirones",
+    COLUMN_MOST = "Más tirones",
+
+    HELP_RATE = "Los fotogramas por segundo, de media.",
+    HELP_FREEZES = "Los fotogramas que tardaron mucho más que los normales.",
+    HELP_MOST = "El addon que se llevó al menos una cuarta parte de más tirones. Si no hay nombre, no fue ninguno.",
+
+    DAY_TODAY = "Hoy %s",
+    DAY_YESTERDAY = "Ayer %s",
+
     OPTION_WARN = "Avisar al entrar si hubo tirones",
 
     COMMAND_MEASURING = "AddonCheckup sigue midiendo. La ventana se abrirá al acabar.",
@@ -72,5 +98,6 @@ ns.Locales.esES = {
     DECIMAL_SEPARATOR = ",",
     UNIT_SECONDS = "%s s",
     UNIT_MILLISECONDS = "%s ms",
+    UNIT_KILOBYTES = "%s KB",
     UNIT_MEGABYTES = "%s MB",
 }

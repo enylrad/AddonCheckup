@@ -25,7 +25,10 @@ While you play it goes on measuring, place by place: the frame rate, the freezes
 with the combats and each boss apart. In a dungeon or a raid it also counts the memory, when you enter and when you
 leave, which makes those two loading screens some tenths of a second longer. It takes about a thousandth of the time of a
 frame, as the game does most of the work. The last ten places are saved, without the ones of less than a minute and never
-in more than 42 KB, but they are not shown yet.
+in more than 42 KB.
+
+The tab "Playing" of the window lists them: when and where it was, how long, the frame rate, the freezes and the addon
+to blame for most of them. There you delete one of them or all. What each addon took is saved, but not shown yet.
 
 It is in development, and there is no published version yet.
 
