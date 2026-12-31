@@ -18,6 +18,7 @@ Read what the task needs, not everything.
 | Write a test, or know what is checked where | [.claude/rules/tests.md](.claude/rules/tests.md) |
 | Know what loads, and in which order | [!!!AddonCheckup.toc](!!!AddonCheckup.toc) |
 | Follow the process, run the checks, try a change in the game | [docs/WORKFLOW.md](docs/WORKFLOW.md) |
+| Publish a version | [docs/RELEASING.md](docs/RELEASING.md) |
 | Know what the game answered already, before asking the owner to try it | [docs/KNOWLEDGE.md](docs/KNOWLEDGE.md) |
 
 ## What is particular here
