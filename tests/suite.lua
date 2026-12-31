@@ -14,6 +14,7 @@ local function LoadFile(path, ...)
 end
 
 local suite = { game = LoadFile("tests/game.lua") }
+suite.screen = LoadFile("tests/widgets.lua")
 
 local tests = {}
 

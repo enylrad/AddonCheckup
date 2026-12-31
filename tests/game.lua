@@ -13,6 +13,8 @@ local game = {
     addons = {}, -- the names of the ones that are installed
     isProfilerOn = true,
     locale = "enUS",
+    isInCombat = false,
+    chat = {}, -- what the addon said in it
     memory = {}, -- kilobytes of each addon
     memoryCounts = 0, -- how many times the game counted them
 }
@@ -131,6 +133,7 @@ function widgetMethods:SetScript(name, script)
     self.scripts[name] = script
 end
 
+--- Without a parent it is only for hearing events. tests/widgets.lua makes the ones that are seen.
 function _G.CreateFrame()
     local widget = setmetatable({ events = {}, scripts = {} }, widgetMethods)
     widgets[#widgets + 1] = widget
@@ -180,6 +183,16 @@ _G.C_AddOns = {
         return game.addons[index]
     end,
 }
+
+function _G.InCombatLockdown()
+    return game.isInCombat
+end
+
+_G.SlashCmdList = {}
+
+function _G.print(text)
+    game.chat[#game.chat + 1] = text
+end
 
 function _G.GetLocale()
     return game.locale

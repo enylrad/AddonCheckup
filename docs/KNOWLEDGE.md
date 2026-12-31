@@ -39,3 +39,9 @@ to try something.** The other addons of the owner have a file like this one.
 | The time goes to the addon that created the frame or the timer, whoever wrote the code that runs. So a library that several share is blamed on one of them | `Told` | [Wiki](https://warcraft.wiki.gg/wiki/API:C_AddOnProfiler.GetAddOnMetric) | |
 | The numbers start again on `/reload` | `Told` | The same wiki. The source says "since application startup" | Which of the two is right |
 | The memory is only known after `UpdateAddOnMemoryUsage`, which counts every addon | `Read` | `Blizzard_AddOnList`, noted by OMW? on 2026-12-30 | How long it stops the game |
+
+## The interface
+
+| Fact | Proof | How it was tried | Not covered |
+| --- | --- | --- | --- |
+| Both games have the same pieces for a window: `DefaultPanelTemplate`, `UICheckButtonTemplate` and `UIPanelCloseButtonNoScripts` | `Read` | `Blizzard_SharedXML` | How they look |

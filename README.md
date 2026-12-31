@@ -1,14 +1,20 @@
 # SlowBoot
 
-An addon for **World of Warcraft: Forever** and **Retail** that will tell which addons freeze the game when you log in,
-and how much each one weighs.
+An addon for **World of Warcraft: Forever** and **Retail** that tells which addons freeze the game when you log in, and
+how much each one weighs.
 
-It loads before the other addons, measures them while the game starts, and then turns itself off. It is in development:
-for now it measures, and shows nothing yet.
+It loads before the other addons, measures them while the game starts, and then turns itself off. If the game was frozen
+for more than a second, a window opens by itself, never in combat. It says how long it was, and how much of it was the
+worst addon, the others and the game itself. A `/reload` never opens the window by itself.
+
+`/slowboot` opens and closes the window at any moment. It speaks English, Spanish, French, German, Portuguese and
+Italian.
+
+It is in development, and there is no published version yet.
 
 ## Install
 
-There is no published version yet. From a clone, link it into both games:
+From a clone, link it into both games:
 
 ```powershell
 ./tools/link-wow.ps1 -WowRoot "D:\Games\World of Warcraft"
