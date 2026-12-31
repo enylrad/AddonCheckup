@@ -5,9 +5,26 @@ ns.Locales = ns.Locales or {}
 ns.Locales.itIT = {
     WINDOW_FROZEN = "Il gioco è rimasto bloccato per %s all'accesso",
     WINDOW_SMOOTH = "Il gioco non si è bloccato all'accesso",
-    WINDOW_OWN = "SlowBoot ha impiegato %s",
     PART_OTHERS = "Altri addon %s",
     PART_GAME = "Il gioco stesso %s",
+
+    FILTER_SEARCH = "Cerca addon o creatore",
+    FILTER_BUTTON = "Filtro",
+    FILTER_BUTTON_COUNT = "Filtro (%d)",
+    FILTER_CREATOR = "Creatore",
+    FILTER_NO_CREATOR = "Senza creatore",
+    FILTER_HIDE = "Nascondi",
+    FILTER_QUIET = "Quelli che non bloccano",
+    FILTER_SKIPPED = "Quelli ignorati",
+    FILTER_CLEAR = "Togli i filtri",
+    FILTER_EMPTY = "Nessun addon corrisponde al filtro.",
+
+    GRADE_POOR = "Rosso: più di un secondo",
+    GRADE_FAIR = "Arancione: si nota",
+    GRADE_GOOD = "Verde: si nota appena",
+
+    SUM_ALL = "%d addon · SlowBoot ha impiegato %s",
+    SUM_SEEN = "%d di %d addon · blocchi %s · caricamento %s · %s",
 
     COLUMN_SCORE = "Voto",
     COLUMN_NAME = "Addon",
@@ -24,6 +41,7 @@ ns.Locales.itIT = {
     HELP_HISTORY = "Gli ultimi accessi, il più recente a destra.",
     HELP_PATTERN = "Sempre rosso: succede sempre. Uno solo: è stato solo quella volta. Un /reload non conta.",
 
+    ROW_CREATOR = "Creatore: %s",
     ROW_WORST = "Il suo blocco più lungo: %s",
     ROW_USUAL = "Di solito, negli ultimi accessi: %s",
     ROW_SHARED = "Il lavoro di una libreria condivisa da più addon viene contato in uno solo di essi.",

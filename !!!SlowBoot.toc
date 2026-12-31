@@ -37,6 +37,7 @@ Core\Filter.lua
 
 UI\Theme.lua
 UI\Format.lua
+UI\Tools.lua
 UI\List.lua
 UI\Window.lua
 UI\Demo.lua

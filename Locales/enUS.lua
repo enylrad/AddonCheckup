@@ -5,9 +5,26 @@ ns.Locales = ns.Locales or {}
 ns.Locales.enUS = {
     WINDOW_FROZEN = "The game was frozen for %s when you logged in",
     WINDOW_SMOOTH = "The game did not freeze when you logged in",
-    WINDOW_OWN = "SlowBoot took %s",
     PART_OTHERS = "Other addons %s",
     PART_GAME = "The game itself %s",
+
+    FILTER_SEARCH = "Search addon or creator",
+    FILTER_BUTTON = "Filter",
+    FILTER_BUTTON_COUNT = "Filter (%d)",
+    FILTER_CREATOR = "Creator",
+    FILTER_NO_CREATOR = "No creator",
+    FILTER_HIDE = "Hide",
+    FILTER_QUIET = "The ones that do not freeze",
+    FILTER_SKIPPED = "The skipped ones",
+    FILTER_CLEAR = "Clear filters",
+    FILTER_EMPTY = "No addon matches the filter.",
+
+    GRADE_POOR = "Red: more than a second",
+    GRADE_FAIR = "Orange: it is noticed",
+    GRADE_GOOD = "Green: hardly noticed",
+
+    SUM_ALL = "%d addons · SlowBoot took %s",
+    SUM_SEEN = "%d of %d addons · froze %s · load %s · %s",
 
     COLUMN_SCORE = "Score",
     COLUMN_NAME = "Addon",
@@ -24,6 +41,7 @@ ns.Locales.enUS = {
     HELP_HISTORY = "The last logins, the latest one at the right.",
     HELP_PATTERN = "Always red: it always happens. Only one: it was just that time. A /reload does not count.",
 
+    ROW_CREATOR = "Creator: %s",
     ROW_WORST = "Its longest freeze: %s",
     ROW_USUAL = "Usual in the last logins: %s",
     ROW_SHARED = "The work of a library that several addons share is counted in only one of them.",

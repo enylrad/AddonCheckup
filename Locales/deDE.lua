@@ -5,9 +5,26 @@ ns.Locales = ns.Locales or {}
 ns.Locales.deDE = {
     WINDOW_FROZEN = "Das Spiel war beim Einloggen %s eingefroren",
     WINDOW_SMOOTH = "Das Spiel ist beim Einloggen nicht eingefroren",
-    WINDOW_OWN = "SlowBoot brauchte %s",
     PART_OTHERS = "Andere Addons %s",
     PART_GAME = "Das Spiel selbst %s",
+
+    FILTER_SEARCH = "Addon oder Ersteller suchen",
+    FILTER_BUTTON = "Filter",
+    FILTER_BUTTON_COUNT = "Filter (%d)",
+    FILTER_CREATOR = "Ersteller",
+    FILTER_NO_CREATOR = "Ohne Ersteller",
+    FILTER_HIDE = "Ausblenden",
+    FILTER_QUIET = "Die nicht einfrieren",
+    FILTER_SKIPPED = "Die ausgelassenen",
+    FILTER_CLEAR = "Filter löschen",
+    FILTER_EMPTY = "Kein Addon passt zum Filter.",
+
+    GRADE_POOR = "Rot: mehr als eine Sekunde",
+    GRADE_FAIR = "Orange: man merkt es",
+    GRADE_GOOD = "Grün: kaum zu merken",
+
+    SUM_ALL = "%d Addons · SlowBoot brauchte %s",
+    SUM_SEEN = "%d von %d Addons · Ruckler %s · Laden %s · %s",
 
     COLUMN_SCORE = "Note",
     COLUMN_NAME = "Addon",
@@ -24,6 +41,7 @@ ns.Locales.deDE = {
     HELP_HISTORY = "Die letzten Anmeldungen, die neueste rechts.",
     HELP_PATTERN = "Immer rot: Es passiert immer. Nur eine: Es war nur dieses Mal. Ein /reload zählt nicht.",
 
+    ROW_CREATOR = "Ersteller: %s",
     ROW_WORST = "Sein längster Ruckler: %s",
     ROW_USUAL = "Üblich bei den letzten Anmeldungen: %s",
     ROW_SHARED = "Die Arbeit einer Bibliothek, die sich mehrere Addons teilen, wird nur bei einem davon gezählt.",

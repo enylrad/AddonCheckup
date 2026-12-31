@@ -30,6 +30,7 @@ end
 
 -- What only changes where something is, or how it looks.
 for _, name in ipairs({
+    "ClearFocus",
     "EnableMouse",
     "RegisterForDrag",
     "SetAllPoints",
@@ -58,7 +59,15 @@ function methods:CreateFontString()
 end
 
 function methods:SetText(text)
+    local isOther = self.text ~= text
     self.text = tostring(text)
+    if isOther and self.scripts.OnTextChanged then
+        self.scripts.OnTextChanged(self)
+    end
+end
+
+function methods:GetText()
+    return self.text or ""
 end
 
 function methods:GetStringWidth()
@@ -84,6 +93,16 @@ function methods:SetScript(name, script)
     self.scripts[name] = script
 end
 
+function methods:HookScript(name, script)
+    local first = self.scripts[name]
+    self.scripts[name] = function(...)
+        if first then
+            first(...)
+        end
+        script(...)
+    end
+end
+
 function methods:IsShown()
     return self.isShown
 end
@@ -107,6 +126,23 @@ end
 
 function methods:GetChecked()
     return self.isChecked
+end
+
+-- The button with a menu, and its cross to clear what was chosen in it.
+function methods:SetupMenu(fill)
+    self.fillMenu = fill
+end
+
+function methods:SetIsDefaultCallback(isDefault)
+    self.isDefault = isDefault
+end
+
+function methods:SetDefaultCallback(reset)
+    self.ResetButton:SetScript("OnClick", reset)
+end
+
+function methods:ValidateResetState()
+    self.ResetButton:SetShown(not self.isDefault())
 end
 
 local function IsVisible(widget)
@@ -135,6 +171,11 @@ function _G.CreateFrame(kind, _, parent, template)
         frame.TitleContainer.TitleText = NewWidget("FontString", frame.TitleContainer)
     elseif template == "UICheckButtonTemplate" then
         frame.Text = NewWidget("FontString", frame)
+    elseif template == "SearchBoxTemplate" then
+        frame.Instructions = NewWidget("FontString", frame)
+    elseif template == "WowStyle1FilterDropdownTemplate" then
+        frame.ResetButton = NewWidget("Button", frame)
+        frame.ResetButton:Hide()
     end
     return frame
 end
@@ -255,6 +296,51 @@ function screen.point(text)
     end
     widget.scripts.OnEnter(widget)
     return help
+end
+
+--- Writes in the box that has these instructions.
+function screen.write(instructions, text)
+    assert(Find(instructions), "nothing says " .. instructions).parent:SetText(text)
+end
+
+--- What the menu of a button has, line by line: a title is its text, and a choice is { text, isChosen, choose }.
+function screen.openMenu(button)
+    local owner, lines = assert(Find(button), "nothing says " .. button), {}
+    owner.fillMenu(owner, {
+        SetScrollMode = function() end,
+        CreateTitle = function(_, text)
+            lines[#lines + 1] = text
+        end,
+        CreateCheckbox = function(_, text, isSelected, setSelected)
+            lines[#lines + 1] = {
+                text = text,
+                isChosen = isSelected(),
+                choose = function()
+                    setSelected()
+                    owner:ValidateResetState()
+                end,
+            }
+        end,
+    })
+    return lines
+end
+
+--- Clicks the line of a menu that has this in it.
+function screen.choose(button, text)
+    for _, line in ipairs(screen.openMenu(button)) do
+        if type(line) == "table" and line.text:find(text, 1, true) then
+            line.choose()
+            return
+        end
+    end
+    error("the menu has no " .. text, 2)
+end
+
+--- Clicks the cross of a button with a menu.
+function screen.reset(button)
+    local cross = assert(Find(button), "nothing says " .. button).ResetButton
+    assert(cross.isShown, "there is no cross")
+    cross.scripts.OnClick(cross)
 end
 
 --- How many widgets there are.

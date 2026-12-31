@@ -5,30 +5,25 @@
 ------------------------------------------------------------------------------]]
 
 local _, ns = ...
-local Database, Format, L, List, Theme = ns.Database, ns.Format, ns.L, ns.List, ns.Theme
+local Database, Filter, Format, L = ns.Database, ns.Filter, ns.Format, ns.L
+local List, Theme, Tools = ns.List, ns.Theme, ns.Tools
 
 local FRAME_NAME = "SlowBootWindow" -- the game needs one to close it with Escape
-local WIDTH, HEIGHT = 600, 420
+local WIDTH, HEIGHT = 600, 470
 local MARGIN = 14
-local TITLE_TOP, BAR_TOP, KEY_TOP, LIST_TOP = 34, 60, 80, 98 -- from the top of the window
+local TITLE_TOP, BAR_TOP, KEY_TOP, TOOLS_TOP, LIST_TOP = 34, 60, 80, 100, 130 -- from the top of the window
 local BAR_HEIGHT = 14
-local FOOT_HEIGHT = 34
+local TOOLS_HEIGHT = 24
+local SUM_HEIGHT, FOOT_HEIGHT = 26, 34
 local KEY_SIZE, KEY_GAP, KEY_TEXT_GAP = 8, 14, 4
 local CHECK_SIZE = 24
 local SMALLEST_PART = 50 -- milliseconds: less than this would read "0.0 s"
-local COLOR_CODE = "|cff%02x%02x%02x%s|r"
-local MAX_BYTE = 255
 
 local Window = {}
 ns.Window = Window
 
-local window
+local window, summary
 local parts = {} -- of the bar: the worst addon, the others and the game
-
-local function Paint(text, color)
-    local red, green, blue = unpack(color)
-    return COLOR_CODE:format(red * MAX_BYTE, green * MAX_BYTE, blue * MAX_BYTE, text)
-end
 
 local function AddText(font)
     local text = window:CreateFontString(nil, "ARTWORK", font)
@@ -68,9 +63,20 @@ local function AddFoot()
     end)
     window.check = check
 
-    window.own = AddText(Theme.TEXT_FONT)
-    window.own:SetPoint("RIGHT", window, "BOTTOMRIGHT", -MARGIN, FOOT_HEIGHT / 2)
-    window.own:SetTextColor(unpack(Theme.FAINT_TEXT))
+    window.sum = AddText(Theme.TEXT_FONT)
+    window.sum:SetPoint("LEFT", window, "BOTTOMLEFT", MARGIN, FOOT_HEIGHT + SUM_HEIGHT / 2)
+end
+
+--- Says what the addons of the list add up to. The title and the bar always tell the whole login.
+local function ShowSum(seen)
+    if not Filter:IsOn() then
+        window.sum:SetText(L.SUM_ALL:format(#seen, Format:Milliseconds(summary.own)))
+        return
+    end
+    local sum = Filter:Sum(seen)
+    local freeze, load, memory =
+        Format:Seconds(sum.freeze, 2), Format:Seconds(sum.load, 2), Format:Megabytes(sum.memory)
+    window.sum:SetText(L.SUM_SEEN:format(#seen, #summary.addons, freeze, load, memory))
 end
 
 local function Create()
@@ -101,10 +107,18 @@ local function Create()
     AddPart(Theme.THE_GAME)
     AddFoot()
 
+    local tools = CreateFrame("Frame", nil, window)
+    tools:SetPoint("TOPLEFT", MARGIN, -TOOLS_TOP)
+    tools:SetPoint("TOPRIGHT", -MARGIN, -TOOLS_TOP)
+    tools:SetHeight(TOOLS_HEIGHT)
+    Tools:Create(tools, function()
+        List:Refresh()
+    end)
+
     local inset = CreateFrame("Frame", nil, window, Theme.INSET)
     inset:SetPoint("TOPLEFT", MARGIN, -LIST_TOP)
-    inset:SetPoint("BOTTOMRIGHT", -MARGIN, FOOT_HEIGHT)
-    List:Create(inset)
+    inset:SetPoint("BOTTOMRIGHT", -MARGIN, FOOT_HEIGHT + SUM_HEIGHT)
+    List:Create(inset, ShowSum)
 end
 
 --- Shows a part as long as its milliseconds, with its text, or nothing if it is too small.
@@ -116,9 +130,9 @@ local function FillPart(part, milliseconds, total, text)
     part.text:SetText(isThere and text:format(Format:Seconds(milliseconds)) or "")
 end
 
-local function GetWorst(summary)
+local function GetWorst(addons)
     local worst
-    for _, addon in ipairs(summary.addons) do
+    for _, addon in ipairs(addons) do
         if not worst or addon.freeze > worst.freeze then
             worst = addon
         end
@@ -126,24 +140,24 @@ local function GetWorst(summary)
     return worst
 end
 
---- @param summary table of Report:Build, with its memory and its scores
-function Window:Show(summary)
+--- @param newSummary table of Report:Build, described and with its memory and its scores
+function Window:Show(newSummary)
+    summary = newSummary
     if not window then
         Create()
     end
     if summary.total > 0 then
         local color = Theme.GRADES[ns.History:GetGrade(ns.History:Rate(summary.total))]
-        window.title:SetText(L.WINDOW_FROZEN:format(Paint(Format:Seconds(summary.total), color)))
+        window.title:SetText(L.WINDOW_FROZEN:format(Format:Paint(Format:Seconds(summary.total), color)))
     else
         window.title:SetText(L.WINDOW_SMOOTH)
     end
-    local worst = GetWorst(summary)
+    local worst = GetWorst(summary.addons)
     local others = summary.total - summary.game - worst.freeze
     FillPart(parts[1], worst.freeze, summary.total, worst.name .. " %s")
     FillPart(parts[2], others, summary.total, L.PART_OTHERS)
     FillPart(parts[3], summary.game, summary.total, L.PART_GAME)
     window.check:SetChecked(Database:IsWarningOn())
-    window.own:SetText(L.WINDOW_OWN:format(Format:Milliseconds(summary.own)))
     window:Show()
     List:Show(summary)
 end
