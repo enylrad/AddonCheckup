@@ -74,6 +74,40 @@ ns.Locales.esES = {
     PLACES_CLEAR = "Borrar todo",
     PLACES_CLEAR_SURE = "¿Seguro? Borrar todo",
 
+    RESULT_BACK = "Volver a las partidas",
+
+    CARD_RATE = "FPS de media",
+    CARD_LOW = "FPS en lo peor",
+    CARD_FREEZES = "tirones",
+    CARD_SHARE = "para los addons",
+    CARD_LATENCY = "de red",
+
+    MOMENT_WHOLE = "Toda la partida",
+    MOMENT_COMBAT = "En combate",
+    MOMENT_QUIET = "Fuera de combate",
+
+    FREEZES_OF = "%d de los %d tirones",
+    FREEZES_LONGEST = "%d de los %d tirones más largos",
+    FREEZES_ONLY = "el único tirón",
+
+    FOUND_BLAMED = "%s pesó en %s",
+    FOUND_BLAMED_HELP = "El peor, de %s.",
+    FOUND_ALL_COMBAT = "Todos en combate.",
+    FOUND_SOME_COMBAT = "%d en combate.",
+    FOUND_NO_COMBAT = "Ninguno en combate.",
+    FOUND_GAME = "El propio juego hizo %s",
+    FOUND_GAME_HELP = "Quitar addons apenas los cambiaría.",
+    FOUND_RATE = "En los peores momentos tuviste %s FPS",
+    FOUND_RATE_HELP = "De media fueron %s.",
+    FOUND_SHARE = "Tus addons gastan el %s de cada fotograma",
+    FOUND_SHARE_HELP = "El que más, %s: %s de %s.",
+    FOUND_GROWTH = "%s creció %s",
+    FOUND_GROWTH_HELP = "Puede ser normal. Si crece en cada partida, avisa a su creador.",
+    FOUND_LATENCY = "La red fue bien: %s",
+    FOUND_LATENCY_SLOW = "La red fue lenta: %s",
+    FOUND_LATENCY_HELP = "El peor momento fue de %s.",
+    FOUND_NOTHING = "No hay nada que contar de este momento.",
+
     COLUMN_WHEN = "Cuándo",
     COLUMN_WHERE = "Dónde",
     COLUMN_LENGTH = "Duró",
@@ -98,6 +132,7 @@ ns.Locales.esES = {
     DECIMAL_SEPARATOR = ",",
     UNIT_SECONDS = "%s s",
     UNIT_MILLISECONDS = "%s ms",
+    UNIT_PERCENT = "%s %%",
     UNIT_KILOBYTES = "%s KB",
     UNIT_MEGABYTES = "%s MB",
 }

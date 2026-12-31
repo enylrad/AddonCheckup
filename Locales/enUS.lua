@@ -74,6 +74,40 @@ ns.Locales.enUS = {
     PLACES_CLEAR = "Delete all",
     PLACES_CLEAR_SURE = "Sure? Delete all",
 
+    RESULT_BACK = "Back to the list",
+
+    CARD_RATE = "FPS on average",
+    CARD_LOW = "FPS at the worst",
+    CARD_FREEZES = "freezes",
+    CARD_SHARE = "for the addons",
+    CARD_LATENCY = "of network",
+
+    MOMENT_WHOLE = "The whole place",
+    MOMENT_COMBAT = "In combat",
+    MOMENT_QUIET = "Out of combat",
+
+    FREEZES_OF = "%d of the %d freezes",
+    FREEZES_LONGEST = "%d of the %d longest freezes",
+    FREEZES_ONLY = "the only freeze",
+
+    FOUND_BLAMED = "%s had a part in %s",
+    FOUND_BLAMED_HELP = "The worst, of %s.",
+    FOUND_ALL_COMBAT = "All of them in combat.",
+    FOUND_SOME_COMBAT = "%d in combat.",
+    FOUND_NO_COMBAT = "None in combat.",
+    FOUND_GAME = "The game itself made %s",
+    FOUND_GAME_HELP = "To take addons out would hardly change them.",
+    FOUND_RATE = "In the worst moments you had %s FPS",
+    FOUND_RATE_HELP = "On average they were %s.",
+    FOUND_SHARE = "Your addons take %s of each frame",
+    FOUND_SHARE_HELP = "The most, %s: %s of %s.",
+    FOUND_GROWTH = "%s grew %s",
+    FOUND_GROWTH_HELP = "It can be normal. If it grows in every place, tell its creator.",
+    FOUND_LATENCY = "The network was fine: %s",
+    FOUND_LATENCY_SLOW = "The network was slow: %s",
+    FOUND_LATENCY_HELP = "The worst moment was %s.",
+    FOUND_NOTHING = "There is nothing to tell of this moment.",
+
     COLUMN_WHEN = "When",
     COLUMN_WHERE = "Where",
     COLUMN_LENGTH = "Lasted",
@@ -98,6 +132,7 @@ ns.Locales.enUS = {
     DECIMAL_SEPARATOR = ".",
     UNIT_SECONDS = "%s s",
     UNIT_MILLISECONDS = "%s ms",
+    UNIT_PERCENT = "%s%%",
     UNIT_KILOBYTES = "%s KB",
     UNIT_MEGABYTES = "%s MB",
 }

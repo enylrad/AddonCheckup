@@ -74,6 +74,40 @@ ns.Locales.deDE = {
     PLACES_CLEAR = "Alles löschen",
     PLACES_CLEAR_SURE = "Sicher? Alles löschen",
 
+    RESULT_BACK = "Zurück zur Liste",
+
+    CARD_RATE = "FPS im Schnitt",
+    CARD_LOW = "FPS im Tief",
+    CARD_FREEZES = "Ruckler",
+    CARD_SHARE = "für die Addons",
+    CARD_LATENCY = "Netzwerk",
+
+    MOMENT_WHOLE = "Der ganze Ort",
+    MOMENT_COMBAT = "Im Kampf",
+    MOMENT_QUIET = "Außerhalb des Kampfes",
+
+    FREEZES_OF = "%d der %d Ruckler",
+    FREEZES_LONGEST = "%d der %d längsten Ruckler",
+    FREEZES_ONLY = "den einzigen Ruckler",
+
+    FOUND_BLAMED = "%s beeinflusste %s",
+    FOUND_BLAMED_HELP = "Der schlimmste: %s.",
+    FOUND_ALL_COMBAT = "Alle im Kampf.",
+    FOUND_SOME_COMBAT = "%d im Kampf.",
+    FOUND_NO_COMBAT = "Keiner im Kampf.",
+    FOUND_GAME = "Das Spiel selbst verursachte %s",
+    FOUND_GAME_HELP = "Addons zu entfernen würde daran kaum etwas ändern.",
+    FOUND_RATE = "In den schlimmsten Momenten hattet Ihr %s FPS",
+    FOUND_RATE_HELP = "Im Durchschnitt waren es %s.",
+    FOUND_SHARE = "Eure Addons brauchen %s jedes Bildes",
+    FOUND_SHARE_HELP = "Am meisten %s: %s von %s.",
+    FOUND_GROWTH = "%s ist um %s gewachsen",
+    FOUND_GROWTH_HELP = "Das kann normal sein. Wächst es an jedem Ort, sagt es seinem Ersteller.",
+    FOUND_LATENCY = "Das Netzwerk war gut: %s",
+    FOUND_LATENCY_SLOW = "Das Netzwerk war langsam: %s",
+    FOUND_LATENCY_HELP = "Der schlimmste Moment: %s.",
+    FOUND_NOTHING = "Zu diesem Moment gibt es nichts zu sagen.",
+
     COLUMN_WHEN = "Wann",
     COLUMN_WHERE = "Wo",
     COLUMN_LENGTH = "Dauer",
@@ -98,6 +132,7 @@ ns.Locales.deDE = {
     DECIMAL_SEPARATOR = ",",
     UNIT_SECONDS = "%s s",
     UNIT_MILLISECONDS = "%s ms",
+    UNIT_PERCENT = "%s %%",
     UNIT_KILOBYTES = "%s KB",
     UNIT_MEGABYTES = "%s MB",
 }

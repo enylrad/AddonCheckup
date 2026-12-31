@@ -136,8 +136,34 @@ function methods:GetChecked()
 end
 
 -- The button with a menu, and its cross to clear what was chosen in it.
+--- Fills the menu of a button: a title is its text, and a choice is { text, isChosen, choose }.
+local function FillMenu(owner)
+    local lines = {}
+    local function AddChoice(_, text, isSelected, setSelected)
+        lines[#lines + 1] = {
+            text = text,
+            isChosen = isSelected(),
+            choose = function()
+                setSelected()
+                owner:ValidateResetState()
+            end,
+        }
+    end
+    owner.fillMenu(owner, {
+        SetScrollMode = function() end,
+        CreateTitle = function(_, text)
+            lines[#lines + 1] = text
+        end,
+        CreateCheckbox = AddChoice,
+        CreateRadio = AddChoice,
+    })
+    return lines
+end
+
+--- The game fills it now, and again each time that it opens.
 function methods:SetupMenu(fill)
     self.fillMenu = fill
+    FillMenu(self)
 end
 
 function methods:SetIsDefaultCallback(isDefault)
@@ -326,28 +352,9 @@ function screen.write(instructions, text)
     assert(Find(instructions), "nothing says " .. instructions).parent:SetText(text)
 end
 
---- What the menu of a button has, line by line: a title is its text, and a choice is { text, isChosen, choose }.
+--- What the menu of a button has, line by line: see FillMenu.
 function screen.openMenu(button)
-    local owner, lines = assert(Find(button), "nothing says " .. button), {}
-    local function AddChoice(_, text, isSelected, setSelected)
-        lines[#lines + 1] = {
-            text = text,
-            isChosen = isSelected(),
-            choose = function()
-                setSelected()
-                owner:ValidateResetState()
-            end,
-        }
-    end
-    owner.fillMenu(owner, {
-        SetScrollMode = function() end,
-        CreateTitle = function(_, text)
-            lines[#lines + 1] = text
-        end,
-        CreateCheckbox = AddChoice,
-        CreateRadio = AddChoice,
-    })
-    return lines
+    return FillMenu(assert(Find(button), "nothing says " .. button))
 end
 
 --- Clicks the line of a menu that has this in it.
