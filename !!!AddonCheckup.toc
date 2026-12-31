@@ -36,6 +36,7 @@ Core\Locale.lua
 
 Core\Database.lua
 Core\Log.lua
+Core\PlaceReport.lua
 Core\Report.lua
 Core\History.lua
 Core\Filter.lua
