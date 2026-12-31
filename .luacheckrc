@@ -17,10 +17,10 @@ globals = { "SLASH_ADDONCHECKUP1", "SLASH_ADDONCHECKUP2", "SlashCmdList", "Addon
 -- What the addon reads from the game. A name that is not here is a typo or a global by accident: add an API to
 -- this list in the commit that starts using it, in alphabetical order.
 read_globals = {
-    "C_AddOnProfiler", "C_AddOns", "CreateDataProvider", "CreateFrame", "CreateScrollBoxListLinearView", "Enum",
-    "GameTooltip", "GetAddOnMemoryUsage", "GetInstanceInfo", "GetLocale", "GetNetStats", "GetTimePreciseSec",
-    "InCombatLockdown", "ScrollBoxConstants", "ScrollUtil", "time", "tinsert", "UIParent", "UISpecialFrames",
-    "UpdateAddOnMemoryUsage",
+    "C_AddOnProfiler", "C_AddOns", "CreateDataProvider", "CreateFrame", "CreateScrollBoxListLinearView", "date",
+    "Enum", "FormatShortDate", "GameTooltip", "GetAddOnMemoryUsage", "GetInstanceInfo", "GetLocale", "GetNetStats",
+    "GetTimePreciseSec", "InCombatLockdown", "PanelTemplates_SetNumTabs", "PanelTemplates_SetTab", "ScrollBoxConstants",
+    "ScrollUtil", "SecondsToClock", "time", "tinsert", "UIParent", "UISpecialFrames", "UpdateAddOnMemoryUsage",
 }
 
 -- The tests put the game in place, and take away what it does not have.

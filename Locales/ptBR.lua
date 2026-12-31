@@ -62,6 +62,32 @@ ns.Locales.ptBR = {
     COPY_HELP = "Pressione Ctrl+C para copiar o que a lista mostra.",
     COPY_CLOSE = "Fechar",
 
+    TAB_LOGIN = "Ao entrar",
+    TAB_PLAY = "Jogando",
+
+    PLACES_TITLE = "Suas partidas",
+    PLACES_HELP = "O AddonCheckup mede enquanto você joga e salva cada lugar quando você sai dele.",
+    PLACES_EMPTY = "Ainda não há nada salvo. Um lugar é salvo quando você sai dele, se ficou lá um minuto.",
+    PLACES_DELETE = "Excluir",
+    PLACES_SURE = "Certeza?",
+    PLACES_SIZE = "O registro ocupa %s, e nunca mais de %s.",
+    PLACES_CLEAR = "Excluir tudo",
+    PLACES_CLEAR_SURE = "Certeza? Excluir tudo",
+
+    COLUMN_WHEN = "Quando",
+    COLUMN_WHERE = "Onde",
+    COLUMN_LENGTH = "Durou",
+    COLUMN_RATE = "QPS",
+    COLUMN_FREEZES = "Travadas",
+    COLUMN_MOST = "Mais travadas",
+
+    HELP_RATE = "Os quadros por segundo, em média.",
+    HELP_FREEZES = "Os quadros que demoraram muito mais que os normais.",
+    HELP_MOST = "O addon que ocupou ao menos um quarto de mais travadas. Sem nome, não foi nenhum.",
+
+    DAY_TODAY = "Hoje %s",
+    DAY_YESTERDAY = "Ontem %s",
+
     OPTION_WARN = "Avisar ao entrar se o jogo congelou",
 
     COMMAND_MEASURING = "O AddonCheckup ainda está medindo. A janela abrirá no final.",
@@ -72,5 +98,6 @@ ns.Locales.ptBR = {
     DECIMAL_SEPARATOR = ",",
     UNIT_SECONDS = "%s s",
     UNIT_MILLISECONDS = "%s ms",
+    UNIT_KILOBYTES = "%s KB",
     UNIT_MEGABYTES = "%s MB",
 }

@@ -24,6 +24,9 @@ local game = {
     latency = 40, -- milliseconds to the world
 }
 
+local osDate, osTime = os.date, os.time -- the addon has none of them
+local UTC = osTime() - osTime(osDate("!*t")) -- seconds: what is written does not depend on where the tests run
+
 local widgets = {}
 local errors = {}
 -- What the game says of the last frame: { application, overall, addons = { [name] = milliseconds } }.
@@ -260,8 +263,26 @@ function _G.GetNetStats()
     return 0, 0, 20, game.latency
 end
 
-function _G.time()
-    return math.floor(game.now / MILLISECONDS_PER_SECOND)
+--- Now, or the moment that a table has the day and the hour of.
+function _G.time(moment)
+    return moment and osTime(moment) + UTC or math.floor(game.now / MILLISECONDS_PER_SECOND)
+end
+
+function _G.date(format, moment)
+    return osDate("!" .. format, moment or _G.time())
+end
+
+function _G.FormatShortDate(day, month)
+    return ("%d/%d"):format(month, day)
+end
+
+function _G.SecondsToClock(seconds)
+    local MINUTE, HOUR = 60, 3600
+    local minutes, left = math.floor(seconds % HOUR / MINUTE), math.floor(seconds % MINUTE)
+    if seconds >= HOUR then
+        return ("%.2d:%.2d:%.2d"):format(math.floor(seconds / HOUR), minutes, left)
+    end
+    return ("%.2d:%.2d"):format(minutes, left)
 end
 
 function _G.InCombatLockdown()

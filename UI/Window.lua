@@ -1,12 +1,14 @@
 --[[----------------------------------------------------------------------------
     AddonCheckup - Window
-    How long the game was frozen, whose fault it was, and the list of the addons.
-    It is created the first time that it is shown.
+    Two pages, each with its tab. The one of the login tells how long the game was
+    frozen, whose fault it was, and the list of the addons. The other one is
+    Places. It is created the first time that it is shown.
 ------------------------------------------------------------------------------]]
 
 local _, ns = ...
 local Copy, Database, Filter, Format, L = ns.Copy, ns.Database, ns.Filter, ns.Format, ns.L
-local History, List, Pieces, Theme, Tools = ns.History, ns.List, ns.Pieces, ns.Theme, ns.Tools
+local History, List, Pieces, Places = ns.History, ns.List, ns.Pieces, ns.Places
+local Theme, Tools = ns.Theme, ns.Tools
 
 local FRAME_NAME = "AddonCheckupWindow" -- the game needs one to close it with Escape
 local WIDTH, HEIGHT = 600, 470
@@ -17,19 +19,22 @@ local TOOLS_HEIGHT = 24
 local SUM_HEIGHT, FOOT_HEIGHT = 26, 34
 local KEY_SIZE, KEY_GAP, KEY_TEXT_GAP = 8, 14, 4
 local CHECK_SIZE = 24
+local TABS = { "TAB_LOGIN", "TAB_PLAY" }
+local LOGIN_TAB, PLAY_TAB = 1, 2 -- their positions
+local TAB_LEFT, TAB_TOP = 11, 2 -- a little into the border of the window, to look like part of it
 local SMALLEST_PART = 50 -- milliseconds: less than this would read "0.0 s"
 
 local Window = {}
 ns.Window = Window
 
-local window, summary
+local window, loginPage, summary
 local seen = {} -- the addons of the list, in its order
 local parts = {} -- of the bar: the worst addon, the others and the game
 
 --- A part of the bar, with its square and its text below.
 local function AddPart(color)
     local previous = parts[#parts]
-    local part = { bar = window:CreateTexture(nil, "ARTWORK"), square = window:CreateTexture(nil, "ARTWORK") }
+    local part = { bar = loginPage:CreateTexture(nil, "ARTWORK"), square = loginPage:CreateTexture(nil, "ARTWORK") }
     part.bar:SetColorTexture(unpack(color))
     part.bar:SetHeight(BAR_HEIGHT)
     part.square:SetColorTexture(unpack(color))
@@ -41,7 +46,7 @@ local function AddPart(color)
         part.bar:SetPoint("TOPLEFT", MARGIN, -BAR_TOP)
         part.square:SetPoint("TOPLEFT", MARGIN, -KEY_TOP)
     end
-    part.text = Pieces:AddText(window, Theme.TEXT_FONT, "LEFT")
+    part.text = Pieces:AddText(loginPage, Theme.TEXT_FONT, "LEFT")
     part.text:SetPoint("LEFT", part.square, "RIGHT", KEY_TEXT_GAP, 0)
     parts[#parts + 1] = part
 end
@@ -68,7 +73,7 @@ local function DescribeSum()
 end
 
 local function AddFoot()
-    local check = CreateFrame("CheckButton", nil, window, Theme.CHECK_BOX)
+    local check = CreateFrame("CheckButton", nil, loginPage, Theme.CHECK_BOX)
     check:SetSize(CHECK_SIZE, CHECK_SIZE)
     check:SetPoint("BOTTOMLEFT", MARGIN - KEY_TEXT_GAP, (FOOT_HEIGHT - CHECK_SIZE) / 2)
     check.Text:SetText(L.OPTION_WARN)
@@ -78,8 +83,8 @@ local function AddFoot()
     end)
     window.check = check
 
-    window.sum = Pieces:AddText(window, Theme.TEXT_FONT, "LEFT")
-    window.sum:SetPoint("LEFT", window, "BOTTOMLEFT", MARGIN, FOOT_HEIGHT + SUM_HEIGHT / 2)
+    window.sum = Pieces:AddText(loginPage, Theme.TEXT_FONT, "LEFT")
+    window.sum:SetPoint("LEFT", loginPage, "BOTTOMLEFT", MARGIN, FOOT_HEIGHT + SUM_HEIGHT / 2)
 end
 
 --- Says what the addons of the list add up to. The title and the bar always tell the whole login.
@@ -87,6 +92,25 @@ local function ShowSum(newSeen)
     seen = newSeen
     Copy:Hide() -- its text is the one of the list before
     window.sum:SetText(DescribeSum())
+end
+
+local function ShowTab(tab)
+    PanelTemplates_SetTab(window, tab)
+    loginPage:SetShown(tab == LOGIN_TAB)
+    Places:SetShown(tab == PLAY_TAB)
+end
+
+--- The template puts each tab in window.Tabs, and the game places all of them after the first one.
+local function AddTabs()
+    for i, title in ipairs(TABS) do
+        local tab = CreateFrame("Button", nil, window, Theme.TAB)
+        tab:SetText(L[title])
+        tab:SetScript("OnClick", function()
+            ShowTab(i)
+        end)
+    end
+    window.Tabs[1]:SetPoint("TOPLEFT", window, "BOTTOMLEFT", TAB_LEFT, TAB_TOP)
+    PanelTemplates_SetNumTabs(window, #TABS)
 end
 
 local function Create()
@@ -110,14 +134,16 @@ local function Create()
         window:Hide()
     end)
 
-    window.title = Pieces:AddText(window, Theme.TITLE_FONT, "LEFT")
+    loginPage = CreateFrame("Frame", nil, window)
+    loginPage:SetAllPoints()
+    window.title = Pieces:AddText(loginPage, Theme.TITLE_FONT, "LEFT")
     window.title:SetPoint("TOPLEFT", MARGIN, -TITLE_TOP)
     AddPart(Theme.WORST_ADDON)
     AddPart(Theme.OTHER_ADDONS)
     AddPart(Theme.THE_GAME)
     AddFoot()
 
-    local tools = CreateFrame("Frame", nil, window)
+    local tools = CreateFrame("Frame", nil, loginPage)
     tools:SetPoint("TOPLEFT", MARGIN, -TOOLS_TOP)
     tools:SetPoint("TOPRIGHT", -MARGIN, -TOOLS_TOP)
     tools:SetHeight(TOOLS_HEIGHT)
@@ -125,15 +151,18 @@ local function Create()
         List:Refresh()
     end)
 
-    local inset = CreateFrame("Frame", nil, window, Theme.INSET)
+    local inset = CreateFrame("Frame", nil, loginPage, Theme.INSET)
     inset:SetPoint("TOPLEFT", MARGIN, -LIST_TOP)
     inset:SetPoint("BOTTOMRIGHT", -MARGIN, FOOT_HEIGHT + SUM_HEIGHT)
     List:Create(inset, ShowSum)
 
-    local copy = Pieces:AddButton(window, L.COPY_BUTTON, function()
+    local copy = Pieces:AddButton(loginPage, L.COPY_BUTTON, function()
         Copy:Show(inset, DescribeFreeze(), seen, DescribeSum())
     end)
     copy:SetPoint("BOTTOMRIGHT", -MARGIN, (FOOT_HEIGHT - Pieces.BUTTON_HEIGHT) / 2)
+
+    Places:Create(window)
+    AddTabs()
 end
 
 --- Shows a part as long as its milliseconds, with its text, or nothing if it is too small.
@@ -168,6 +197,7 @@ function Window:Show(newSummary)
     FillPart(parts[2], others, summary.total, L.PART_OTHERS)
     FillPart(parts[3], summary.game, summary.total, L.PART_GAME)
     window.check:SetChecked(Database:IsWarningOn())
+    ShowTab(LOGIN_TAB)
     window:Show()
     List:Show(summary)
 end

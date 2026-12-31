@@ -62,6 +62,32 @@ ns.Locales.deDE = {
     COPY_HELP = "Drückt Strg+C, um zu kopieren, was die Liste zeigt.",
     COPY_CLOSE = "Schließen",
 
+    TAB_LOGIN = "Beim Einloggen",
+    TAB_PLAY = "Beim Spielen",
+
+    PLACES_TITLE = "Wo Ihr gespielt habt",
+    PLACES_HELP = "AddonCheckup misst, während Ihr spielt, und speichert jeden Ort, wenn Ihr ihn verlasst.",
+    PLACES_EMPTY = "Noch ist nichts gespeichert. Ein Ort wird es beim Verlassen, wenn Ihr eine Minute dort wart.",
+    PLACES_DELETE = "Löschen",
+    PLACES_SURE = "Sicher?",
+    PLACES_SIZE = "Das Protokoll belegt %s, und nie mehr als %s.",
+    PLACES_CLEAR = "Alles löschen",
+    PLACES_CLEAR_SURE = "Sicher? Alles löschen",
+
+    COLUMN_WHEN = "Wann",
+    COLUMN_WHERE = "Wo",
+    COLUMN_LENGTH = "Dauer",
+    COLUMN_RATE = "FPS",
+    COLUMN_FREEZES = "Ruckler",
+    COLUMN_MOST = "Meiste Ruckler",
+
+    HELP_RATE = "Die Bilder pro Sekunde im Durchschnitt.",
+    HELP_FREEZES = "Die Bilder, die viel länger als üblich gedauert haben.",
+    HELP_MOST = "Das Addon, das bei den meisten Rucklern mindestens ein Viertel brauchte. Ohne Namen war es keines.",
+
+    DAY_TODAY = "Heute %s",
+    DAY_YESTERDAY = "Gestern %s",
+
     OPTION_WARN = "Beim Einloggen warnen, wenn das Spiel eingefroren war",
 
     COMMAND_MEASURING = "AddonCheckup misst noch. Das Fenster öffnet sich danach.",
@@ -72,5 +98,6 @@ ns.Locales.deDE = {
     DECIMAL_SEPARATOR = ",",
     UNIT_SECONDS = "%s s",
     UNIT_MILLISECONDS = "%s ms",
+    UNIT_KILOBYTES = "%s KB",
     UNIT_MEGABYTES = "%s MB",
 }

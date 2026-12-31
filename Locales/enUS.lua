@@ -62,6 +62,32 @@ ns.Locales.enUS = {
     COPY_HELP = "Press Ctrl+C to copy what the list shows.",
     COPY_CLOSE = "Close",
 
+    TAB_LOGIN = "At login",
+    TAB_PLAY = "Playing",
+
+    PLACES_TITLE = "Where you played",
+    PLACES_HELP = "AddonCheckup measures while you play, and saves each place when you leave it.",
+    PLACES_EMPTY = "Nothing is saved yet. A place is saved when you leave it, if you were there for a minute.",
+    PLACES_DELETE = "Delete",
+    PLACES_SURE = "Sure?",
+    PLACES_SIZE = "The log takes %s, and never more than %s.",
+    PLACES_CLEAR = "Delete all",
+    PLACES_CLEAR_SURE = "Sure? Delete all",
+
+    COLUMN_WHEN = "When",
+    COLUMN_WHERE = "Where",
+    COLUMN_LENGTH = "Lasted",
+    COLUMN_RATE = "FPS",
+    COLUMN_FREEZES = "Freezes",
+    COLUMN_MOST = "Most freezes",
+
+    HELP_RATE = "The frames per second, on average.",
+    HELP_FREEZES = "The frames that took much longer than the usual ones.",
+    HELP_MOST = "The addon that took at least a quarter of the most freezes. Without a name, no addon did.",
+
+    DAY_TODAY = "Today %s",
+    DAY_YESTERDAY = "Yesterday %s",
+
     OPTION_WARN = "Warn me when I log in if there was a freeze",
 
     COMMAND_MEASURING = "AddonCheckup is still measuring. The window opens when it ends.",
@@ -72,5 +98,6 @@ ns.Locales.enUS = {
     DECIMAL_SEPARATOR = ".",
     UNIT_SECONDS = "%s s",
     UNIT_MILLISECONDS = "%s ms",
+    UNIT_KILOBYTES = "%s KB",
     UNIT_MEGABYTES = "%s MB",
 }

@@ -62,6 +62,32 @@ ns.Locales.frFR = {
     COPY_HELP = "Appuyez sur Ctrl+C pour copier ce que montre la liste.",
     COPY_CLOSE = "Fermer",
 
+    TAB_LOGIN = "À la connexion",
+    TAB_PLAY = "En jeu",
+
+    PLACES_TITLE = "Vos parties",
+    PLACES_HELP = "AddonCheckup mesure pendant que vous jouez et enregistre chaque lieu quand vous le quittez.",
+    PLACES_EMPTY = "Rien n'est encore enregistré. Un lieu l'est quand vous le quittez, après une minute.",
+    PLACES_DELETE = "Effacer",
+    PLACES_SURE = "Sûr ?",
+    PLACES_SIZE = "Le journal occupe %s, et jamais plus de %s.",
+    PLACES_CLEAR = "Tout effacer",
+    PLACES_CLEAR_SURE = "Sûr ? Tout effacer",
+
+    COLUMN_WHEN = "Quand",
+    COLUMN_WHERE = "Où",
+    COLUMN_LENGTH = "Durée",
+    COLUMN_RATE = "IPS",
+    COLUMN_FREEZES = "Blocages",
+    COLUMN_MOST = "Plus de blocages",
+
+    HELP_RATE = "Les images par seconde, en moyenne.",
+    HELP_FREEZES = "Les images qui ont pris bien plus de temps que d'habitude.",
+    HELP_MOST = "L'addon qui a pris au moins un quart du plus grand nombre de blocages. Sans nom, aucun ne l'a fait.",
+
+    DAY_TODAY = "Auj. %s",
+    DAY_YESTERDAY = "Hier %s",
+
     OPTION_WARN = "M'avertir à la connexion si le jeu s'est figé",
 
     COMMAND_MEASURING = "AddonCheckup mesure encore. La fenêtre s'ouvrira à la fin.",
@@ -72,5 +98,6 @@ ns.Locales.frFR = {
     DECIMAL_SEPARATOR = ",",
     UNIT_SECONDS = "%s s",
     UNIT_MILLISECONDS = "%s ms",
+    UNIT_KILOBYTES = "%s Ko",
     UNIT_MEGABYTES = "%s Mo",
 }

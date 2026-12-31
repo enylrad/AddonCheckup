@@ -38,10 +38,12 @@ for _, name in ipairs({
     "SetClampedToScreen",
     "SetFrameStrata",
     "SetHeight",
+    "SetHighlightFontObject",
     "SetHitRectInsets",
     "SetFocus",
     "SetJustifyH",
     "SetMovable",
+    "SetNormalFontObject",
     "SetPoint",
     "SetSize",
     "SetWordWrap",
@@ -160,6 +162,8 @@ local function IsVisible(widget)
     return true
 end
 
+methods.IsVisible = IsVisible
+
 --------------------------------------------------------------------------------
 -- What the game brings
 --------------------------------------------------------------------------------
@@ -183,8 +187,20 @@ function _G.CreateFrame(kind, _, parent, template)
     elseif template == "WowStyle1FilterDropdownTemplate" then
         frame.ResetButton = NewWidget("Button", frame)
         frame.ResetButton:Hide()
+    elseif template == "PanelTabButtonTemplate" then
+        parent.Tabs = rawget(parent, "Tabs") or {}
+        table.insert(parent.Tabs, frame)
     end
     return frame
+end
+
+function _G.PanelTemplates_SetNumTabs(frame, count)
+    frame.numTabs = count
+end
+
+function _G.PanelTemplates_SetTab(frame, tab)
+    assert(tab <= frame.numTabs, "there is no such tab")
+    frame.selectedTab = tab
 end
 
 _G.UIParent = NewWidget("Frame")

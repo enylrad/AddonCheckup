@@ -8,6 +8,7 @@ local L = ns.L
 
 local MILLISECONDS_PER_SECOND = 1000
 local KILOBYTES_PER_MEGABYTE = 1024
+local HOUR = "%H:%M"
 local COLOR_CODE = "|cff%02x%02x%02x%s|r"
 local MAX_BYTE = 255
 local LETTER = "[%z\1-\127\194-\244][\128-\191]*" -- one, which in UTF-8 can take several bytes
@@ -31,6 +32,27 @@ end
 
 function Format:Megabytes(kilobytes)
     return L.UNIT_MEGABYTES:format(Number(kilobytes / KILOBYTES_PER_MEGABYTE, 1))
+end
+
+function Format:Kilobytes(kilobytes)
+    return L.UNIT_KILOBYTES:format(self:Whole(kilobytes))
+end
+
+--- A number without decimals.
+function Format:Whole(value)
+    return Number(value, 0)
+end
+
+--- The day and the hour of a time of the game, with today and yesterday by their names.
+function Format:Moment(moment)
+    local now, day = date("*t"), date("*t", moment)
+    local hour = date(HOUR, moment)
+    if moment >= time({ year = now.year, month = now.month, day = now.day, hour = 0 }) then
+        return L.DAY_TODAY:format(hour)
+    elseif moment >= time({ year = now.year, month = now.month, day = now.day - 1, hour = 0 }) then
+        return L.DAY_YESTERDAY:format(hour)
+    end
+    return FormatShortDate(day.day, day.month) .. " " .. hour
 end
 
 --- @param color number[] of Theme

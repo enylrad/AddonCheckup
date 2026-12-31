@@ -39,6 +39,20 @@ function Pieces:SetButtonText(button, text)
     button:SetSize(button:GetTextWidth() + BUTTON_PADDING, BUTTON_HEIGHT)
 end
 
+--- A button that is only a text, which lights up when the mouse is over it. SetLinkText writes it.
+function Pieces:AddLink(parent, font, onClick)
+    local link = CreateFrame("Button", nil, parent)
+    link:SetNormalFontObject(font)
+    link:SetHighlightFontObject(Theme.TEXT_FONT)
+    link:SetScript("OnClick", onClick)
+    return link
+end
+
+function Pieces:SetLinkText(link, text)
+    link:SetText(text)
+    link:SetSize(link:GetTextWidth(), BUTTON_HEIGHT)
+end
+
 function Pieces:AddColor(parent, layer, color)
     local texture = parent:CreateTexture(nil, layer)
     texture:SetColorTexture(unpack(color))
