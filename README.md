@@ -23,8 +23,9 @@ addons that do not exist. It speaks English, Spanish, French, German, Portuguese
 
 While you play it goes on measuring, place by place: the frame rate, the freezes, the latency and what each addon takes,
 with the combats and each boss apart. In a dungeon or a raid it also counts the memory, when you enter and when you
-leave, which makes those two loading screens some tenths of a second longer. What it finds is not saved or shown yet. It
-takes about a thousandth of the time of a frame, as the game does most of the work.
+leave, which makes those two loading screens some tenths of a second longer. It takes about a thousandth of the time of a
+frame, as the game does most of the work. The last ten places are saved, without the ones of less than a minute and never
+in more than 42 KB, but they are not shown yet.
 
 It is in development, and there is no published version yet.
 

@@ -40,6 +40,7 @@ test("what is answered in the example is not saved", function()
         isWarningOn = false,
         answers = {},
         history = { ["!!!AddonCheckup"] = { 0 }, RealAddon = { 3000 } },
+        places = {},
     })
 end)
 

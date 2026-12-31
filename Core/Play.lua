@@ -55,7 +55,7 @@ local rateSum, rateCount -- of the point of the line that is not complete yet
 ---   fights           the last bosses, in order: closed Tallies with name, from and to, which are seconds of the place,
 ---                    and isWon, or nil if the player left before the end
 ---   memory           { before, after }: the kilobytes of each addon by its name when the player came in and when they
----                    left. Only of a dungeon or a raid, and nil if the player logged in there
+---                    left. Only of a dungeon or a raid, and nil if the player logged in or out there
 function Play:OnPlaceFinished(run)
     listeners[#listeners + 1] = run
 end
@@ -90,6 +90,7 @@ local function FinishFight(isWon)
     fight = nil
 end
 
+--- @param memory table|nil the one of each addon, if it was counted
 local function FinishPlace(memory)
     FinishFight()
     if place.frames == 0 then
@@ -97,9 +98,7 @@ local function FinishPlace(memory)
     end
     Tally.Close(place)
     Tally.Close(place.combat)
-    if place.memory then
-        place.memory.after = memory
-    end
+    place.memory = place.memory and memory and { before = place.memory.before, after = memory } or nil
     for i = 1, #listeners do
         listeners[i](place)
     end
@@ -207,6 +206,12 @@ local function StartMeasuring()
     end
 end
 
+local function StopMeasuring()
+    local averages = ReadAverages()
+    Tally.Stop(place, averages)
+    Tally.Stop(place.combat, averages)
+end
+
 --- `elapsed` is how long the last frame took, which is the one that the game tells the time of.
 local function OnUpdate(_, elapsed)
     frameCount = frameCount + 1
@@ -239,9 +244,16 @@ local EVENTS = {}
 function EVENTS.PLAYER_LEAVING_WORLD()
     isBehindScreen = true
     if place then
-        local averages = ReadAverages()
-        Tally.Stop(place, averages)
-        Tally.Stop(place.combat, averages)
+        StopMeasuring()
+    end
+end
+
+--- What is saved is written just after it. It also comes with a /reload.
+function EVENTS.PLAYER_LOGOUT()
+    if place then
+        StopMeasuring()
+        FinishPlace()
+        place = nil
     end
 end
 

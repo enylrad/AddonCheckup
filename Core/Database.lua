@@ -8,6 +8,7 @@
           isWarningOn = <bool>, -- whether the window opens by itself
           answers = { [addon] = "SKIP" or "WARN" }, -- what the player said of each one that froze the game
           history = { [addon] = { <milliseconds>, ... } }, -- see History
+          places = { <text>, ... }, -- where the character played, the last one first: see Log and PlaceText
       }
 ------------------------------------------------------------------------------]]
 
@@ -36,6 +37,7 @@ frame:SetScript("OnEvent", function(_, _, name)
     db.isWarningOn = db.isWarningOn ~= false
     db.answers = type(db.answers) == "table" and db.answers or {}
     db.history = type(db.history) == "table" and db.history or {}
+    db.places = type(db.places) == "table" and db.places or {}
     AddonCheckupDB = db
     Database:UseSaved()
 end)
@@ -63,6 +65,11 @@ end
 --- @return table history what each addon froze the game in the last logins. What is written in it is saved
 function Database:GetHistory()
     return history
+end
+
+--- @return string[] places what is written in it is saved
+function Database:GetPlaces()
+    return db.places
 end
 
 --- @param name string of an addon

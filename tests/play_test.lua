@@ -279,6 +279,16 @@ test("who logs in inside a dungeon has no memory to compare, so it is not counte
     equal({ places[1].name, places[1].memory, game.memoryCounts }, { "The Sunken Kitchen", nil, 0 })
 end)
 
+test("the place where the player logs out is told too", function()
+    local places = EnterDungeon()
+    game.startBoss("The Cook")
+    Play(2, 50, { GnollYoga = 2 })
+    game.fire("PLAYER_LEAVING_WORLD")
+    game.fire("PLAYER_LOGOUT")
+    equal({ #places, #places[1].fights, places[1].memory }, { 1, 1, nil })
+    equal(Round(places[1].costs.GnollYoga), 2)
+end)
+
 test("a place that is over before the first frame is not told", function()
     local places = EnterDungeon()
     game.travel(WORLD)
