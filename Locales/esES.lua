@@ -140,6 +140,8 @@ ns.Locales.esES = {
     DAY_YESTERDAY = "Ayer %s",
 
     OPTION_WARN = "Avisar al entrar si hubo tirones",
+    ADDON_LIST = "Lista de addons",
+    ADDON_LIST_COMBAT = "AddonCheckup: la lista de addons no se puede abrir en combate.",
 
     COMMAND_MEASURING = "AddonCheckup sigue midiendo. La ventana se abrirá al acabar.",
     COMMAND_COMBAT = "AddonCheckup: la ventana se abrirá cuando acabe el combate.",

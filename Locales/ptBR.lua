@@ -140,6 +140,8 @@ ns.Locales.ptBR = {
     DAY_YESTERDAY = "Ontem %s",
 
     OPTION_WARN = "Avisar ao entrar se o jogo congelou",
+    ADDON_LIST = "Lista de addons",
+    ADDON_LIST_COMBAT = "AddonCheckup: a lista de addons não pode ser aberta em combate.",
 
     COMMAND_MEASURING = "O AddonCheckup ainda está medindo. A janela abrirá no final.",
     COMMAND_COMBAT = "AddonCheckup: a janela abrirá quando o combate acabar.",

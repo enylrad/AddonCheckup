@@ -222,5 +222,5 @@ function Result:Create(window, onBack)
     local copy = Pieces:AddButton(page, L.COPY_BUTTON, function()
         Copy:Show(body, Describe())
     end)
-    copy:SetPoint("BOTTOMRIGHT", -MARGIN, (FOOT_HEIGHT - Pieces.BUTTON_HEIGHT) / 2)
+    copy:SetPoint("RIGHT", window.addonList, "LEFT", -BUTTON_GAP, 0)
 end

@@ -17,6 +17,7 @@
 ## Category-ptBR: Ferramentas de desenvolvimento
 ## Category-itIT: Strumenti di sviluppo
 ## IconTexture: Interface\Icons\INV_Misc_PocketWatch_01
+## AddonCompartmentFunc: AddonCheckup_OnAddonCompartmentClick
 ## SavedVariables: AddonCheckupDB
 
 Core\Clock.lua

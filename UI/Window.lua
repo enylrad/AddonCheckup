@@ -19,6 +19,7 @@ local TOOLS_HEIGHT = 24
 local SUM_HEIGHT, FOOT_HEIGHT = 26, 34
 local KEY_SIZE, KEY_GAP, KEY_TEXT_GAP = 8, 14, 4
 local CHECK_SIZE = 24
+local BUTTON_GAP = 6
 local TABS = { "TAB_LOGIN", "TAB_PLAY" }
 local LOGIN_TAB, PLAY_TAB = 1, 2 -- their positions
 local TAB_LEFT, TAB_TOP = 11, 2 -- a little into the border of the window, to look like part of it
@@ -113,6 +114,16 @@ local function AddTabs()
     PanelTemplates_SetNumTabs(window, #TABS)
 end
 
+--- Opens the one of the game, where an addon is turned off. The game does not let it be opened in combat.
+local function OpenAddonList()
+    if InCombatLockdown() then
+        print(L.ADDON_LIST_COMBAT)
+        return
+    end
+    window:Hide()
+    ShowUIPanel(AddonList)
+end
+
 local function Create()
     window = CreateFrame("Frame", FRAME_NAME, UIParent, Theme.WINDOW)
     window:Hide()
@@ -133,6 +144,9 @@ local function Create()
     close:SetScript("OnClick", function()
         window:Hide()
     end)
+
+    window.addonList = Pieces:AddButton(window, L.ADDON_LIST, OpenAddonList)
+    window.addonList:SetPoint("BOTTOMRIGHT", -MARGIN, (FOOT_HEIGHT - Pieces.BUTTON_HEIGHT) / 2)
 
     loginPage = CreateFrame("Frame", nil, window)
     loginPage:SetAllPoints()
@@ -159,7 +173,7 @@ local function Create()
     local copy = Pieces:AddButton(loginPage, L.COPY_BUTTON, function()
         Copy:Show(inset, Copy:DescribeLogin(DescribeFreeze(), seen, DescribeSum()))
     end)
-    copy:SetPoint("BOTTOMRIGHT", -MARGIN, (FOOT_HEIGHT - Pieces.BUTTON_HEIGHT) / 2)
+    copy:SetPoint("RIGHT", window.addonList, "LEFT", -BUTTON_GAP, 0)
 
     Places:Create(window)
     AddTabs()

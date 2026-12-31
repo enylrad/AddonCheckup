@@ -249,6 +249,16 @@ end
 
 _G.UIParent = NewWidget("Frame")
 _G.UISpecialFrames = {}
+
+-- The list of addons of the game.
+_G.AddonList = NewWidget("Frame")
+_G.AddonList:Hide()
+
+function _G.ShowUIPanel(panel)
+    assert(not _G.InCombatLockdown(), "the game blocks it in combat")
+    panel:Show()
+end
+
 _G.tinsert = table.insert
 
 local help = {} -- what the game shows beside what the mouse points at
