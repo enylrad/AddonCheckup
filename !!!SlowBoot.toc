@@ -15,5 +15,6 @@ Core\Clock.lua
 Core\Freeze.lua
 Core\Database.lua
 Core\Report.lua
+Core\History.lua
 
 SlowBoot.lua

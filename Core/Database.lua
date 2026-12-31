@@ -7,6 +7,7 @@
           schema = <number>,    -- shape of the data, for a later version that changes it
           isWarningOn = <bool>, -- whether the window opens by itself
           answers = { [addon] = "SKIP" or "WARN" }, -- what the player said of each one that froze the game
+          history = { [addon] = { <milliseconds>, ... } }, -- see History
       }
 ------------------------------------------------------------------------------]]
 
@@ -33,6 +34,7 @@ frame:SetScript("OnEvent", function(_, _, name)
     db.schema = db.schema or SCHEMA
     db.isWarningOn = db.isWarningOn ~= false
     db.answers = type(db.answers) == "table" and db.answers or {}
+    db.history = type(db.history) == "table" and db.history or {}
     SlowBootDB = db
 end)
 
@@ -44,6 +46,11 @@ end
 --- @param isOn boolean
 function Database:SetWarningOn(isOn)
     db.isWarningOn = isOn
+end
+
+--- @return table history what each addon froze the game in the last logins. What is written in it is saved
+function Database:GetHistory()
+    return db.history
 end
 
 --- @param name string of an addon

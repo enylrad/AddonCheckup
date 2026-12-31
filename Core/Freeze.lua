@@ -28,6 +28,7 @@ local Freeze = {
     --   overall         the part of all the addons
     --   addons          { [name] = the part of each one }, without the ones that did nothing
     frames = {},
+    isLogin = false, -- whether the character logged in, and it is not a /reload
     own = 0, -- milliseconds that this addon took while it measured
 }
 ns.Freeze = Freeze
@@ -101,8 +102,9 @@ end
 if C_AddOnProfiler.IsEnabled() then
     frame:RegisterEvent("PLAYER_ENTERING_WORLD")
     frame:RegisterEvent("LOADING_SCREEN_DISABLED")
-    frame:SetScript("OnEvent", function(_, event)
+    frame:SetScript("OnEvent", function(_, event, isInitialLogin)
         if event == "PLAYER_ENTERING_WORLD" then
+            Freeze.isLogin = isInitialLogin
             Start()
             return
         end
