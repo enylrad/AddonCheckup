@@ -6,7 +6,7 @@
 
 local _, ns = ...
 local Database, Filter, Format, L = ns.Database, ns.Filter, ns.Format, ns.L
-local List, Theme, Tools = ns.List, ns.Theme, ns.Tools
+local List, Pieces, Theme, Tools = ns.List, ns.Pieces, ns.Theme, ns.Tools
 
 local FRAME_NAME = "SlowBootWindow" -- the game needs one to close it with Escape
 local WIDTH, HEIGHT = 600, 470
@@ -25,13 +25,6 @@ ns.Window = Window
 local window, summary
 local parts = {} -- of the bar: the worst addon, the others and the game
 
-local function AddText(font)
-    local text = window:CreateFontString(nil, "ARTWORK", font)
-    text:SetJustifyH("LEFT")
-    text:SetWordWrap(false)
-    return text
-end
-
 --- A part of the bar, with its square and its text below.
 local function AddPart(color)
     local previous = parts[#parts]
@@ -47,7 +40,7 @@ local function AddPart(color)
         part.bar:SetPoint("TOPLEFT", MARGIN, -BAR_TOP)
         part.square:SetPoint("TOPLEFT", MARGIN, -KEY_TOP)
     end
-    part.text = AddText(Theme.TEXT_FONT)
+    part.text = Pieces:AddText(window, Theme.TEXT_FONT, "LEFT")
     part.text:SetPoint("LEFT", part.square, "RIGHT", KEY_TEXT_GAP, 0)
     parts[#parts + 1] = part
 end
@@ -63,7 +56,7 @@ local function AddFoot()
     end)
     window.check = check
 
-    window.sum = AddText(Theme.TEXT_FONT)
+    window.sum = Pieces:AddText(window, Theme.TEXT_FONT, "LEFT")
     window.sum:SetPoint("LEFT", window, "BOTTOMLEFT", MARGIN, FOOT_HEIGHT + SUM_HEIGHT / 2)
 end
 
@@ -100,7 +93,7 @@ local function Create()
         window:Hide()
     end)
 
-    window.title = AddText(Theme.TITLE_FONT)
+    window.title = Pieces:AddText(window, Theme.TITLE_FONT, "LEFT")
     window.title:SetPoint("TOPLEFT", MARGIN, -TITLE_TOP)
     AddPart(Theme.WORST_ADDON)
     AddPart(Theme.OTHER_ADDONS)

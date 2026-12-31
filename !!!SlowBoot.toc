@@ -38,6 +38,7 @@ Core\Groups.lua
 
 UI\Theme.lua
 UI\Format.lua
+UI\Pieces.lua
 UI\Tools.lua
 UI\List.lua
 UI\Window.lua
