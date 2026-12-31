@@ -9,6 +9,32 @@ ns.Locales.esES = {
     PART_OTHERS = "Otros addons %s",
     PART_GAME = "El propio juego %s",
 
+    COLUMN_SCORE = "Nota",
+    COLUMN_NAME = "Addon",
+    COLUMN_FREEZE = "Tirones",
+    COLUMN_LOAD = "Carga",
+    COLUMN_MEMORY = "Memoria",
+    COLUMN_HISTORY = "Últimas",
+
+    HELP_SCORE = "De 0 a 100, según cuánto congela el juego normalmente al entrar.",
+    HELP_GRADES = "Verde: apenas se nota. Naranja: hasta un segundo. Rojo: más de un segundo.",
+    HELP_FREEZE = "Cuánto congeló el juego, ya sin la pantalla de carga.",
+    HELP_LOAD = "Cuánto tardaron en cargar sus archivos, detrás de la pantalla de carga.",
+    HELP_MEMORY = "La memoria que usa ahora.",
+    HELP_HISTORY = "Las últimas entradas, la más reciente a la derecha.",
+    HELP_PATTERN = "Siempre rojo: pasa siempre. Uno solo: fue puntual. Un /reload no cuenta.",
+
+    ROW_WORST = "Su tirón más largo: %s",
+    ROW_USUAL = "Lo normal en las últimas entradas: %s",
+    ROW_SHARED = "El trabajo de una biblioteca que comparten varios addons se cuenta solo en uno de ellos.",
+
+    SKIP_QUESTION = "¿Omitir este addon del check?",
+    SKIP_YES = "Omitir",
+    SKIP_NO = "Seguir avisando",
+    SKIP_NAME = "%s (omitido)",
+    SKIP_NOTE = "No cuenta para avisar.",
+    SKIP_UNDO = "Volver a avisar",
+
     OPTION_WARN = "Avisar al entrar si hubo tirones",
 
     COMMAND_MEASURING = "SlowBoot sigue midiendo. La ventana se abrirá al acabar.",
@@ -18,4 +44,5 @@ ns.Locales.esES = {
     DECIMAL_SEPARATOR = ",",
     UNIT_SECONDS = "%s s",
     UNIT_MILLISECONDS = "%s ms",
+    UNIT_MEGABYTES = "%s MB",
 }

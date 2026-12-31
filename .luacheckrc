@@ -17,8 +17,9 @@ globals = { "SLASH_SLOWBOOT1", "SlashCmdList", "SlowBootDB" }
 -- What the addon reads from the game. A name that is not here is a typo or a global by accident: add an API to
 -- this list in the commit that starts using it, in alphabetical order.
 read_globals = {
-    "C_AddOnProfiler", "C_AddOns", "CreateFrame", "Enum", "GetAddOnMemoryUsage", "GetLocale", "GetTimePreciseSec",
-    "InCombatLockdown", "tinsert", "UIParent", "UISpecialFrames", "UpdateAddOnMemoryUsage",
+    "C_AddOnProfiler", "C_AddOns", "CreateDataProvider", "CreateFrame", "CreateScrollBoxListLinearView", "Enum",
+    "GameTooltip", "GetAddOnMemoryUsage", "GetLocale", "GetTimePreciseSec", "InCombatLockdown", "ScrollBoxConstants",
+    "ScrollUtil", "tinsert", "UIParent", "UISpecialFrames", "UpdateAddOnMemoryUsage",
 }
 
 -- The tests put the game in place, and take away what it does not have.

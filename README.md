@@ -4,8 +4,15 @@ An addon for **World of Warcraft: Forever** and **Retail** that tells which addo
 how much each one weighs.
 
 It loads before the other addons, measures them while the game starts, and then turns itself off. If the game was frozen
-for more than a second, a window opens by itself, never in combat. It says how long it was, and how much of it was the
-worst addon, the others and the game itself. A `/reload` never opens the window by itself.
+for more than a second, a window opens by itself, never in combat, and says:
+
+- How long the game was frozen, and how much of it was the worst addon, the others and the game itself.
+- For each addon, how long it froze the game, how long it took to load, and its memory.
+- A score from 0 to 100, by how long it usually freezes the game, and the color of its last logins, to tell what always
+  happens from what happened once.
+
+The first time that an addon is to blame, it asks whether to skip it in the check. A skipped addon is not a reason to
+warn, and it can be undone in the list. A `/reload` never opens the window by itself.
 
 `/slowboot` opens and closes the window at any moment. It speaks English, Spanish, French, German, Portuguese and
 Italian.

@@ -10,10 +10,16 @@ ns.Theme = {
     -- Pieces of the game.
     WINDOW = "DefaultPanelTemplate",
     CLOSE_BUTTON = "UIPanelCloseButtonNoScripts",
+    BUTTON = "UIPanelButtonTemplate", -- the red one
     CHECK_BOX = "UICheckButtonTemplate",
+    INSET = "InsetFrameTemplate", -- what the list is in
+    LIST = "WowScrollBoxList",
+    SCROLL_BAR = "MinimalScrollBar",
+    SORT_ARROW = "auctionhouse-ui-sortarrow",
 
     TITLE_FONT = "GameFontHighlightLarge",
     TEXT_FONT = "GameFontHighlightSmall",
+    HEADER_FONT = "GameFontNormalSmall", -- the yellow one, also for a question
 
     -- How much an addon freezes the game: see History:GetGrade.
     GRADES = {
@@ -21,11 +27,16 @@ ns.Theme = {
         FAIR = { 1, 0.69, 0.18 },
         POOR = { 1, 0.35, 0.3 },
     },
+    NO_DATA = { 0.25, 0.23, 0.2 }, -- a login that the addon was not there for
 
     -- The parts of the freeze.
     WORST_ADDON = { 0.78, 0.18, 0.15 },
     OTHER_ADDONS = { 0.78, 0.53, 0.13 },
     THE_GAME = { 0.33, 0.38, 0.5 },
 
-    FAINT_TEXT = { 0.5, 0.5, 0.5 }, -- of the notes
+    TEXT = { 1, 1, 1 },
+    FAINT_TEXT = { 0.5, 0.5, 0.5 }, -- of a skipped addon, and of the notes
+    ROW_FILL = { 0.6, 0.1, 0.08, 0.55 }, -- behind an addon, as long as its part of the freeze
+    STRIPE = { 1, 1, 1, 0.04 }, -- behind one of every two addons
+    QUESTION = { 0.5, 0.1, 0.05, 0.3 },
 }

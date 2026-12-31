@@ -9,6 +9,32 @@ ns.Locales.enUS = {
     PART_OTHERS = "Other addons %s",
     PART_GAME = "The game itself %s",
 
+    COLUMN_SCORE = "Score",
+    COLUMN_NAME = "Addon",
+    COLUMN_FREEZE = "Freeze",
+    COLUMN_LOAD = "Load",
+    COLUMN_MEMORY = "Memory",
+    COLUMN_HISTORY = "Latest",
+
+    HELP_SCORE = "From 0 to 100, by how long the addon usually freezes the game when you log in.",
+    HELP_GRADES = "Green: hardly noticed. Orange: up to a second. Red: more than a second.",
+    HELP_FREEZE = "How long it froze the game once the loading screen was gone.",
+    HELP_LOAD = "How long its files took to load, behind the loading screen.",
+    HELP_MEMORY = "The memory that it uses now.",
+    HELP_HISTORY = "The last logins, the latest one at the right.",
+    HELP_PATTERN = "Always red: it always happens. Only one: it was just that time. A /reload does not count.",
+
+    ROW_WORST = "Its longest freeze: %s",
+    ROW_USUAL = "Usual in the last logins: %s",
+    ROW_SHARED = "The work of a library that several addons share is counted in only one of them.",
+
+    SKIP_QUESTION = "Skip this addon in the check?",
+    SKIP_YES = "Skip",
+    SKIP_NO = "Keep warning",
+    SKIP_NAME = "%s (skipped)",
+    SKIP_NOTE = "It is not a reason to warn.",
+    SKIP_UNDO = "Warn again",
+
     OPTION_WARN = "Warn me when I log in if there was a freeze",
 
     COMMAND_MEASURING = "SlowBoot is still measuring. The window opens when it ends.",
@@ -18,4 +44,5 @@ ns.Locales.enUS = {
     DECIMAL_SEPARATOR = ".",
     UNIT_SECONDS = "%s s",
     UNIT_MILLISECONDS = "%s ms",
+    UNIT_MEGABYTES = "%s MB",
 }
