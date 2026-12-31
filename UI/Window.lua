@@ -157,7 +157,7 @@ local function Create()
     List:Create(inset, ShowSum)
 
     local copy = Pieces:AddButton(loginPage, L.COPY_BUTTON, function()
-        Copy:Show(inset, DescribeFreeze(), seen, DescribeSum())
+        Copy:Show(inset, Copy:DescribeLogin(DescribeFreeze(), seen, DescribeSum()))
     end)
     copy:SetPoint("BOTTOMRIGHT", -MARGIN, (FOOT_HEIGHT - Pieces.BUTTON_HEIGHT) / 2)
 
