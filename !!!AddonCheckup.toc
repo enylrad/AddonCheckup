@@ -48,6 +48,7 @@ UI\Pieces.lua
 UI\Tools.lua
 UI\List.lua
 UI\Copy.lua
+UI\Timeline.lua
 UI\Findings.lua
 UI\FreezeParts.lua
 UI\Result.lua

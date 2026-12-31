@@ -39,6 +39,12 @@ ns.Theme = {
     OTHER_ADDONS = { 0.78, 0.53, 0.13 },
     THE_GAME = { 0.33, 0.38, 0.5 },
 
+    -- The line of time of a place.
+    RATE_LINE = { 0.5, 0.7, 0.9 },
+    FIGHT = { 1, 1, 1, 0.08 },
+    CHOSEN_FIGHT = { 1, 0.82, 0, 0.15 },
+    CHOSEN_MARK = { 1, 0.82, 0, 0.4 },
+
     TEXT = { 1, 1, 1 },
     GROUP_TEXT = { 1, 0.82, 0 }, -- the yellow of the game
     FAINT_TEXT = { 0.5, 0.5, 0.5 }, -- of a skipped addon, and of the notes

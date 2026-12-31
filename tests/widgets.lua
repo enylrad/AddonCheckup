@@ -41,11 +41,15 @@ for _, name in ipairs({
     "SetHighlightFontObject",
     "SetHitRectInsets",
     "SetFocus",
+    "SetEndPoint",
+    "SetFrameLevel",
     "SetJustifyH",
     "SetMovable",
     "SetNormalFontObject",
     "SetPoint",
     "SetSize",
+    "SetStartPoint",
+    "SetThickness",
     "SetWordWrap",
     "StartMoving",
     "StopMovingOrSizing",
@@ -59,6 +63,12 @@ end
 
 function methods:CreateFontString()
     return NewWidget("FontString", self)
+end
+
+methods.CreateLine = methods.CreateTexture
+
+function methods:GetFrameLevel()
+    return 1
 end
 
 function methods:SetText(text)
@@ -335,6 +345,17 @@ function screen.click(text)
         widget.isChecked = not widget.isChecked
     end
     widget.scripts.OnClick(widget)
+end
+
+--- Clicks the mark of the freeze of this moment, which says nothing.
+function screen.clickFreeze(at)
+    for _, widget in ipairs(widgets) do
+        if widget.freeze and widget.freeze.at == at and IsVisible(widget) then
+            widget.scripts.OnClick(widget)
+            return
+        end
+    end
+    error("there is no freeze at " .. at, 2)
 end
 
 --- Points at what says this, and returns what the game shows beside it.
