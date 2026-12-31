@@ -1,0 +1,110 @@
+local suite = ...
+local test, equal, game = suite.test, suite.equal, suite.game
+
+--- Loads the addon and brings the character into the world. Returns Freeze, and a list that gets a line at the end.
+local function Enter()
+    game.addons = { "!!!SlowBoot", "Attune", "Pawn", "WIM" }
+    local ns, finished = suite.load(), {}
+    ns.Freeze:OnFinished(function()
+        finished[#finished + 1] = "finished"
+    end)
+    game.fire("PLAYER_LOGIN")
+    game.fire("PLAYER_ENTERING_WORLD", true, false)
+    return ns.Freeze, finished
+end
+
+test("a freeze is told apart between the addons and the game", function()
+    local freeze = Enter()
+    game.fire("LOADING_SCREEN_DISABLED")
+    game.frame(10)
+    game.frame(5000, { Attune = 3200, Pawn = 800 })
+    equal(freeze.frames, {
+        {
+            at = 5010,
+            milliseconds = 5000,
+            isBehindScreen = false,
+            application = 5000,
+            overall = 4000,
+            addons = { Attune = 3200, Pawn = 800 },
+        },
+    })
+end)
+
+test("a frame that nobody notices is not written down", function()
+    local freeze = Enter()
+    game.fire("LOADING_SCREEN_DISABLED")
+    game.frame(50, { Attune = 45 })
+    equal(freeze.frames, {})
+end)
+
+test("what the loading screen hides is told apart, also in the frame where it goes away", function()
+    local freeze = Enter()
+    game.frame(700, { Attune = 600 })
+    game.fire("LOADING_SCREEN_DISABLED")
+    game.frame(300, { Pawn = 200 })
+    game.frame(400, { WIM = 350 })
+    local hidden = {}
+    for i, frame in ipairs(freeze.frames) do
+        hidden[i] = frame.isBehindScreen
+    end
+    equal(hidden, { true, true, false })
+end)
+
+test("it ends after three seconds without a slow frame, and nothing is left running", function()
+    local _, finished = Enter()
+    game.fire("LOADING_SCREEN_DISABLED")
+    game.quiet(2000)
+    game.frame(900, { Attune = 850 })
+    game.quiet(2990)
+    equal(finished, {})
+    game.quiet(10)
+    equal(finished, { "finished" })
+    equal(game.countBusyWidgets(), 0)
+end)
+
+test("it does not end while the loading screen is there, however quiet it is", function()
+    local _, finished = Enter()
+    game.quiet(5000)
+    equal(finished, {})
+    game.fire("LOADING_SCREEN_DISABLED")
+    game.quiet(2990)
+    equal(finished, {})
+    game.quiet(10)
+    equal(finished, { "finished" })
+end)
+
+test("who always plays with slow frames is watched for thirty seconds", function()
+    local freeze, finished = Enter()
+    game.fire("LOADING_SCREEN_DISABLED")
+    for _ = 1, 299 do
+        game.frame(100)
+    end
+    equal(finished, {})
+    game.frame(100)
+    equal(finished, { "finished" })
+    equal(#freeze.frames, 300)
+end)
+
+test("it ends even if the game never says that the loading screen went away", function()
+    local _, finished = Enter()
+    game.quiet(30000)
+    equal(finished, { "finished" })
+end)
+
+test("a later loading screen, such as the one of a dungeon, measures nothing", function()
+    local freeze, finished = Enter()
+    game.fire("LOADING_SCREEN_DISABLED")
+    game.quiet(3000)
+    game.fire("PLAYER_ENTERING_WORLD", false, false)
+    game.frame(4000, { Attune = 3000 })
+    equal(freeze.frames, {})
+    equal(finished, { "finished" })
+end)
+
+test("without the profiler of the game nothing is measured", function()
+    game.isProfilerOn = false
+    local freeze = Enter()
+    game.fire("LOADING_SCREEN_DISABLED")
+    game.frame(5000)
+    equal(freeze.frames, {})
+end)

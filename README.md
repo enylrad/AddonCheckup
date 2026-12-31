@@ -4,7 +4,7 @@ An addon for **World of Warcraft: Forever** and **Retail** that will tell which 
 and how much each one weighs.
 
 It loads before the other addons, measures them while the game starts, and then turns itself off. It is in development:
-for now it loads and does nothing.
+for now it measures, and shows nothing yet.
 
 ## Install
 
