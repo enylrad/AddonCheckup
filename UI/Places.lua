@@ -1,12 +1,13 @@
 --[[----------------------------------------------------------------------------
     AddonCheckup - Places
     The page of the window with the last places where the player played, how much
-    they take and the way to delete them, which asks before it does.
+    they take and the way to delete them, which asks before it does. A click on a
+    place opens its Result.
 ------------------------------------------------------------------------------]]
 
 local _, ns = ...
 local Format, L, Log, Pieces = ns.Format, ns.L, ns.Log, ns.Pieces
-local PlaceReport, Play, Theme = ns.PlaceReport, ns.Play, ns.Theme
+local PlaceReport, Play, Result, Theme = ns.PlaceReport, ns.Play, ns.Result, ns.Theme
 
 local MARGIN = 14
 local TITLE_TOP, HELP_TOP, LIST_TOP = 34, 62, 88 -- from the top of the window
@@ -49,8 +50,21 @@ local function OnDelete(what)
     Places:Refresh()
 end
 
+local function OnRowClick(row)
+    page:Hide()
+    Result:Show(row.place)
+end
+
+local function OnRowEnter(row)
+    row.light:Show()
+end
+
+local function OnRowLeave(row)
+    row.light:Hide()
+end
+
 local function CreateRow(position)
-    local row = CreateFrame("Frame", nil, inset)
+    local row = CreateFrame("Button", nil, inset)
     row:SetHeight(Pieces.ROW_HEIGHT)
     local top = Pieces.HEADER_HEIGHT + (position - 1) * Pieces.ROW_HEIGHT
     row:SetPoint("TOPLEFT", 0, -top)
@@ -58,6 +72,12 @@ local function CreateRow(position)
     if position % 2 == 0 then
         Pieces:AddColor(row, "BACKGROUND", Theme.STRIPE):SetAllPoints()
     end
+    row.light = Pieces:AddColor(row, "BACKGROUND", Theme.LIGHT)
+    row.light:SetAllPoints()
+    row.light:Hide()
+    row:SetScript("OnClick", OnRowClick)
+    row:SetScript("OnEnter", OnRowEnter)
+    row:SetScript("OnLeave", OnRowLeave)
     row.texts = {}
     Pieces:ForEachColumn(COLUMNS, Pieces.LIST_MARGIN, function(column, left, right)
         if column.field then
@@ -76,6 +96,7 @@ end
 
 local function FillRow(row, place, isAsked)
     local texts = row.texts
+    row.place = place
     texts.when:SetText(Format:Moment(place.startedAt))
     texts.where:SetText(place.name)
     texts.length:SetText(SecondsToClock(place.seconds))
@@ -101,8 +122,9 @@ function Places:Refresh()
     Pieces:SetLinkText(page.clear, asked == ALL and L.PLACES_CLEAR_SURE or L.PLACES_CLEAR)
 end
 
---- Shows the page or hides it. What was asked and not confirmed is forgotten.
+--- Shows the list, or hides it and the place that was open. What was asked and not confirmed is forgotten.
 function Places:SetShown(isShown)
+    Result:Hide()
     page:SetShown(isShown)
     if isShown then
         asked = nil
@@ -145,6 +167,10 @@ function Places:Create(window)
         OnDelete(ALL)
     end)
     page.clear:SetPoint("LEFT", page.size, "RIGHT", LINK_GAP, 0)
+
+    Result:Create(window, function()
+        Places:SetShown(true)
+    end)
 
     -- A place that is saved moves the others, so what was asked would be about another one.
     Play:OnPlaceFinished(function()

@@ -28,7 +28,10 @@ frame, as the game does most of the work. The last ten places are saved, without
 in more than 42 KB.
 
 The tab "Playing" of the window lists them: when and where it was, how long, the frame rate, the freezes and the addon
-to blame for most of them. There you delete one of them or all. What each addon took is saved, but not shown yet.
+to blame for most of them. There you delete one of them or all. A click on a place tells
+what happened in it: who had a part in the freezes and which ones are of the game itself, what the addons take of each
+frame, the memory that grew and the network. You can look at the whole place, only at its combats, out of them, or at
+each boss.
 
 It is in development, and there is no published version yet.
 

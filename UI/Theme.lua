@@ -44,6 +44,7 @@ ns.Theme = {
     FAINT_TEXT = { 0.5, 0.5, 0.5 }, -- of a skipped addon, and of the notes
     ROW_FILL = { 0.6, 0.1, 0.08, 0.55 }, -- behind an addon, as long as its part of the freeze
     STRIPE = { 1, 1, 1, 0.04 }, -- behind one of every two addons
+    LIGHT = { 1, 1, 1, 0.1 }, -- behind the line that the mouse is over
     QUESTION = { 0.5, 0.1, 0.05, 0.3 },
     COPY_BACK = { 0.06, 0.05, 0.04 }, -- behind the text to copy, over the list
 }

@@ -8,6 +8,7 @@ local L = ns.L
 
 local MILLISECONDS_PER_SECOND = 1000
 local KILOBYTES_PER_MEGABYTE = 1024
+local PERCENT = 100
 local HOUR = "%H:%M"
 local COLOR_CODE = "|cff%02x%02x%02x%s|r"
 local MAX_BYTE = 255
@@ -26,8 +27,9 @@ function Format:Seconds(milliseconds, decimals)
     return L.UNIT_SECONDS:format(Number(milliseconds / MILLISECONDS_PER_SECOND, decimals or 1))
 end
 
-function Format:Milliseconds(milliseconds)
-    return L.UNIT_MILLISECONDS:format(Number(milliseconds, 1))
+--- @param decimals number|nil 1 if it is not given
+function Format:Milliseconds(milliseconds, decimals)
+    return L.UNIT_MILLISECONDS:format(Number(milliseconds, decimals or 1))
 end
 
 function Format:Megabytes(kilobytes)
@@ -36,6 +38,11 @@ end
 
 function Format:Kilobytes(kilobytes)
     return L.UNIT_KILOBYTES:format(self:Whole(kilobytes))
+end
+
+--- @param part number from 0 to 1
+function Format:Percent(part)
+    return L.UNIT_PERCENT:format(self:Whole(part * PERCENT))
 end
 
 --- A number without decimals.

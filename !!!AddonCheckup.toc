@@ -48,6 +48,8 @@ UI\Pieces.lua
 UI\Tools.lua
 UI\List.lua
 UI\Copy.lua
+UI\Findings.lua
+UI\Result.lua
 UI\Places.lua
 UI\Window.lua
 UI\DemoPlaces.lua

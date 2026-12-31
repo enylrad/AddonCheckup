@@ -72,6 +72,18 @@ test("the example has its own places, and what is deleted there or played meanwh
     equal({ ns.Log:GetPlaces()[1].name, ns.Log:GetPlaces()[2].name }, { "Azeroth", "Kitchen" })
 end)
 
+test("a place of the example tells what happened in it", function()
+    LogIn()
+    Command("demo")
+    screen.click("Playing")
+    screen.click("Golem Burrow")
+    equal(screen.has("GnollYoga had a part in 10 of the 14 freezes"), true)
+    equal(screen.has("The game itself made 4 of the 14 freezes"), true)
+    equal(screen.has("TrollDentist grew 25.4 MB"), true)
+    screen.choose("The whole place", "Rusty Golem")
+    equal(screen.has("56"), true)
+end)
+
 test("the command goes from the example to the addons of the player, and back", function()
     LogIn()
     Command(" Demo ")

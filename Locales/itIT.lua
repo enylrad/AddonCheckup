@@ -74,6 +74,40 @@ ns.Locales.itIT = {
     PLACES_CLEAR = "Elimina tutto",
     PLACES_CLEAR_SURE = "Sicuro? Elimina tutto",
 
+    RESULT_BACK = "Torna alla lista",
+
+    CARD_RATE = "FPS in media",
+    CARD_LOW = "FPS al peggio",
+    CARD_FREEZES = "blocchi",
+    CARD_SHARE = "per gli addon",
+    CARD_LATENCY = "di rete",
+
+    MOMENT_WHOLE = "Tutta la partita",
+    MOMENT_COMBAT = "In combattimento",
+    MOMENT_QUIET = "Fuori dal combattimento",
+
+    FREEZES_OF = "%d dei %d blocchi",
+    FREEZES_LONGEST = "%d dei %d blocchi più lunghi",
+    FREEZES_ONLY = "un solo blocco",
+
+    FOUND_BLAMED = "%s ha pesato in %s",
+    FOUND_BLAMED_HELP = "Il peggiore, di %s.",
+    FOUND_ALL_COMBAT = "Tutti in combattimento.",
+    FOUND_SOME_COMBAT = "%d in combattimento.",
+    FOUND_NO_COMBAT = "Nessuno in combattimento.",
+    FOUND_GAME = "Il gioco stesso ha causato %s",
+    FOUND_GAME_HELP = "Togliere addon non cambierebbe quasi nulla.",
+    FOUND_RATE = "Nei momenti peggiori avevi %s FPS",
+    FOUND_RATE_HELP = "In media erano %s.",
+    FOUND_SHARE = "I tuoi addon usano il %s di ogni fotogramma",
+    FOUND_SHARE_HELP = "Il più pesante, %s: %s su %s.",
+    FOUND_GROWTH = "%s è cresciuto di %s",
+    FOUND_GROWTH_HELP = "Può essere normale. Se cresce in ogni partita, avvisa il suo creatore.",
+    FOUND_LATENCY = "La rete andava bene: %s",
+    FOUND_LATENCY_SLOW = "La rete era lenta: %s",
+    FOUND_LATENCY_HELP = "Il momento peggiore è stato di %s.",
+    FOUND_NOTHING = "Non c'è nulla da dire di questo momento.",
+
     COLUMN_WHEN = "Quando",
     COLUMN_WHERE = "Dove",
     COLUMN_LENGTH = "Durata",
@@ -98,6 +132,7 @@ ns.Locales.itIT = {
     DECIMAL_SEPARATOR = ",",
     UNIT_SECONDS = "%s s",
     UNIT_MILLISECONDS = "%s ms",
+    UNIT_PERCENT = "%s%%",
     UNIT_KILOBYTES = "%s KB",
     UNIT_MEGABYTES = "%s MB",
 }
