@@ -19,9 +19,14 @@ here.
 | Claude runs a command | It does not skip the hooks, rewrite pushed history, push to the main branches, approve or merge |
 | `git commit` | The branch, the message, and that the staged Lua is formatted and passes the linter |
 | `git push` | The branch, that nothing is left uncommitted, and `npm run check` |
+| Pull request (`.github/workflows/ci.yml`) | The title and the messages, `npm run check` on a clean machine, and that the addon packages |
 
 `npm run check` runs the linter (luacheck), the formatter (StyLua), the TOC, the texts, the tests of the tools and the
 tests of the addon. `npm run format` formats the code. `./tools/setup.ps1` prepares a clone once.
+
+The rules of `.github/rulesets/` let nothing be merged into `develop` or `master` without the checks of the pull
+request. A change in those files changes nothing by itself: the owner applies them in GitHub. The `SlowBoot` artifact of
+a run is the addon as it would be published.
 
 ## Trying it in the game
 

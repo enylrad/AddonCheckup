@@ -8,6 +8,7 @@ ignore:
   - README.md
   - CLAUDE.md
   - AGENTS.md
+  - CONTRIBUTING.md
   - docs
   - tests
   - package.json

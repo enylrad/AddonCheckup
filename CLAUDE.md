@@ -24,8 +24,8 @@ Read what the task needs, not everything.
 
 - Branches start from `develop`: `feature/<name>`, `fix/<topic>`, `docs/<topic>`, `build/<topic>` or `test/<topic>`.
   `master` holds released versions only. Pull requests into `develop` are squashed.
-- The repository is private: the git hooks are the checks, and there is no CI. If it goes public, CI and the rulesets
-  are part of that change.
+- The repository is public: the CI runs on every pull request, and the rulesets of `.github/rulesets/` let nothing reach
+  `develop` or `master` without it.
 - **The game runs nowhere but in the game.** The tests run the addon against a made-up API. After `npm run check` the
   owner tries the change, and the game loads the checked-out branch through the link of `tools/link-wow.ps1`. Say what
   to try. Never say a change was verified in the game.
