@@ -25,9 +25,12 @@ English, Spanish, French, German, Portuguese and Italian.
 
 While you play it goes on measuring, place by place: the frame rate, the freezes, the latency and what each addon takes,
 with the combats and each boss apart. In a dungeon or a raid it also counts the memory, when you enter and when you
-leave, which makes those two loading screens some tenths of a second longer. It takes about a thousandth of the time of
-a frame, as the game does most of the work. The last ten places are saved, without the ones of less than a minute and
-never in more than 42 KB.
+leave. It takes about a thousandth of the time of a frame, as the game does most of the work. The last ten places are
+saved, without the ones of less than a minute and never in more than 42 KB.
+
+To count the memory stops the game, some two tenths of a second with a hundred addons. So it is only done behind a
+loading screen: the one of the login and the ones of a dungeon or a raid, which take that much longer. The window never
+counts it.
 
 You can turn that off with "Measure always while I play". Then nothing is left running, and it only measures between a
 click on "Analyze" and another one on "Stop and see".

@@ -54,10 +54,9 @@ function Report:Build()
     return summary
 end
 
---- Writes in the summary the kilobytes of each addon. The game counts the ones of all of them, which stops it for some
---- tenths of a second: only for when somebody is going to read it.
-function Report:CountMemory(summary)
-    local memory = Profiler:CountMemory()
+--- Writes in the summary the kilobytes that each addon had the last time that they were counted.
+function Report:AddMemory(summary)
+    local memory = Profiler:GetMemory()
     for _, addon in ipairs(summary.addons) do
         addon.memory = memory[addon.name] or 0
     end

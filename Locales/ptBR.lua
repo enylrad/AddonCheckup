@@ -42,7 +42,7 @@ ns.Locales.ptBR = {
     HELP_GRADES = "Verde: quase não se nota. Laranja: até um segundo. Vermelho: mais de um segundo.",
     HELP_FREEZE = "Quanto tempo congelou o jogo, já sem a tela de carregamento.",
     HELP_LOAD = "Quanto tempo seus arquivos levaram para carregar, atrás da tela de carregamento.",
-    HELP_MEMORY = "A memória que ele usa agora.",
+    HELP_MEMORY = "A que usava ao entrar no jogo, ou na última masmorra ou raide.",
     HELP_HISTORY = "As últimas entradas, a mais recente à direita.",
     HELP_PATTERN = "Sempre vermelho: acontece sempre. Só um: foi só dessa vez. Um /reload não conta.",
 

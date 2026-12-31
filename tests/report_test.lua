@@ -52,11 +52,11 @@ test("it tells what AddonCheckup took, also in the frames that were not slow", f
     equal(ns.Report:Build().own, 0.75)
 end)
 
-test("the memory is counted only when it is asked for, and once", function()
+test("the memory is the one of the login, and nothing counts it again", function()
     game.memory = { GnollYoga = 13209 }
     local report, summary = Freeze()
-    equal(game.memoryCounts, 0)
-    report:CountMemory(summary)
+    equal(game.memoryCounts, 1)
+    report:AddMemory(summary)
     report:Sort(summary, { field = "memory" })
     equal(game.memoryCounts, 1)
     equal({ summary.addons[1].name, summary.addons[1].memory }, { "GnollYoga", 13209 })

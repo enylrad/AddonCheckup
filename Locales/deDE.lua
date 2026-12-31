@@ -42,7 +42,7 @@ ns.Locales.deDE = {
     HELP_GRADES = "Grün: kaum zu merken. Orange: bis zu einer Sekunde. Rot: mehr als eine Sekunde.",
     HELP_FREEZE = "Wie lange es das Spiel eingefroren hat, nachdem der Ladebildschirm weg war.",
     HELP_LOAD = "Wie lange seine Dateien hinter dem Ladebildschirm geladen haben.",
-    HELP_MEMORY = "Der Speicher, den es jetzt belegt.",
+    HELP_MEMORY = "Was es beim Einloggen brauchte, oder beim letzten Dungeon oder Schlachtzug.",
     HELP_HISTORY = "Die letzten Anmeldungen, die neueste rechts.",
     HELP_PATTERN = "Immer rot: Es passiert immer. Nur eine: Es war nur dieses Mal. Ein /reload zählt nicht.",
 

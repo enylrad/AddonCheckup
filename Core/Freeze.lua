@@ -95,6 +95,7 @@ if C_AddOnProfiler.IsEnabled() then
     frame:SetScript("OnEvent", function(_, event, isInitialLogin)
         if event == "PLAYER_ENTERING_WORLD" then
             Freeze.isLogin = isInitialLogin
+            Profiler:CountMemory() -- for the window, as here the loading screen hides that it stops the game
             Start()
             return
         end

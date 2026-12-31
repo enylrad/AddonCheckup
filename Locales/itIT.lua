@@ -42,7 +42,7 @@ ns.Locales.itIT = {
     HELP_GRADES = "Verde: si nota appena. Arancione: fino a un secondo. Rosso: più di un secondo.",
     HELP_FREEZE = "Per quanto ha bloccato il gioco, finita la schermata di caricamento.",
     HELP_LOAD = "Quanto hanno impiegato i suoi file a caricarsi, dietro la schermata di caricamento.",
-    HELP_MEMORY = "La memoria che usa adesso.",
+    HELP_MEMORY = "Quella che usava all'accesso, o nell'ultima spedizione o incursione.",
     HELP_HISTORY = "Gli ultimi accessi, il più recente a destra.",
     HELP_PATTERN = "Sempre rosso: succede sempre. Uno solo: è stato solo quella volta. Un /reload non conta.",
 
