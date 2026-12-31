@@ -74,6 +74,6 @@ function Demo:Build()
         summary.addons[#summary.addons + 1] = addon
         history[addon.name] = addon.logins
     end
-    Database:UseExample(answers, history, DemoPlaces:Build())
+    Database:UseExample(answers, history, DemoPlaces:Build(), DemoPlaces:BuildCurrent())
     return summary
 end

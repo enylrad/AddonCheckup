@@ -53,6 +53,7 @@ function suite.login(saved, isReload)
     suite.game.fire("PLAYER_ENTERING_WORLD", not isReload, isReload == true)
     suite.game.fire("LOADING_SCREEN_DISABLED")
     suite.game.frame(10)
+    suite.namespace = ns
     return ns
 end
 

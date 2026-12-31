@@ -38,6 +38,7 @@ test("what is answered in the example is not saved", function()
     equal(_G.AddonCheckupDB, {
         schema = 1,
         isWarningOn = false,
+        isPlayMeasured = true,
         answers = {},
         history = { ["!!!AddonCheckup"] = { 0 }, RealAddon = { 3000 } },
         places = {},
@@ -82,6 +83,16 @@ test("a place of the example tells what happened in it", function()
     equal(screen.has("TrollDentist grew 25.4 MB"), true)
     screen.choose("The whole place", "Rusty Golem")
     equal(screen.has("56"), true)
+end)
+
+test("the example is somewhere too, and tells nothing of where the player is", function()
+    LogIn()
+    for _ = 1, 100 do
+        game.frame(50)
+    end
+    Command("demo")
+    screen.click("Playing")
+    equal({ screen.has("Cactus Academy"), screen.has("Azeroth") }, { true, false })
 end)
 
 test("the command goes from the example to the addons of the player, and back", function()

@@ -8,6 +8,7 @@ local L, Theme = ns.L, ns.Theme
 
 local BUTTON_HEIGHT = 20
 local BUTTON_PADDING = 24 -- of a button, for its text
+local CHECK_SIZE, CHECK_LEFT = 24, 10
 
 local Pieces = {
     BUTTON_HEIGHT = BUTTON_HEIGHT,
@@ -62,6 +63,21 @@ function Pieces:SetChosen(button, isChosen)
     else
         button:UnlockHighlight()
     end
+end
+
+--- A box to check at the foot of a page, with its text.
+--- @param footHeight number
+--- @param onClick function called with whether it is checked
+function Pieces:AddCheck(parent, text, footHeight, onClick)
+    local check = CreateFrame("CheckButton", nil, parent, Theme.CHECK_BOX)
+    check:SetSize(CHECK_SIZE, CHECK_SIZE)
+    check:SetPoint("BOTTOMLEFT", CHECK_LEFT, (footHeight - CHECK_SIZE) / 2)
+    check.Text:SetText(text)
+    check:SetHitRectInsets(0, -check.Text:GetStringWidth(), 0, 0) -- its text can be clicked too
+    check:SetScript("OnClick", function()
+        onClick(check:GetChecked())
+    end)
+    return check
 end
 
 --- A button that is only a text, which lights up when the mouse is over it. SetLinkText writes it.

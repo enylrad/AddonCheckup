@@ -18,7 +18,6 @@ local BAR_HEIGHT = 14
 local TOOLS_HEIGHT = 24
 local SUM_HEIGHT, FOOT_HEIGHT = 26, 34
 local KEY_SIZE, KEY_GAP, KEY_TEXT_GAP = 8, 14, 4
-local CHECK_SIZE = 24
 local BUTTON_GAP = 6
 local TABS = { "TAB_LOGIN", "TAB_PLAY" }
 local LOGIN_TAB, PLAY_TAB = 1, 2 -- their positions
@@ -74,15 +73,9 @@ local function DescribeSum()
 end
 
 local function AddFoot()
-    local check = CreateFrame("CheckButton", nil, loginPage, Theme.CHECK_BOX)
-    check:SetSize(CHECK_SIZE, CHECK_SIZE)
-    check:SetPoint("BOTTOMLEFT", MARGIN - KEY_TEXT_GAP, (FOOT_HEIGHT - CHECK_SIZE) / 2)
-    check.Text:SetText(L.OPTION_WARN)
-    check:SetHitRectInsets(0, -check.Text:GetStringWidth(), 0, 0) -- its text can be clicked too
-    check:SetScript("OnClick", function()
-        Database:SetWarningOn(check:GetChecked())
+    window.check = Pieces:AddCheck(loginPage, L.OPTION_WARN, FOOT_HEIGHT, function(isChecked)
+        Database:SetWarningOn(isChecked)
     end)
-    window.check = check
 
     window.sum = Pieces:AddText(loginPage, Theme.TEXT_FONT, "LEFT")
     window.sum:SetPoint("LEFT", loginPage, "BOTTOMLEFT", MARGIN, FOOT_HEIGHT + SUM_HEIGHT / 2)

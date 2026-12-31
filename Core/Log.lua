@@ -43,6 +43,15 @@ function Log:GetPlaces()
     return places
 end
 
+--- @return table|nil place where the player is, as it is until now
+function Log:GetCurrent()
+    local example = Database:GetCurrentExample()
+    if example then
+        return PlaceText.Read(example)
+    end
+    return Play:GetCurrent()
+end
+
 --- @param position number the one that it has in GetPlaces
 function Log:Delete(position)
     table.remove(Database:GetPlaces(), position)

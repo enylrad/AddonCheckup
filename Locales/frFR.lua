@@ -68,6 +68,12 @@ ns.Locales.frFR = {
 
     PLACES_TITLE = "Vos parties",
     PLACES_HELP = "AddonCheckup mesure pendant que vous jouez et enregistre chaque lieu quand vous le quittez.",
+    PLACES_HELP_OFF = "Il ne mesure que si vous le demandez. Cliquez sur « Analyser », jouez, et revenez voir.",
+    PLACES_NOW = "En ce moment",
+    PLACES_OFF = "Aucune mesure",
+    PLACES_COST = "Vos addons prennent %s de chaque image. AddonCheckup : %s",
+    ANALYZE_START = "Analyser",
+    ANALYZE_STOP = "Arrêter et voir",
     PLACES_EMPTY = "Rien n'est encore enregistré. Un lieu l'est quand vous le quittez, après une minute.",
     PLACES_DELETE = "Effacer",
     PLACES_SURE = "Sûr ?",
@@ -140,6 +146,7 @@ ns.Locales.frFR = {
     DAY_YESTERDAY = "Hier %s",
 
     OPTION_WARN = "M'avertir à la connexion si le jeu s'est figé",
+    OPTION_ALWAYS = "Toujours mesurer quand je joue",
     ADDON_LIST = "Liste des addons",
     ADDON_LIST_COMBAT = "AddonCheckup : la liste des addons ne peut pas s'ouvrir en combat.",
 

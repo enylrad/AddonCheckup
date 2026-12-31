@@ -68,6 +68,12 @@ ns.Locales.itIT = {
 
     PLACES_TITLE = "Le tue partite",
     PLACES_HELP = "AddonCheckup misura mentre giochi e salva ogni luogo quando lo lasci.",
+    PLACES_HELP_OFF = 'Misura solo quando glielo chiedi. Premi "Analizza", gioca e torna a vedere cosa è successo.',
+    PLACES_NOW = "Adesso",
+    PLACES_OFF = "Nessuna misura",
+    PLACES_COST = "I tuoi addon usano il %s di ogni fotogramma. AddonCheckup: %s",
+    ANALYZE_START = "Analizza",
+    ANALYZE_STOP = "Ferma e guarda",
     PLACES_EMPTY = "Non c'è ancora nulla di salvato. Un luogo si salva quando lo lasci, se ci sei stato un minuto.",
     PLACES_DELETE = "Elimina",
     PLACES_SURE = "Sicuro?",
@@ -140,6 +146,7 @@ ns.Locales.itIT = {
     DAY_YESTERDAY = "Ieri %s",
 
     OPTION_WARN = "Avvisami all'accesso se il gioco si è bloccato",
+    OPTION_ALWAYS = "Misura sempre mentre gioco",
     ADDON_LIST = "Lista addon",
     ADDON_LIST_COMBAT = "AddonCheckup: la lista degli addon non si può aprire in combattimento.",
 

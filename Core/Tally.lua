@@ -80,6 +80,23 @@ local function GetLowRate(secondsByRate)
     return sum / worst
 end
 
+--- What it adds up to until now, closed, while it goes on.
+--- @param averages table as the ones of Stop
+--- @return table tally another one, which has everything else that this one has
+function Tally.Snapshot(tally, averages, earlierFrames)
+    local snapshot = {}
+    for field, value in pairs(tally) do
+        snapshot[field] = value
+    end
+    snapshot.costs = {}
+    for name, taken in pairs(tally.costs) do
+        snapshot.costs[name] = taken
+    end
+    Tally.Stop(snapshot, averages, earlierFrames)
+    Tally.Close(snapshot)
+    return snapshot
+end
+
 --- Turns the sums into averages. Nothing can be added later.
 function Tally.Close(tally)
     local frames = math.max(tally.frames, 1)

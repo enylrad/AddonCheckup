@@ -3,17 +3,17 @@
     What happens while the player plays, place by place: the frame rate, the
     freezes and what each addon takes of a frame.
 
-    It is always on, so it does little: in each frame it only adds up, and it
-    asks for each addon only when a frame was slow. How much each one takes comes
-    from the averages that the game already has, read when a place, a combat or a
-    boss begins and ends.
+    It is always on, unless the player turns it off, so it does little: in each
+    frame it only adds up, and it asks for each addon only when a frame was slow.
+    How much each one takes comes from the averages that the game already has, read
+    when a place, a combat or a boss begins and ends.
 
-    It starts when the measure of the login is over. What goes on behind a
-    loading screen is not counted.
+    It starts when the measure of the login is over, or when the player asks for
+    it. What goes on behind a loading screen is not counted.
 ------------------------------------------------------------------------------]]
 
 local _, ns = ...
-local Freeze, Profiler, Tally = ns.Freeze, ns.Profiler, ns.Tally
+local Database, Freeze, Profiler, Tally = ns.Database, ns.Freeze, ns.Profiler, ns.Tally
 
 local MILLISECONDS_PER_SECOND = 1000
 local SECONDS_OF_RATE = 1
@@ -37,7 +37,9 @@ local Play = {}
 ns.Play = Play
 
 local listeners = {}
-local place -- the one where the player is: see Play:OnPlaceFinished
+local frame -- nil if the game does not measure
+local isOn = false
+local place -- the one where the player is, or nil if it is not on: see Play:OnPlaceFinished
 local fight -- the one of the boss that is going on, also behind a loading screen
 local isBehindScreen = true
 local frameCount = 0 -- since the login or the /reload
@@ -97,17 +99,21 @@ local function FinishFight(isWon)
 end
 
 --- @param memory table|nil the one of each addon, if it was counted
+--- @return table|nil finished the place, or nil if nothing was measured
 local function FinishPlace(memory)
     FinishFight()
-    if place.frames == 0 then
-        return
+    local finished = place
+    place = nil -- who listens could ask for the current one
+    if finished.frames == 0 then
+        return nil
     end
-    Tally.Close(place)
-    Tally.Close(place.combat)
-    place.memory = place.memory and memory and { before = place.memory.before, after = memory } or nil
+    Tally.Close(finished)
+    Tally.Close(finished.combat)
+    finished.memory = finished.memory and memory and { before = finished.memory.before, after = memory } or nil
     for i = 1, #listeners do
-        listeners[i](place)
+        listeners[i](finished)
     end
+    return finished
 end
 
 local function ReadAverageOfAll()
@@ -288,7 +294,6 @@ function EVENTS.PLAYER_LOGOUT()
     if place then
         StopMeasuring()
         FinishPlace()
-        place = nil
     end
 end
 
@@ -331,16 +336,87 @@ function EVENTS.ENCOUNTER_END(_, _, _, _, success)
     FinishFight(success == 1)
 end
 
-if C_AddOnProfiler.IsEnabled() then
-    local frame = CreateFrame("Frame")
+--------------------------------------------------------------------------------
+-- On and off
+--------------------------------------------------------------------------------
+
+local function Listen()
     for event in pairs(EVENTS) do
         frame:RegisterEvent(event)
     end
+    frame:SetScript("OnUpdate", OnUpdate)
+end
+
+--- Nothing is left running.
+local function StopListening()
+    frame:UnregisterAllEvents()
+    frame:SetScript("OnUpdate", nil)
+end
+
+--- @return boolean
+function Play:IsOn()
+    return isOn
+end
+
+--- Begins to measure here, when it was off. The frames that went by meanwhile are like the ones before a /reload.
+function Play:Start()
+    if isOn or not frame then
+        return
+    end
+    isOn = true
+    isBehindScreen, frameCount, earlierFrames = false, 0, 0
+    first, spent, bestDifference, usual = nil, 0, LEAST_DIFFERENCE, SHORTEST_USUAL
+    Listen()
+    StartPlace()
+end
+
+--- Finishes the place, and leaves nothing running until Start.
+--- @return table|nil place as OnPlaceFinished tells it, or nil if nothing was measured
+function Play:Stop()
+    isOn = false
+    if not place then
+        return nil
+    end
+    StopListening()
+    StopMeasuring()
+    return FinishPlace()
+end
+
+local function CopyList(list)
+    local copy = {}
+    for i, item in ipairs(list) do
+        copy[i] = item
+    end
+    return copy
+end
+
+--- It asks for every addon, so it is only for when somebody is looking.
+--- @return table|nil place what there is until now, as OnPlaceFinished tells it, without its memory nor the boss that
+---   is going on
+function Play:GetCurrent()
+    if not place or place.frames == 0 then
+        return nil
+    end
+    local averages = ReadAverages()
+    local current = Tally.Snapshot(place, averages, earlierFrames)
+    current.combat = Tally.Snapshot(place.combat, averages, earlierFrames)
+    current.rates, current.freezes = CopyList(place.rates), CopyList(place.freezes)
+    current.fights, current.memory = CopyList(place.fights), nil
+    return current
+end
+
+if C_AddOnProfiler.IsEnabled() then
+    frame = CreateFrame("Frame")
     frame:SetScript("OnEvent", function(_, event, ...)
         EVENTS[event](...)
     end)
-    frame:SetScript("OnUpdate", OnUpdate)
+    Listen() -- the averages are also of the frames of the login, so they are counted too
     Freeze:OnFinished(function()
-        StartPlace()
+        if Database:IsPlayMeasured() then
+            isOn = true
+            StartPlace()
+        else
+            StopListening()
+        end
     end)
 end
