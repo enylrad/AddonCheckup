@@ -1,16 +1,17 @@
 --[[----------------------------------------------------------------------------
     AddonCheckup - Result
-    The page of one place: its numbers, and what happened in the whole of it, in
-    its combats, out of them or against a boss.
+    The page of one place: its numbers, its line of time, and what happened in the
+    whole of it, in its combats, out of them or against a boss.
 ------------------------------------------------------------------------------]]
 
 local _, ns = ...
 local Findings, Format, FreezeParts, L = ns.Findings, ns.Format, ns.FreezeParts, ns.L
-local Pieces, PlaceReport, Theme = ns.Pieces, ns.PlaceReport, ns.Theme
+local Pieces, PlaceReport, Theme, Timeline = ns.Pieces, ns.PlaceReport, ns.Theme, ns.Timeline
 
 local MARGIN = 14
 local TITLE_GAP = 10
-local BACK_TOP, CARDS_TOP, TOOLS_TOP, BODY_TOP = 32, 60, 110, 138 -- from the top of the window
+local BACK_TOP, CARDS_TOP, LINE_TOP, TOOLS_TOP, BODY_TOP = 32, 58, 106, 174, 202 -- from the top of the window
+local LINE_WIDTH = 572
 local SUM_HEIGHT, FOOT_HEIGHT = 26, 34
 local CARD_WIDTH, CARD_HEIGHT, CARD_GAP = 110, 42, 5.5 -- five, from side to side
 local VALUE_TOP, LABEL_TOP, CARD_MARGIN = 7, 25, 9
@@ -63,6 +64,7 @@ local function ShowBody()
             return finding.freeze ~= nil
         end)
     end
+    Timeline:Show(place, view.moment, freeze)
 end
 
 local function SetFreeze(newFreeze)
@@ -136,6 +138,15 @@ function Result:Create(window, onBack)
     for i, label in ipairs(CARDS) do
         AddCard(i, label)
     end
+
+    local line = CreateFrame("Frame", nil, page, Theme.INSET)
+    line:SetPoint("TOPLEFT", MARGIN, -LINE_TOP)
+    line:SetSize(LINE_WIDTH, Timeline.HEIGHT)
+    Timeline:Create(line, LINE_WIDTH, function(clicked)
+        SetFreeze(clicked ~= freeze and clicked or nil)
+    end, function(fight)
+        SetMoment(view.moment ~= fight and fight or PlaceReport.WHOLE)
+    end)
 
     moments = CreateFrame("DropdownButton", nil, page, Theme.FILTER_BUTTON)
     moments:SetPoint("TOPRIGHT", -MARGIN, -TOOLS_TOP)

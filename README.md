@@ -30,8 +30,9 @@ in more than 42 KB.
 The tab "Playing" of the window lists them: when and where it was, how long, the frame rate, the freezes and the addon
 to blame for most of them. There you delete one of them or all. A click on a place tells what happened in it: who had a
 part in the freezes and which ones are of the game itself, what the addons take of each frame, the memory that grew and
-the network. You can look at the whole place, only at its combats, out of them, or at each boss. Of a freeze it tells
-who took each part.
+the network. You can look at the whole place, only at its combats, out of them, or at each boss. A line of time shows
+the frame rate with every freeze and every boss: a click on a freeze tells who took each part of it, and on a boss, only
+its fight.
 
 It is in development, and there is no published version yet.
 
