@@ -18,7 +18,10 @@ to try something.** The other addons of the owner have a file like this one.
 
 | Fact | Proof | How it was tried | Not covered |
 | --- | --- | --- | --- |
-| The addons load after the ones of Blizzard, in alphabetical order of their folders, and each one after the ones it depends on | `Told` | [Wiki](https://warcraft.wiki.gg/wiki/AddOn_loading_process) | Whether `!!!` goes before every other name |
+| The addons load after the ones of Blizzard, in alphabetical order of their folders, and each one after the ones it depends on | `Told` | [Wiki](https://warcraft.wiki.gg/wiki/AddOn_loading_process) | |
+| **`!!!` loads before every other addon of the player** | `Once` | The probe on 2026-12-31, one login in each game, with 58 and 103 addons: none had loaded before | |
+| Some addons of Blizzard load last, such as `Blizzard_TimeManager`, once the server answers. Between the last addon and them went 7 and 18 seconds, which are not a load | `Once` | The same | |
+| `LOADING_SCREEN_DISABLED` comes after `PLAYER_ENTERING_WORLD` and before the first `OnUpdate`, 1.3 and 2.1 seconds later | `Once` | The same | A `/reload` |
 | `LoadFirst` in the TOC is only for the addons of Blizzard | `Told` | [Wiki](https://warcraft.wiki.gg/wiki/TOC_format), among the restricted ones | |
 | `ADDON_LOADED` comes when all the files and the saved variables of an addon are loaded, then `PLAYER_LOGIN`, then `PLAYER_ENTERING_WORLD` | `Told` | The same wiki | When the loading screen goes away |
 
@@ -26,8 +29,13 @@ to try something.** The other addons of the owner have a file like this one.
 
 | Fact | Proof | How it was tried | Not covered |
 | --- | --- | --- | --- |
-| The game measures each addon by itself, with `C_AddOnProfiler`: the last frame, the worst one, the average, and how many went over 1, 5, 10, 50 ms and more. No option has to be turned on | `Read` | `Blizzard_APIDocumentationGenerated`, the same in both games | What it says while the game starts |
-| It also gives the same numbers for all the addons together and for the whole application | `Read` | The same | Whether the wait of the limit of frames counts |
+| The game measures each addon by itself, with `C_AddOnProfiler`: the last frame, the worst one, the average, and how many went over 1, 5, 10, 50 ms and more. No option has to be turned on | `Read` | `Blizzard_APIDocumentationGenerated`, the same in both games | |
+| **In an `OnUpdate`, `LastTime` is the frame before, for an addon and for the application.** The events of the new frame have already been answered, so a clock looked at there goes one frame ahead | `Solid` | The probe in both games: 120 milliseconds wasted in an `OnUpdate` were in `LastTime` in the next one, and a freeze of 12 seconds was in the one after the clock had seen it | |
+| The first frame has all that the addons did in `ADDON_LOADED`, `PLAYER_LOGIN` and `PLAYER_ENTERING_WORLD`. For it, the time of the application is wrong: 1 and 92 milliseconds, against 849 and 949 of the addons | `Once` | The same: the 40 milliseconds wasted in `PLAYER_LOGIN` were there | |
+| It does not count the load of the files | `Once` | The same: the 20 milliseconds wasted there were nowhere | |
+| All the answers to `ADDON_LOADED` together were 7 and 123 milliseconds | `Guess` | What `SessionAverageTime` of all the addons said in `PLAYER_LOGIN`, supposing that it is a sum before the first frame | |
+| It also gives the same numbers for all the addons together and for the whole application | `Read` | The same | |
+| The time of the application is the one from a frame to the next, so the wait of the limit of frames counts | `Once` | The probe: it was the `elapsed` of `OnUpdate`, also in quiet frames | A very low limit |
 | The time goes to the addon that created the frame or the timer, whoever wrote the code that runs. So a library that several share is blamed on one of them | `Told` | [Wiki](https://warcraft.wiki.gg/wiki/API:C_AddOnProfiler.GetAddOnMetric) | |
 | The numbers start again on `/reload` | `Told` | The same wiki. The source says "since application startup" | Which of the two is right |
 | The memory is only known after `UpdateAddOnMemoryUsage`, which counts every addon | `Read` | `Blizzard_AddOnList`, noted by OMW? on 2026-12-30 | How long it stops the game |

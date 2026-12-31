@@ -20,14 +20,30 @@ test("a freeze is told apart between the addons and the game", function()
     game.frame(5000, { Attune = 3200, Pawn = 800 })
     equal(freeze.frames, {
         {
-            at = 5010,
             milliseconds = 5000,
             isBehindScreen = false,
-            application = 5000,
             overall = 4000,
             addons = { Attune = 3200, Pawn = 800 },
         },
     })
+end)
+
+test("a freeze goes with the addons of its own frame, not with the ones of the frame before", function()
+    local freeze = Enter()
+    game.fire("LOADING_SCREEN_DISABLED")
+    game.frame(20, { Pawn = 15 }, 5000)
+    game.frame(5000, { Attune = 4900 })
+    equal(#freeze.frames, 1)
+    equal(freeze.frames[1].milliseconds, 5000)
+    equal(freeze.frames[1].addons, { Attune = 4900 })
+end)
+
+test("what the addons did while the character logged in is told, and it is behind the screen", function()
+    local freeze = Enter()
+    game.fire("LOADING_SCREEN_DISABLED")
+    game.firstFrame({ Attune = 256, Pawn = 100 })
+    equal(freeze.frames[1].milliseconds, 356)
+    equal(freeze.frames[1].isBehindScreen, true)
 end)
 
 test("a frame that nobody notices is not written down", function()
@@ -60,6 +76,16 @@ test("it ends after three seconds without a slow frame, and nothing is left runn
     game.quiet(10)
     equal(finished, { "finished" })
     equal(game.countBusyWidgets(), 0)
+end)
+
+test("a freeze that begins while it was quiet is not taken for the end", function()
+    local freeze, finished = Enter()
+    game.fire("LOADING_SCREEN_DISABLED")
+    game.quiet(1000)
+    game.frame(10, {}, 4000)
+    equal(finished, {})
+    game.frame(4000, { Attune = 3900 })
+    equal(freeze.frames[1].addons, { Attune = 3900 })
 end)
 
 test("it does not end while the loading screen is there, however quiet it is", function()

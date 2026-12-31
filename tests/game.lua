@@ -60,18 +60,25 @@ function game.loadAddOn(name, milliseconds)
 end
 
 --- Lets a frame go by that takes so many milliseconds. `addons` is what the game says that each one took of it.
-function game.frame(milliseconds, addons)
+--- `ahead` is how much of the next one has already gone when the addon hears of this one: the events of a frame come
+--- before its OnUpdate.
+function game.frame(milliseconds, addons, ahead)
     local overall = 0
     for _, taken in pairs(addons or {}) do
         overall = overall + taken
     end
     lastFrame = { application = milliseconds, overall = overall, addons = addons or {} }
-    game.now = game.now + milliseconds
+    game.now = game.now + milliseconds + (ahead or 0)
     for _, widget in ipairs(widgets) do
         if widget.scripts.OnUpdate then
             Call(widget.scripts.OnUpdate, widget, milliseconds / MILLISECONDS_PER_SECOND)
         end
     end
+end
+
+--- The first frame has all that the addons did while the character logged in. The game does not say how long it was.
+function game.firstFrame(addons)
+    game.frame(0, addons)
 end
 
 --- Lets frames of 10 milliseconds go by, for so long.

@@ -7,15 +7,19 @@
     without a pause: what goes by between two of those events is the second one.
 
     What an addon does when it hears its own ADDON_LOADED comes after this frame
-    heard it, so it is counted in the next one.
+    heard it, so it is counted in the next one. It is little: a tenth of a second
+    among a hundred addons.
 ------------------------------------------------------------------------------]]
 
 local _, ns = ...
 
 local MILLISECONDS_PER_SECOND = 1000
 
+-- The game loads some of its own addons last, once the server answers. What goes by until then is not theirs.
+local BLIZZARD_PREFIX = "^Blizzard_"
+
 local Clock = {
-    loads = {}, -- { name, milliseconds } of each addon, in the order they loaded
+    loads = {}, -- { name, milliseconds } of each addon of the player, in the order they loaded
 }
 ns.Clock = Clock
 
@@ -37,6 +41,8 @@ frame:SetScript("OnEvent", function(_, event, name)
         return
     end
     local now = Clock:Now()
-    Clock.loads[#Clock.loads + 1] = { name = name, milliseconds = now - lastLoadedAt }
+    if not name:find(BLIZZARD_PREFIX) then
+        Clock.loads[#Clock.loads + 1] = { name = name, milliseconds = now - lastLoadedAt }
+    end
     lastLoadedAt = now
 end)
