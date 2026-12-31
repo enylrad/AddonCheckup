@@ -32,6 +32,6 @@ Read what the task needs, not everything.
 - **What no document says for sure is asked to the game first**, with the probe of `Dev/`, and noted in
   `docs/KNOWLEDGE.md`.
 - **Nothing of another addon enters the repository**, neither code nor data.
-- The product speaks English and Spanish (the one of Spain).
+- The product speaks English, Spanish (the one of Spain), French, German, Portuguese (the one of Brazil) and Italian.
 - `gh` acts as the account of the owner, in the same call: `GH_TOKEN=$(gh auth token -u enylrad) gh …` in Git Bash, or
   `$env:GH_TOKEN = gh auth token -u enylrad; gh …` in PowerShell.

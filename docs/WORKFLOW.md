@@ -20,8 +20,8 @@ here.
 | `git commit` | The branch, the message, and that the staged Lua is formatted and passes the linter |
 | `git push` | The branch, that nothing is left uncommitted, and `npm run check` |
 
-`npm run check` runs the linter (luacheck), the formatter (StyLua), the TOC, the tests of the tools and the tests of the
-addon. `npm run format` formats the code. `./tools/setup.ps1` prepares a clone once.
+`npm run check` runs the linter (luacheck), the formatter (StyLua), the TOC, the texts, the tests of the tools and the
+tests of the addon. `npm run format` formats the code. `./tools/setup.ps1` prepares a clone once.
 
 ## Trying it in the game
 

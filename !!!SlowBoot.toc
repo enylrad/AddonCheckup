@@ -3,16 +3,33 @@
 ## Notes: Tells you which addons freeze the game when you log in, and how much each one weighs.
 ## Notes-esES: Te dice qué addons congelan el juego al entrar y cuánto pesa cada uno.
 ## Notes-esMX: Te dice qué addons congelan el juego al entrar y cuánto pesa cada uno.
+## Notes-frFR: Vous dit quels addons figent le jeu à la connexion, et combien pèse chacun.
+## Notes-deDE: Sagt Euch, welche Addons das Spiel beim Einloggen einfrieren und wie viel jedes wiegt.
+## Notes-ptBR: Diz quais addons congelam o jogo ao entrar e quanto pesa cada um.
+## Notes-itIT: Ti dice quali addon bloccano il gioco all'accesso e quanto pesa ciascuno.
 ## Author: enylrad
 ## Version: 0.1.0
 ## Category: Development Tools
 ## Category-esES: Herramientas de desarrollo
 ## Category-esMX: Herramientas de desarrollo
+## Category-frFR: Outils de développement
+## Category-deDE: Entwicklungswerkzeuge
+## Category-ptBR: Ferramentas de desenvolvimento
+## Category-itIT: Strumenti di sviluppo
 ## IconTexture: Interface\Icons\INV_Misc_PocketWatch_01
 ## SavedVariables: SlowBootDB
 
 Core\Clock.lua
 Core\Freeze.lua
+
+Locales\enUS.lua
+Locales\esES.lua
+Locales\frFR.lua
+Locales\deDE.lua
+Locales\ptBR.lua
+Locales\itIT.lua
+Core\Locale.lua
+
 Core\Database.lua
 Core\Report.lua
 Core\History.lua
