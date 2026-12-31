@@ -12,7 +12,9 @@ ignore = {
 
 -- What the addon reads from the game. A name that is not here is a typo or a global by accident: add an API to
 -- this list in the commit that starts using it, in alphabetical order.
-read_globals = {}
+read_globals = {
+    "C_AddOnProfiler", "C_AddOns", "CreateFrame", "Enum", "GetTimePreciseSec",
+}
 
 -- The tests put the game in place, and take away what it does not have.
 files["tests/"] = { globals = { "_G" } }

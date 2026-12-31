@@ -1,13 +1,23 @@
 --[[----------------------------------------------------------------------------
-    The game, as far as the addon can see it: made-up answers for its API.
+    The game, as far as the addon can see it: made-up answers for its API, the
+    events that a test fires and the frames that it draws.
 
     An API that is not here is nil: add it when the addon starts using it, with
     the answer that the client gives.
 ------------------------------------------------------------------------------]]
 
-local game = {}
+local MILLISECONDS_PER_SECOND = 1000
 
+local game = {
+    now = 5000000, -- an arbitrary moment, in milliseconds
+    addons = {}, -- the names of the ones that are installed
+    isProfilerOn = true,
+}
+
+local widgets = {}
 local errors = {}
+-- What the game says of the last frame: { application, overall, addons = { [name] = milliseconds } }.
+local lastFrame = { application = 0, overall = 0, addons = {} }
 
 --- The errors of the addon since the last time, which the game would have shown.
 function game.takeErrors()
@@ -15,6 +25,145 @@ function game.takeErrors()
     errors = {}
     return taken
 end
+
+--- Calls a script of the addon. As in the game, its error does not stop the others.
+local function Call(script, ...)
+    local ok, problem = pcall(script, ...)
+    if not ok then
+        errors[#errors + 1] = tostring(problem)
+    end
+end
+
+--------------------------------------------------------------------------------
+-- What a test does with the game
+--------------------------------------------------------------------------------
+
+--- Fires an event for the frames that asked for it, in the order in which they did.
+function game.fire(event, ...)
+    local listening = {}
+    for _, widget in ipairs(widgets) do
+        if widget.events[event] then
+            listening[#listening + 1] = widget
+        end
+    end
+    for _, widget in ipairs(listening) do
+        if widget.events[event] and widget.scripts.OnEvent then
+            Call(widget.scripts.OnEvent, widget, event, ...)
+        end
+    end
+end
+
+--- Loads an addon that takes so many milliseconds.
+function game.loadAddOn(name, milliseconds)
+    game.now = game.now + milliseconds
+    game.fire("ADDON_LOADED", name)
+end
+
+--- Lets a frame go by that takes so many milliseconds. `addons` is what the game says that each one took of it.
+--- `ahead` is how much of the next one has already gone when the addon hears of this one: the events of a frame come
+--- before its OnUpdate.
+function game.frame(milliseconds, addons, ahead)
+    local overall = 0
+    for _, taken in pairs(addons or {}) do
+        overall = overall + taken
+    end
+    lastFrame = { application = milliseconds, overall = overall, addons = addons or {} }
+    game.now = game.now + milliseconds + (ahead or 0)
+    for _, widget in ipairs(widgets) do
+        if widget.scripts.OnUpdate then
+            Call(widget.scripts.OnUpdate, widget, milliseconds / MILLISECONDS_PER_SECOND)
+        end
+    end
+end
+
+--- The first frame has all that the addons did while the character logged in. The game does not say how long it was.
+function game.firstFrame(addons)
+    game.frame(0, addons)
+end
+
+--- Lets frames of 10 milliseconds go by, for so long.
+function game.quiet(milliseconds)
+    local SMOOTH_FRAME = 10
+    for _ = 1, milliseconds / SMOOTH_FRAME do
+        game.frame(SMOOTH_FRAME)
+    end
+end
+
+--- How many frames of the addon still wait for an event, or run on every frame of the game.
+function game.countBusyWidgets()
+    local count = 0
+    for _, widget in ipairs(widgets) do
+        if next(widget.events) or widget.scripts.OnUpdate then
+            count = count + 1
+        end
+    end
+    return count
+end
+
+--------------------------------------------------------------------------------
+-- What the addon asks the game
+--------------------------------------------------------------------------------
+
+local widgetMethods = {}
+widgetMethods.__index = widgetMethods
+
+function widgetMethods:RegisterEvent(event)
+    self.events[event] = true
+end
+
+function widgetMethods:UnregisterEvent(event)
+    self.events[event] = nil
+end
+
+function widgetMethods:UnregisterAllEvents()
+    self.events = {}
+end
+
+function widgetMethods:SetScript(name, script)
+    self.scripts[name] = script
+end
+
+function _G.CreateFrame()
+    local widget = setmetatable({ events = {}, scripts = {} }, widgetMethods)
+    widgets[#widgets + 1] = widget
+    return widget
+end
+
+function _G.GetTimePreciseSec()
+    return game.now / MILLISECONDS_PER_SECOND
+end
+
+_G.Enum = {
+    AddOnProfilerMetric = {
+        LastTime = 3,
+    },
+}
+
+local LAST_TIME = _G.Enum.AddOnProfilerMetric.LastTime
+
+_G.C_AddOnProfiler = {
+    IsEnabled = function()
+        return game.isProfilerOn
+    end,
+    GetAddOnMetric = function(name, metric)
+        return metric == LAST_TIME and lastFrame.addons[name] or 0
+    end,
+    GetOverallMetric = function(metric)
+        return metric == LAST_TIME and lastFrame.overall or 0
+    end,
+    GetApplicationMetric = function(metric)
+        return metric == LAST_TIME and lastFrame.application or 0
+    end,
+}
+
+_G.C_AddOns = {
+    GetNumAddOns = function()
+        return #game.addons
+    end,
+    GetAddOnName = function(index)
+        return game.addons[index]
+    end,
+}
 
 -- The game has none of these, so code that uses one must fail here too.
 for _, name in ipairs({ "debug", "dofile", "io", "loadfile", "module", "os", "package", "require" }) do

@@ -10,4 +10,7 @@
 ## Category-esMX: Herramientas de desarrollo
 ## IconTexture: Interface\Icons\INV_Misc_PocketWatch_01
 
+Core\Clock.lua
+Core\Freeze.lua
+
 SlowBoot.lua

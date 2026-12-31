@@ -1,4 +1,4 @@
 --[[----------------------------------------------------------------------------
     SlowBoot - Bootstrap
-    Loaded last. There is nothing to start yet.
+    Loaded last. The measures start by themselves, and nothing shows them yet.
 ------------------------------------------------------------------------------]]
