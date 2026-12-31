@@ -193,13 +193,3 @@ test("a button opens the list of addons of the game, but not in combat", functio
     screen.click("Addon list")
     equal({ _G.AddonList:IsShown(), screen.has("Addon list") }, { true, false })
 end)
-
-test("the menu of addons beside the minimap opens the window and closes it", function()
-    game.addons = { "!!!AddonCheckup" }
-    suite.login()
-    game.quiet(3000)
-    _G.AddonCheckup_OnAddonCompartmentClick("!!!AddonCheckup", "LeftButton")
-    equal(screen.has("Addon list"), true)
-    _G.AddonCheckup_OnAddonCompartmentClick("!!!AddonCheckup", "LeftButton")
-    equal(screen.has("Addon list"), false)
-end)

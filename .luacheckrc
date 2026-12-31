@@ -11,11 +11,8 @@ ignore = {
     "212/self",
 }
 
--- What the addon saves, its command, and what the menu of addons calls.
-globals = {
-    "SLASH_ADDONCHECKUP1", "SLASH_ADDONCHECKUP2", "SlashCmdList", "AddonCheckupDB",
-    "AddonCheckup_OnAddonCompartmentClick",
-}
+-- What the addon saves, and its command.
+globals = { "SLASH_ADDONCHECKUP1", "SLASH_ADDONCHECKUP2", "SlashCmdList", "AddonCheckupDB" }
 
 -- What the addon reads from the game. A name that is not here is a typo or a global by accident: add an API to
 -- this list in the commit that starts using it, in alphabetical order.

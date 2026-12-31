@@ -1,8 +1,8 @@
 --[[----------------------------------------------------------------------------
     AddonCheckup - Bootstrap
     Loaded last. When the measure is over it opens the window if it is worth it,
-    and never in combat. /checkup and the menu of addons beside the minimap open
-    it at any moment, and /checkup demo opens an example.
+    and never in combat. /checkup opens it at any moment, and /checkup demo opens
+    an example.
 ------------------------------------------------------------------------------]]
 
 local _, ns = ...
@@ -60,29 +60,19 @@ Freeze:OnFinished(function()
     end
 end)
 
---- Does what the player asks for, or says why not yet. Asked again, it closes what it opened.
---- @param open function Open or OpenDemo
-local function Toggle(open)
+SLASH_ADDONCHECKUP1 = "/addoncheckup"
+SLASH_ADDONCHECKUP2 = "/checkup"
+SlashCmdList.ADDONCHECKUP = function(text)
     local isMeasured = C_AddOnProfiler.IsEnabled()
+    local open = text:lower():match("%a+") == DEMO and OpenDemo or Open
     if open == Open and not isMeasured then
         print(L.COMMAND_NO_PROFILER)
     elseif isMeasured and not Freeze.isFinished then
         asked = open
         print(L.COMMAND_MEASURING)
     elseif isDemo == (open == OpenDemo) and Window:Hide() then
-        return
+        return -- typed again, it closes what it opened
     elseif not OpenOutOfCombat(open) then
         print(L.COMMAND_COMBAT)
     end
-end
-
-SLASH_ADDONCHECKUP1 = "/addoncheckup"
-SLASH_ADDONCHECKUP2 = "/checkup"
-SlashCmdList.ADDONCHECKUP = function(text)
-    Toggle(text:lower():match("%a+") == DEMO and OpenDemo or Open)
-end
-
---- The game calls it from its menu of addons, by the name that is in the TOC.
-function AddonCheckup_OnAddonCompartmentClick()
-    Toggle(Open)
 end

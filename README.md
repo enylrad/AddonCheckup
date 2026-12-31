@@ -18,9 +18,9 @@ the addons that are seen use together and how much longer they make the login. A
 The first time that an addon is to blame, it asks whether to skip it in the check. A skipped addon is not a reason to
 warn, and it can be undone in the list. A `/reload` never opens the window by itself.
 
-`/checkup`, `/addoncheckup` or the menu of addons beside the minimap opens and closes the window at any moment, and
-`/checkup demo` shows an example with addons that do not exist. It speaks English, Spanish, French, German, Portuguese
-and Italian. The button "Addon list" opens the one of the game, where an addon is turned off.
+`/checkup` or `/addoncheckup` opens and closes the window at any moment, and `/checkup demo` shows an example with
+addons that do not exist. The button "Addon list" opens the one of the game, where an addon is turned off. It speaks
+English, Spanish, French, German, Portuguese and Italian.
 
 While you play it goes on measuring, place by place: the frame rate, the freezes, the latency and what each addon takes,
 with the combats and each boss apart. In a dungeon or a raid it also counts the memory, when you enter and when you
