@@ -28,8 +28,8 @@ ns.Locales.deDE = {
     GRADE_FAIR = "Orange: man merkt es",
     GRADE_GOOD = "Grün: kaum zu merken",
 
-    SUM_ALL = "%d Addons · AddonCheckup brauchte %s",
-    SUM_SEEN = "%d von %d Addons · Ruckler %s · Laden %s · %s",
+    SUM_ALL = "Eure %d Addons belegen %s Speicher und verlängern das Einloggen um %s. AddonCheckup: %s",
+    SUM_SEEN = "%d Eurer %d Addons belegen %s Speicher und verlängern das Einloggen um %s",
 
     COLUMN_SCORE = "Note",
     COLUMN_NAME = "Addon",

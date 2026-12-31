@@ -28,8 +28,8 @@ ns.Locales.frFR = {
     GRADE_FAIR = "Orange : cela se remarque",
     GRADE_GOOD = "Vert : à peine perceptible",
 
-    SUM_ALL = "%d addons · AddonCheckup a pris %s",
-    SUM_SEEN = "%d sur %d addons · blocage %s · chargement %s · %s",
+    SUM_ALL = "Vos %d addons occupent %s de mémoire et rallongent la connexion de %s. AddonCheckup : %s",
+    SUM_SEEN = "%d de vos %d addons occupent %s de mémoire et rallongent la connexion de %s",
 
     COLUMN_SCORE = "Note",
     COLUMN_NAME = "Addon",

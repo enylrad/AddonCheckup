@@ -28,8 +28,8 @@ ns.Locales.itIT = {
     GRADE_FAIR = "Arancione: si nota",
     GRADE_GOOD = "Verde: si nota appena",
 
-    SUM_ALL = "%d addon · AddonCheckup ha impiegato %s",
-    SUM_SEEN = "%d di %d addon · blocchi %s · caricamento %s · %s",
+    SUM_ALL = "I tuoi %d addon occupano %s di memoria e allungano l'accesso di %s. AddonCheckup: %s",
+    SUM_SEEN = "%d dei tuoi %d addon occupano %s di memoria e allungano l'accesso di %s",
 
     COLUMN_SCORE = "Voto",
     COLUMN_NAME = "Addon",

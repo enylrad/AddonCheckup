@@ -28,8 +28,8 @@ ns.Locales.enUS = {
     GRADE_FAIR = "Orange: it is noticed",
     GRADE_GOOD = "Green: hardly noticed",
 
-    SUM_ALL = "%d addons · AddonCheckup took %s",
-    SUM_SEEN = "%d of %d addons · froze %s · load %s · %s",
+    SUM_ALL = "Your %d addons use %s of memory and make your login %s longer. AddonCheckup: %s",
+    SUM_SEEN = "%d of your %d addons use %s of memory and make your login %s longer",
 
     COLUMN_SCORE = "Score",
     COLUMN_NAME = "Addon",
