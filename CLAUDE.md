@@ -31,7 +31,8 @@ Read what the task needs, not everything.
   to try. Never say a change was verified in the game.
 - **What no document says for sure is asked to the game first**, with the probe of `Dev/`, and noted in
   `docs/KNOWLEDGE.md`.
-- **Nothing of another addon enters the repository**, neither code nor data.
+- **Nothing of another addon enters the repository**, neither code nor data, and nobody is told off in public: the tests,
+  the screenshots and the pull requests name addons that do not exist.
 - The product speaks English, Spanish (the one of Spain), French, German, Portuguese (the one of Brazil) and Italian.
 - `gh` acts as the account of the owner, in the same call: `GH_TOKEN=$(gh auth token -u enylrad) gh …` in Git Bash, or
   `$env:GH_TOKEN = gh auth token -u enylrad; gh …` in PowerShell.
