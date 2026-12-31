@@ -12,13 +12,12 @@ say so.
 
 ## The project on CurseForge
 
-Only the owner can do this, and once, before the first version:
+It is the number 1924381, in the line `## X-Curse-Project-ID:` of the TOC: without it the release stops. Its automatic
+packaging stays off, because `release.yml` already uploads each version. Its pictures are taken with `/checkup demo`,
+whose addons do not exist.
 
-1. Create the project on CurseForge, for World of Warcraft, and give its number. It goes in the TOC, in a line
-   `## X-Curse-Project-ID: <number>`: without it the release stops. Its automatic packaging stays off, because
-   `release.yml` already uploads each version.
-2. Give it an icon and one screenshot, taken with `/checkup demo`, whose addons do not exist.
-3. Create an API token in CurseForge and save it as the secret `CF_API_KEY` of the repository on GitHub.
+To publish, the repository on GitHub needs the secret `CF_API_KEY`, an API token of CurseForge. Only the owner can create
+it and save it.
 
 ## Each version
 
