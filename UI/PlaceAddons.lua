@@ -29,13 +29,16 @@ local frame, box, empty
 local addons = {}
 local search = "" -- in lower case
 local headers = {}
-local sortedBy = "cost"
+local order = { field = "cost", isReversed = false }
 local biggest -- the highest cost, which fills a line
 
---- The one with the most first, or by the name.
+--- The one with the most first, or by the name, unless the order is turned around.
 local function IsBefore(one, other)
-    if sortedBy ~= "name" then
-        for _, field in ipairs({ sortedBy, "cost" }) do
+    if order.isReversed then
+        one, other = other, one
+    end
+    if order.field ~= "name" then
+        for _, field in ipairs({ order.field, "cost" }) do
             local value, otherValue = one[field] or 0, other[field] or 0
             if value ~= otherValue then
                 return value > otherValue
@@ -112,17 +115,18 @@ local function Refresh()
     for i, addon in ipairs(GetSeen(addons)) do
         lines[i] = { addon = addon, isStriped = i % 2 == 0 }
     end
-    for _, header in ipairs(headers) do
-        header.arrow:SetShown(header.field == sortedBy)
-    end
+    Pieces:ShowOrder(headers, order)
     empty:SetShown(#lines == 0)
     box:SetDataProvider(CreateDataProvider(lines), ScrollBoxConstants.RetainScrollPosition)
 end
 
 --- @param newAddons table[] the ones of a view of PlaceReport
---- @param field string|nil what to order them by, or as they were
+--- @param field string|nil what to order them by, the most first, or as they were
 function PlaceAddons:Show(newAddons, field)
-    addons, sortedBy, biggest = newAddons, field or sortedBy, 0
+    addons, biggest = newAddons, 0
+    if field then
+        order.field, order.isReversed = field, false
+    end
     for _, addon in ipairs(addons) do
         biggest = math.max(biggest, addon.cost)
     end
@@ -174,9 +178,6 @@ function PlaceAddons:Create(parent)
     local top
     top, box = Pieces:AddScrollList(frame, view)
     Pieces:ForEachColumn(COLUMNS, MARGIN, function(column, left, right)
-        headers[#headers + 1] = Pieces:AddSortHeader(top, column, left, right, function()
-            sortedBy = column.field
-            Refresh()
-        end)
+        headers[#headers + 1] = Pieces:AddSortHeader(top, column, left, right, order, Refresh)
     end)
 end
