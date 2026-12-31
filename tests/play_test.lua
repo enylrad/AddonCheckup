@@ -142,6 +142,101 @@ test("the latency has its average and the worst one", function()
     equal({ latency.average, latency.worst }, { 80, 200 })
 end)
 
+test("all the combats of a place are added up apart from the rest", function()
+    local places = EnterDungeon()
+    Play(2, 50, { GnollYoga = 1 })
+    for _ = 1, 2 do
+        game.setCombat(true)
+        Play(2, 25, { GnollYoga = 5 })
+        game.setCombat(false)
+        Play(1, 50, { GnollYoga = 1 })
+    end
+    local combat = Leave(places).combat
+    equal({ Round(combat.seconds), combat.frames, combat.lowRate }, { 4, 100, 25 })
+    equal(Round(combat.costs.GnollYoga), 5)
+end)
+
+test("a place without a combat has nothing in it", function()
+    local places = EnterDungeon()
+    Play(2, 50, { GnollYoga = 1 })
+    local combat = Leave(places).combat
+    equal({ combat.seconds, combat.frames, combat.overall, combat.costs }, { 0, 0, 0, {} })
+end)
+
+test("a combat that goes on after a loading screen is still counted", function()
+    local places = EnterDungeon()
+    game.setCombat(true)
+    Play(1, 50, { GnollYoga = 2 })
+    game.travel(DUNGEON)
+    Play(1, 50, { GnollYoga = 4 })
+    local combat = Leave(places).combat
+    equal({ Round(combat.seconds), Round(combat.costs.GnollYoga) }, { 2, 3 })
+end)
+
+test("a freeze tells whether it was in combat", function()
+    local places = EnterDungeon()
+    Play(1, 50)
+    game.frame(400)
+    game.setCombat(true)
+    Play(1, 50)
+    game.frame(500)
+    local freezes = Leave(places).freezes
+    equal({ freezes[1].isInCombat, freezes[2].isInCombat }, { false, true })
+end)
+
+test("each boss has its own numbers, when it was and whether it was won", function()
+    local places = EnterDungeon()
+    Play(3, 50, { GnollYoga = 1 })
+    game.startBoss("The Cook")
+    Play(2, 50, { GnollYoga = 4 })
+    game.endBoss("The Cook", false)
+    Play(1, 50)
+    game.startBoss("The Cook")
+    Play(2, 25, { OgreMath = 2 })
+    game.endBoss("The Cook", true)
+    local fights = Leave(places).fights
+    equal(#fights, 2)
+    equal({ fights[1].name, Round(fights[1].from), Round(fights[1].to), fights[1].isWon }, { "The Cook", 3, 5, false })
+    equal({ fights[1].costs, fights[1].lowRate }, { { GnollYoga = 4 }, 50 })
+    equal({ Round(fights[2].from), Round(fights[2].to), fights[2].isWon }, { 6, 8, true })
+    equal({ fights[2].costs, fights[2].lowRate }, { { OgreMath = 2 }, 25 })
+end)
+
+test("a boss that the group beats while the player comes back is won", function()
+    local places = EnterDungeon()
+    game.startBoss("The Cook")
+    Play(2, 50)
+    game.travel(DUNGEON)
+    Play(1, 50)
+    game.endBoss("The Cook", true)
+    local fights = Leave(places).fights
+    equal(#fights, 1)
+    equal({ Round(fights[1].seconds), fights[1].isWon }, { 3, true })
+end)
+
+test("a boss that the player leaves is neither won nor lost", function()
+    local places = EnterDungeon()
+    game.startBoss("The Cook")
+    Play(2, 50)
+    local fights = Leave(places).fights
+    equal({ #fights, fights[1].isWon }, { 1, nil })
+    game.endBoss("The Cook", true)
+    Play(1, 50)
+    game.travel(DUNGEON)
+    equal(places[2].fights, {})
+end)
+
+test("only the last twenty bosses are kept", function()
+    local places = EnterDungeon()
+    for i = 1, 22 do
+        game.startBoss("Cook " .. i)
+        Play(1, 20)
+        game.endBoss("Cook " .. i, false)
+    end
+    local fights = Leave(places).fights
+    equal({ #fights, fights[1].name, fights[20].name }, { 20, "Cook 3", "Cook 22" })
+end)
+
 test("a place that is over before the first frame is not told", function()
     local places = EnterDungeon()
     game.travel(WORLD)

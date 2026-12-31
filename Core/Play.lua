@@ -5,8 +5,8 @@
 
     It is always on, so it does little: in each frame it only adds up, and it
     asks for each addon only when a frame was slow. How much each one takes comes
-    from the averages that the game already has, read when it begins to measure a
-    place and when it stops.
+    from the averages that the game already has, read when a place, a combat or a
+    boss begins and ends.
 
     It starts when the measure of the login is over. What goes on behind a
     loading screen is not counted.
@@ -19,6 +19,7 @@ local MILLISECONDS_PER_SECOND = 1000
 local SECONDS_OF_RATE = 1
 local MAX_RATES = 120 -- of the line of the frame rate: a raid of three hours takes the same as a dungeon
 local MAX_FREEZES = 30 -- the longest ones of a place
+local MAX_FIGHTS = 20 -- the last ones of a place
 local LEAST_PART = 1 -- milliseconds of a freeze: an addon that took less is not to blame
 
 -- For who always plays with slow frames, a freeze is much longer than the usual frame. The usual one follows the last
@@ -32,6 +33,7 @@ ns.Play = Play
 
 local listeners = {}
 local place -- the one where the player is: see Play:OnPlaceFinished
+local fight -- the one of the boss that is going on, also behind a loading screen
 local isBehindScreen = true
 local frameCount = 0 -- since the login, as the averages of the game are since then
 local usual = SHORTEST_USUAL -- milliseconds of a frame
@@ -43,8 +45,12 @@ local rateSum, rateCount -- of the point of the line that is not complete yet
 ---   startedAt        the time of the game
 ---   rates            the line of the frame rate: each point is the average of `secondsPerRate`
 ---   latency          { average, worst } in milliseconds, or nil if there was not a whole second
----   freezes          the longest ones, in order: { at, milliseconds, overall, addons = { [name] = its part } }
+---   freezes          the longest ones, in order: { at, milliseconds, overall, isInCombat, addons }, which has the part
+---                    of each one by its name
 ---   freezeCount      all of them
+---   combat           a closed Tally of all its combats together
+---   fights           the last bosses, in order: closed Tallies with name, from and to, which are seconds of the place,
+---                    and isWon, or nil if the player left before the end
 function Play:OnPlaceFinished(run)
     listeners[#listeners + 1] = run
 end
@@ -59,14 +65,31 @@ local function StartPlace()
     place.id, place.name, place.kind, place.startedAt = id, name, kind, time()
     place.rates, place.secondsPerRate = {}, SECONDS_OF_RATE
     place.freezes, place.freezeCount = {}, 0
+    place.combat, place.fights = Tally.New(), {}
     secondTime, secondFrames, rateSum, rateCount = 0, 0, 0, 0
 end
 
+--- @param isWon boolean|nil
+local function FinishFight(isWon)
+    if fight and fight.frames > 0 then
+        Tally.Close(fight)
+        fight.to, fight.isWon = place.seconds, isWon
+        fight.costs = Profiler:Read(Enum.AddOnProfilerMetric.EncounterAverageTime)
+        table.insert(place.fights, fight)
+        if #place.fights > MAX_FIGHTS then
+            table.remove(place.fights, 1)
+        end
+    end
+    fight = nil
+end
+
 local function FinishPlace()
+    FinishFight()
     if place.frames == 0 then
         return
     end
     Tally.Close(place)
+    Tally.Close(place.combat)
     for i = 1, #listeners do
         listeners[i](place)
     end
@@ -107,9 +130,20 @@ local function AddLatency()
     place.latency = latency
 end
 
+--- Calls a function of Tally with each one that is going on.
+local function AddToEach(add, ...)
+    add(place, ...)
+    if Tally.IsRunning(place.combat) then
+        add(place.combat, ...)
+    end
+    if fight then
+        add(fight, ...)
+    end
+end
+
 local function FinishSecond()
     local rate = secondFrames / secondTime
-    Tally.AddSecond(place, rate)
+    AddToEach(Tally.AddSecond, rate)
     AddRate(rate)
     AddLatency()
     secondTime, secondFrames = 0, 0
@@ -150,8 +184,17 @@ local function AddFreeze(milliseconds, overall)
         at = place.seconds,
         milliseconds = milliseconds,
         overall = overall,
+        isInCombat = Tally.IsRunning(place.combat),
         addons = addons,
     })
+end
+
+local function StartMeasuring()
+    local averages = ReadAverages()
+    Tally.Start(place, averages)
+    if InCombatLockdown() then
+        Tally.Start(place.combat, averages)
+    end
 end
 
 --- `elapsed` is how long the last frame took, which is the one that the game tells the time of.
@@ -160,7 +203,7 @@ local function OnUpdate(_, elapsed)
     if not place or isBehindScreen then
         return
     elseif not Tally.IsRunning(place) then
-        Tally.Start(place, ReadAverages()) -- the last frame was still behind the screen, so it is not counted
+        StartMeasuring() -- the last frame was still behind the screen, so it is not counted
         return
     end
     local milliseconds = elapsed * MILLISECONDS_PER_SECOND
@@ -170,7 +213,7 @@ local function OnUpdate(_, elapsed)
         AddFreeze(milliseconds, overall)
     end
     usual = math.max(usual + (math.min(milliseconds, longest) - usual) * WEIGHT_OF_LAST, SHORTEST_USUAL)
-    Tally.AddFrame(place, elapsed, overall)
+    AddToEach(Tally.AddFrame, elapsed, overall)
     secondTime, secondFrames = secondTime + elapsed, secondFrames + 1
     if secondTime >= SECONDS_OF_RATE then
         FinishSecond()
@@ -186,7 +229,9 @@ local EVENTS = {}
 function EVENTS.PLAYER_LEAVING_WORLD()
     isBehindScreen = true
     if place then
-        Tally.Stop(place, ReadAverages())
+        local averages = ReadAverages()
+        Tally.Stop(place, averages)
+        Tally.Stop(place.combat, averages)
     end
 end
 
@@ -203,13 +248,37 @@ function EVENTS.LOADING_SCREEN_DISABLED()
     isBehindScreen = false
 end
 
+function EVENTS.PLAYER_REGEN_DISABLED()
+    if place and Tally.IsRunning(place) then
+        Tally.Start(place.combat, ReadAverages())
+    end
+end
+
+function EVENTS.PLAYER_REGEN_ENABLED()
+    if place and Tally.IsRunning(place.combat) then
+        Tally.Stop(place.combat, ReadAverages())
+    end
+end
+
+function EVENTS.ENCOUNTER_START(_, name)
+    if place then
+        FinishFight()
+        fight = Tally.New()
+        fight.name, fight.from = name, place.seconds
+    end
+end
+
+function EVENTS.ENCOUNTER_END(_, _, _, _, success)
+    FinishFight(success == 1)
+end
+
 if C_AddOnProfiler.IsEnabled() then
     local frame = CreateFrame("Frame")
     for event in pairs(EVENTS) do
         frame:RegisterEvent(event)
     end
-    frame:SetScript("OnEvent", function(_, event)
-        EVENTS[event]()
+    frame:SetScript("OnEvent", function(_, event, ...)
+        EVENTS[event](...)
     end)
     frame:SetScript("OnUpdate", OnUpdate)
     Freeze:OnFinished(StartPlace)
