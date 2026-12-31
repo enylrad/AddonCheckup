@@ -16,6 +16,7 @@ local Pieces = {
     ROW_HEIGHT = 20,
     LIST_MARGIN = 6,
     SCROLL_BAR_ROOM = 20,
+    SEARCH_BORDER = 6, -- the box of the game draws its border out of itself, on the left
 }
 ns.Pieces = Pieces
 
@@ -38,6 +39,29 @@ end
 function Pieces:SetButtonText(button, text)
     button:SetText(text)
     button:SetSize(button:GetTextWidth() + BUTTON_PADDING, BUTTON_HEIGHT)
+end
+
+--- A box to search in a list, as high as a button. Its place from side to side is set by who asks for it.
+--- @param onChange function called with what is written, each time that it changes
+function Pieces:AddSearch(parent, instructions, onChange)
+    local search = CreateFrame("EditBox", nil, parent, Theme.SEARCH_BOX)
+    search:SetHeight(BUTTON_HEIGHT)
+    search.Instructions:SetText(instructions)
+    -- The box of the game has its own script, which hides the instructions.
+    search:HookScript("OnTextChanged", function()
+        onChange(search:GetText())
+    end)
+    return search
+end
+
+--- Lights up the button of what is seen, when there are several ways to see it.
+function Pieces:SetChosen(button, isChosen)
+    button:SetNormalFontObject(isChosen and Theme.BUTTON_FONT or Theme.OTHER_BUTTON_FONT)
+    if isChosen then
+        button:LockHighlight()
+    else
+        button:UnlockHighlight()
+    end
 end
 
 --- A button that is only a text, which lights up when the mouse is over it. SetLinkText writes it.

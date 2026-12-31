@@ -46,6 +46,7 @@ ns.Locales.deDE = {
     HELP_HISTORY = "Die letzten Anmeldungen, die neueste rechts.",
     HELP_PATTERN = "Immer rot: Es passiert immer. Nur eine: Es war nur dieses Mal. Ein /reload zählt nicht.",
 
+    ROW_OWN = "(misst)",
     ROW_CREATOR = "Ersteller: %s",
     ROW_WORST = "Sein längster Ruckler: %s",
     ROW_USUAL = "Üblich bei den letzten Anmeldungen: %s",
@@ -74,6 +75,9 @@ ns.Locales.deDE = {
     PLACES_CLEAR = "Alles löschen",
     PLACES_CLEAR_SURE = "Sicher? Alles löschen",
 
+    RESULT_WORDS = "Was geschah",
+    RESULT_ADDONS = "Addon für Addon",
+    RESULT_SEARCH = "Addon suchen",
     RESULT_BACK = "Zurück",
 
     CARD_RATE = "FPS im Schnitt",
@@ -119,7 +123,15 @@ ns.Locales.deDE = {
     COLUMN_RATE = "FPS",
     COLUMN_FREEZES = "Ruckler",
     COLUMN_MOST = "Meiste Ruckler",
+    COLUMN_COST = "Pro Bild",
+    COLUMN_SHARE = "Anteil",
+    COLUMN_WORST = "Schlimmster",
 
+    HELP_COST = "Wie lange es im Durchschnitt pro Bild braucht.",
+    HELP_SHARE = "Sein Anteil an dem, was alle Addons brauchen.",
+    HELP_COUNT = "Die Ruckler, von denen es mindestens ein Viertel brauchte.",
+    HELP_WORST = "Was es beim schlimmsten davon brauchte.",
+    HELP_GROWTH = "Was es beim Verlassen belegt und wie es wuchs. Nur in Dungeons und Schlachtzügen gezählt.",
     HELP_RATE = "Die Bilder pro Sekunde im Durchschnitt.",
     HELP_FREEZES = "Die Bilder, die viel länger als üblich gedauert haben.",
     HELP_MOST = "Das Addon, das bei den meisten Rucklern mindestens ein Viertel brauchte. Ohne Namen war es keines.",

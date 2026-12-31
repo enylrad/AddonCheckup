@@ -46,6 +46,7 @@ ns.Locales.ptBR = {
     HELP_HISTORY = "As últimas entradas, a mais recente à direita.",
     HELP_PATTERN = "Sempre vermelho: acontece sempre. Só um: foi só dessa vez. Um /reload não conta.",
 
+    ROW_OWN = "(medindo)",
     ROW_CREATOR = "Criador: %s",
     ROW_WORST = "Sua travada mais longa: %s",
     ROW_USUAL = "O normal nas últimas entradas: %s",
@@ -74,6 +75,9 @@ ns.Locales.ptBR = {
     PLACES_CLEAR = "Excluir tudo",
     PLACES_CLEAR_SURE = "Certeza? Excluir tudo",
 
+    RESULT_WORDS = "O que aconteceu",
+    RESULT_ADDONS = "Addon por addon",
+    RESULT_SEARCH = "Buscar addon",
     RESULT_BACK = "Voltar",
 
     CARD_RATE = "QPS em média",
@@ -119,7 +123,15 @@ ns.Locales.ptBR = {
     COLUMN_RATE = "QPS",
     COLUMN_FREEZES = "Travadas",
     COLUMN_MOST = "Mais travadas",
+    COLUMN_COST = "Por quadro",
+    COLUMN_SHARE = "Parte",
+    COLUMN_WORST = "A pior",
 
+    HELP_COST = "Quanto demora em cada quadro, em média.",
+    HELP_SHARE = "Sua parte do que todos os addons gastam.",
+    HELP_COUNT = "As travadas em que ocupou um quarto ou mais.",
+    HELP_WORST = "O que demorou na pior delas.",
+    HELP_GROWTH = "A que ocupa ao sair e o que cresceu. Só é contada em masmorras e raides.",
     HELP_RATE = "Os quadros por segundo, em média.",
     HELP_FREEZES = "Os quadros que demoraram muito mais que os normais.",
     HELP_MOST = "O addon que ocupou ao menos um quarto de mais travadas. Sem nome, não foi nenhum.",

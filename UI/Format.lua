@@ -36,6 +36,11 @@ function Format:Megabytes(kilobytes)
     return L.UNIT_MEGABYTES:format(Number(kilobytes / KILOBYTES_PER_MEGABYTE, 1))
 end
 
+--- What the memory of an addon grew, in megabytes, for beside the memory that has them written.
+function Format:Growth(kilobytes)
+    return "+" .. self:Whole(kilobytes / KILOBYTES_PER_MEGABYTE)
+end
+
 function Format:Kilobytes(kilobytes)
     return L.UNIT_KILOBYTES:format(self:Whole(kilobytes))
 end

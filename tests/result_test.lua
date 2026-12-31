@@ -91,7 +91,7 @@ end)
 
 test("a freeze tells who took each part of it, and there is a way back", function()
     OpenPlace(CreatePlace())
-    screen.click("See")
+    screen.clickFreeze(20)
     HasAll({ "At 00:20 the game stopped for 0.20 s", "Out of combat" })
     HasAll({ "The game itself", "190 ms", "OgreMath", "8 ms", "Other addons", "2 ms" })
     equal(screen.has("The network was fine: 46 ms"), false)
@@ -138,6 +138,84 @@ test("a click on a boss of the line of time tells only its fight, and another on
     HasAll({ "Old Troll (03:20)" })
     screen.click("Old Troll")
     HasAll({ "The whole place" })
+end)
+
+test("the addons of the place are in a list that can be ordered", function()
+    OpenPlace(CreatePlace())
+    screen.click("Addon by addon")
+    local yoga = screen.getLine("GnollYoga")
+    equal(yoga, {
+        order = 1,
+        name = "GnollYoga",
+        cost = "0.72 ms",
+        share = "45%",
+        count = "2",
+        worst = "0.23 s",
+        growth = "·",
+    })
+    equal(screen.getLine("OgreMath").count, "·", "it was there, and it was not to blame")
+    equal(screen.getLine("OgreMath").order, 2)
+    screen.click("Memory")
+    equal(screen.getLine("TrollDentist").order, 1)
+    screen.click("Addon")
+    equal(screen.getLine("TrollDentist").order, 3)
+    screen.click("What happened")
+    equal({ screen.has("OgreMath"), screen.has("The network was fine: 46 ms") }, { false, true })
+end)
+
+test("an addon is searched by its name, also for the report", function()
+    OpenPlace(CreatePlace())
+    equal(screen.has("Search addon"), false)
+    screen.click("Addon by addon")
+    screen.write("Search addon", "YOGA")
+    equal({ screen.has("GnollYoga"), screen.has("OgreMath") }, { true, false })
+    screen.click("Copy report")
+    equal(screen.selected:find("OgreMath", 1, true), nil)
+    screen.write("Search addon", "nobody")
+    equal(
+        { screen.has("No addon matches the filter."), screen.has("GnollYoga"), screen.has("Close") },
+        { true, false, false }
+    )
+    screen.click("Back")
+    screen.click("Kitchen")
+    screen.click("Addon by addon")
+    equal(screen.has("OgreMath"), true, "another place starts with all of them")
+end)
+
+test("what an addon grew is beside its memory", function()
+    OpenPlace(CreatePlace())
+    screen.click("Addon by addon")
+    equal(screen.getLine("TrollDentist").growth:gsub("|c%x%x%x%x%x%x%x%x", ""), "26.0 MB +25|r")
+end)
+
+test("to see more of an addon opens the list, ordered by what was told of it", function()
+    OpenPlace(CreatePlace())
+    screen.click("See")
+    equal(screen.getLine("GnollYoga").order, 1)
+    equal(screen.has("The network was fine: 46 ms"), false)
+end)
+
+test("the report of a place has what happened and what each addon took", function()
+    local place = CreatePlace()
+    place.memory, place.latency, place.lowRate, place.freezes = nil, nil, nil, { place.freezes[2] }
+    place.freezeCount = 1
+    OpenPlace(place)
+    screen.click("Copy report")
+    equal(
+        screen.selected,
+        table.concat({
+            "AddonCheckup · Kitchen, 06:00 · The whole place",
+            "GnollYoga had a part in the only freeze. The worst, of 0.23 s. All of them in combat.",
+            "Your addons take 12% of each frame. The most, GnollYoga: 0.72 ms of 1.60 ms.",
+            "",
+            "Per frame · Part · Freezes · The worst · Addon",
+            "0.72 ms · 45% · 1 · 0.23 s · GnollYoga",
+            "0.20 ms · 12% · 0 · 0.00 s · OgreMath",
+        }, "\n")
+    )
+    screen.click("Close")
+    screen.click("Addon by addon")
+    equal(screen.has("Close"), false)
 end)
 
 test("another tab closes the place, and the list is there again", function()

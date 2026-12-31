@@ -71,6 +71,14 @@ function methods:GetFrameLevel()
     return 1
 end
 
+function methods:LockHighlight()
+    self.isLocked = true
+end
+
+function methods:UnlockHighlight()
+    self.isLocked = false
+end
+
 function methods:SetText(text)
     local isOther = self.text ~= text
     self.text = tostring(text)
@@ -269,6 +277,11 @@ function _G.CreateScrollBoxListLinearView()
     return {
         SetElementExtentCalculator = function(view, calculate)
             view.calculate = calculate
+        end,
+        SetElementExtent = function(view, extent)
+            view.calculate = function()
+                return extent
+            end
         end,
         SetElementFactory = function(view, factory)
             view.factory = factory

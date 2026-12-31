@@ -6,11 +6,9 @@
 
 local _, ns = ...
 local Filter, Format, Groups = ns.Filter, ns.Format, ns.Groups
-local L, Theme = ns.L, ns.Theme
+local L, Pieces, Theme = ns.L, ns.Pieces, ns.Theme
 
 local GAP = 10
-local SEARCH_HEIGHT = 20
-local SEARCH_BORDER = 6 -- how far the border of the box of the game goes out of it, on the left
 local MENU_HEIGHT = 325 -- from which it scrolls: there can be more than fifty creators
 local MENU_NAME_LENGTH = 30 -- in letters: some addons name everybody who ever helped
 local CREATOR_LINE = "%s  %s" -- the name, and then its numbers
@@ -117,14 +115,10 @@ function Tools:Create(parent, onChanged)
     end)
     filter:SetupMenu(FillMenu)
 
-    search = CreateFrame("EditBox", nil, parent, Theme.SEARCH_BOX)
-    search:SetHeight(SEARCH_HEIGHT)
-    search:SetPoint("LEFT", SEARCH_BORDER, 0)
-    search:SetPoint("RIGHT", filter, "LEFT", -GAP, 0)
-    search.Instructions:SetText(L.FILTER_SEARCH)
-    -- The box of the game has its own script, which hides the instructions.
-    search:HookScript("OnTextChanged", function()
-        Filter:SetText(search:GetText())
+    search = Pieces:AddSearch(parent, L.FILTER_SEARCH, function(text)
+        Filter:SetText(text)
         onChange()
     end)
+    search:SetPoint("LEFT", Pieces.SEARCH_BORDER, 0)
+    search:SetPoint("RIGHT", filter, "LEFT", -GAP, 0)
 end

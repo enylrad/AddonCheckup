@@ -46,6 +46,7 @@ ns.Locales.enUS = {
     HELP_HISTORY = "The last logins, the latest one at the right.",
     HELP_PATTERN = "Always red: it always happens. Only one: it was just that time. A /reload does not count.",
 
+    ROW_OWN = "(measuring)",
     ROW_CREATOR = "Creator: %s",
     ROW_WORST = "Its longest freeze: %s",
     ROW_USUAL = "Usual in the last logins: %s",
@@ -74,6 +75,9 @@ ns.Locales.enUS = {
     PLACES_CLEAR = "Delete all",
     PLACES_CLEAR_SURE = "Sure? Delete all",
 
+    RESULT_WORDS = "What happened",
+    RESULT_ADDONS = "Addon by addon",
+    RESULT_SEARCH = "Search addon",
     RESULT_BACK = "Back",
 
     CARD_RATE = "FPS on average",
@@ -119,7 +123,15 @@ ns.Locales.enUS = {
     COLUMN_RATE = "FPS",
     COLUMN_FREEZES = "Freezes",
     COLUMN_MOST = "Most freezes",
+    COLUMN_COST = "Per frame",
+    COLUMN_SHARE = "Part",
+    COLUMN_WORST = "The worst",
 
+    HELP_COST = "How long it takes of each frame, on average.",
+    HELP_SHARE = "Its part of what all the addons take.",
+    HELP_COUNT = "The freezes where it took a quarter or more.",
+    HELP_WORST = "What it took of the worst of them.",
+    HELP_GROWTH = "What it takes when you leave, and what it grew. It is only counted in dungeons and raids.",
     HELP_RATE = "The frames per second, on average.",
     HELP_FREEZES = "The frames that took much longer than the usual ones.",
     HELP_MOST = "The addon that took at least a quarter of the most freezes. Without a name, no addon did.",
