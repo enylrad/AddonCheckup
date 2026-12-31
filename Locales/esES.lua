@@ -19,6 +19,11 @@ ns.Locales.esES = {
     FILTER_CLEAR = "Quitar filtros",
     FILTER_EMPTY = "Ningún addon cumple el filtro.",
 
+    GROUP_BUTTON = "Agrupar",
+    GROUP_NONE = "Sin agrupar",
+    GROUP_FAMILY = "Por familia",
+    GROUP_CREATOR = "Por creador",
+
     GRADE_POOR = "Rojo: más de un segundo",
     GRADE_FAIR = "Naranja: se nota",
     GRADE_GOOD = "Verde: apenas se nota",

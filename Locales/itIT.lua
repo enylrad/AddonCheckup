@@ -19,6 +19,11 @@ ns.Locales.itIT = {
     FILTER_CLEAR = "Togli i filtri",
     FILTER_EMPTY = "Nessun addon corrisponde al filtro.",
 
+    GROUP_BUTTON = "Raggruppa",
+    GROUP_NONE = "Non raggruppare",
+    GROUP_FAMILY = "Per famiglia",
+    GROUP_CREATOR = "Per creatore",
+
     GRADE_POOR = "Rosso: più di un secondo",
     GRADE_FAIR = "Arancione: si nota",
     GRADE_GOOD = "Verde: si nota appena",

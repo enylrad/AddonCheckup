@@ -19,6 +19,11 @@ ns.Locales.ptBR = {
     FILTER_CLEAR = "Limpar filtros",
     FILTER_EMPTY = "Nenhum addon atende ao filtro.",
 
+    GROUP_BUTTON = "Agrupar",
+    GROUP_NONE = "Não agrupar",
+    GROUP_FAMILY = "Por família",
+    GROUP_CREATOR = "Por criador",
+
     GRADE_POOR = "Vermelho: mais de um segundo",
     GRADE_FAIR = "Laranja: dá para notar",
     GRADE_GOOD = "Verde: quase não se nota",

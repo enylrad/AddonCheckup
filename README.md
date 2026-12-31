@@ -11,8 +11,8 @@ for more than a second, a window opens by itself, never in combat, and says:
 - A score from 0 to 100, by how long it usually freezes the game, and the color of its last logins, to tell what always
   happens from what happened once.
 
-The list can be searched by addon or creator, and filtered by score and by creator. Under it is what the addons that are
-seen add up to.
+The list can be searched by addon or creator, and filtered by score and by creator. It can also join the parts of an
+addon, or everything of a creator, in one line. Under it is what the addons that are seen add up to.
 
 The first time that an addon is to blame, it asks whether to skip it in the check. A skipped addon is not a reason to
 warn, and it can be undone in the list. A `/reload` never opens the window by itself.

@@ -37,6 +37,7 @@ ns.Theme = {
     THE_GAME = { 0.33, 0.38, 0.5 },
 
     TEXT = { 1, 1, 1 },
+    GROUP_TEXT = { 1, 0.82, 0 }, -- the yellow of the game
     FAINT_TEXT = { 0.5, 0.5, 0.5 }, -- of a skipped addon, and of the notes
     ROW_FILL = { 0.6, 0.1, 0.08, 0.55 }, -- behind an addon, as long as its part of the freeze
     STRIPE = { 1, 1, 1, 0.04 }, -- behind one of every two addons

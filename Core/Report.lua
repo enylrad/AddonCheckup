@@ -82,7 +82,7 @@ end
 function Report:IsWorthWarning(summary)
     local frozen, hasHeavyAddon = summary.total, false
     for _, addon in ipairs(summary.addons) do
-        if Database:GetAnswer(addon.name) == Database.SKIP then
+        if self:IsSkipped(addon) then
             frozen = frozen - addon.freeze
         elseif addon.freeze >= HEAVY_ADDON and addon.name ~= ADDON_NAME then
             hasHeavyAddon = true
@@ -91,12 +91,17 @@ function Report:IsWorthWarning(summary)
     return hasHeavyAddon and frozen > WARNING_TIME
 end
 
+--- Whether the player skips an addon. A group is never skipped, although one of its addons can have its name.
+--- @param addon table of a summary, or a group: see Groups
+function Report:IsSkipped(addon)
+    return not addon.addons and Database:GetAnswer(addon.name) == Database.SKIP
+end
+
 --- Orders the addons by one of their fields, the worst first, or by name. The skipped ones go last.
 --- @param field string "name", "score", "freeze", "load" or "memory"
 function Report:Sort(summary, field)
     table.sort(summary.addons, function(one, other)
-        local isOneSkipped = Database:GetAnswer(one.name) == Database.SKIP
-        local isOtherSkipped = Database:GetAnswer(other.name) == Database.SKIP
+        local isOneSkipped, isOtherSkipped = self:IsSkipped(one), self:IsSkipped(other)
         if isOneSkipped ~= isOtherSkipped then
             return isOtherSkipped
         elseif field ~= "name" and one[field] ~= other[field] then

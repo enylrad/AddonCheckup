@@ -19,6 +19,11 @@ ns.Locales.deDE = {
     FILTER_CLEAR = "Filter löschen",
     FILTER_EMPTY = "Kein Addon passt zum Filter.",
 
+    GROUP_BUTTON = "Gruppieren",
+    GROUP_NONE = "Nicht gruppieren",
+    GROUP_FAMILY = "Nach Familie",
+    GROUP_CREATOR = "Nach Ersteller",
+
     GRADE_POOR = "Rot: mehr als eine Sekunde",
     GRADE_FAIR = "Orange: man merkt es",
     GRADE_GOOD = "Grün: kaum zu merken",
