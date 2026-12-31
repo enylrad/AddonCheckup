@@ -34,4 +34,8 @@ Core\Database.lua
 Core\Report.lua
 Core\History.lua
 
+UI\Theme.lua
+UI\Format.lua
+UI\Window.lua
+
 SlowBoot.lua

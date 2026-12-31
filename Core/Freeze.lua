@@ -28,6 +28,7 @@ local Freeze = {
     --   overall         the part of all the addons
     --   addons          { [name] = the part of each one }, without the ones that did nothing
     frames = {},
+    isFinished = false,
     isLogin = false, -- whether the character logged in, and it is not a /reload
     own = 0, -- milliseconds that this addon took while it measured
 }
@@ -48,6 +49,7 @@ end
 local function Finish()
     frame:SetScript("OnUpdate", nil)
     frame:UnregisterAllEvents()
+    Freeze.isFinished = true
     for i = 1, #listeners do
         listeners[i]()
     end
