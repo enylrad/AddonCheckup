@@ -24,6 +24,7 @@ Core\Profiler.lua
 Core\Freeze.lua
 Core\Tally.lua
 Core\Play.lua
+Core\PlaceText.lua
 
 Locales\enUS.lua
 Locales\esES.lua
