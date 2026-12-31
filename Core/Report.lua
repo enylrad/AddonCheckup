@@ -75,8 +75,8 @@ function Report:IsWorthWarning(summary)
     return hasHeavyAddon and frozen > WARNING_TIME
 end
 
---- Orders the addons by one of their fields, from more to less, or by name. The skipped ones go last.
---- @param field string "name", "freeze", "load" or "memory"
+--- Orders the addons by one of their fields, the worst first, or by name. The skipped ones go last.
+--- @param field string "name", "score", "freeze", "load" or "memory"
 function Report:Sort(summary, field)
     table.sort(summary.addons, function(one, other)
         local isOneSkipped = Database:GetAnswer(one.name) == Database.SKIP
@@ -84,6 +84,9 @@ function Report:Sort(summary, field)
         if isOneSkipped ~= isOtherSkipped then
             return isOtherSkipped
         elseif field ~= "name" and one[field] ~= other[field] then
+            if field == "score" then
+                return one.score < other.score -- the only one that is worse when it is lower
+            end
             return one[field] > other[field]
         end
         return one.name < other.name

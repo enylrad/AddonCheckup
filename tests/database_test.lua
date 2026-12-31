@@ -11,7 +11,7 @@ test("what the player chose is still there the next time", function()
     local database = suite.login().Database
     database:SetWarningOn(false)
     database:SetAnswer("Attune", database.SKIP)
-    equal(_G.SlowBootDB, { schema = 1, isWarningOn = false, answers = { Attune = "SKIP" } })
+    equal(_G.SlowBootDB, { schema = 1, isWarningOn = false, answers = { Attune = "SKIP" }, history = {} })
     local later = suite.login(_G.SlowBootDB).Database
     equal(later:IsWarningOn(), false)
     equal(later:GetAnswer("Attune"), later.SKIP)

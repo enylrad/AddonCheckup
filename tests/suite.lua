@@ -34,14 +34,19 @@ function suite.load()
     return ns
 end
 
---- Logs the character in, with `saved` as the saved variables, and lets the loading screen go away. Returns the
---- namespace.
-function suite.login(saved)
+--- Logs the character in, with `saved` as the saved variables, and lets the loading screen go away. Every addon of
+--- game.addons loads in a millisecond. Returns the namespace.
+function suite.login(saved, isReload)
     _G.SlowBootDB = saved
     local ns = suite.load()
     suite.game.loadAddOn(ADDON_NAME, 1)
+    for _, name in ipairs(suite.game.addons) do
+        if name ~= ADDON_NAME then
+            suite.game.loadAddOn(name, 1)
+        end
+    end
     suite.game.fire("PLAYER_LOGIN")
-    suite.game.fire("PLAYER_ENTERING_WORLD", true, false)
+    suite.game.fire("PLAYER_ENTERING_WORLD", not isReload, isReload == true)
     suite.game.fire("LOADING_SCREEN_DISABLED")
     suite.game.frame(10)
     return ns

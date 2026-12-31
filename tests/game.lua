@@ -28,6 +28,11 @@ function game.takeErrors()
     return taken
 end
 
+--- Closes the game, with the frames of the addon in it. The clock and what the test prepared stay.
+function game.restart()
+    widgets = {}
+end
+
 --- Calls a script of the addon. As in the game, its error does not stop the others.
 local function Call(script, ...)
     local ok, problem = pcall(script, ...)
@@ -161,6 +166,14 @@ _G.C_AddOnProfiler = {
 _G.C_AddOns = {
     GetNumAddOns = function()
         return #game.addons
+    end,
+    DoesAddOnExist = function(name)
+        for _, installed in ipairs(game.addons) do
+            if installed == name then
+                return true
+            end
+        end
+        return false
     end,
     GetAddOnName = function(index)
         return game.addons[index]
