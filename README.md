@@ -19,6 +19,8 @@ folders, and only who loads first can measure the others.
 
 ## Development
 
+How to take part is in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 Once after cloning, install the tools and turn on the git hooks (needs Node.js, the version in `.nvmrc`):
 
 ```powershell
