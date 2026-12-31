@@ -52,4 +52,6 @@ to try something.** The other addons of the owner have a file like this one.
 | Fact | Proof | How it was tried | Not covered |
 | --- | --- | --- | --- |
 | Both games have the same pieces for a window: `DefaultPanelTemplate`, `InsetFrameTemplate`, `UIPanelButtonTemplate`, `UICheckButtonTemplate`, `UIPanelCloseButtonNoScripts` and `MinimalScrollBar` | `Read` | `Blizzard_SharedXML` | How they look |
+| `SearchBoxTemplate` writes its own instructions with `self.Instructions` and needs its script `OnTextChanged`, so another one is added with `HookScript` | `Read` | `InputBoxTemplates.lua`, the same in both games | |
+| `WowStyle1FilterDropdownTemplate` is a `DropdownButton`: it fills its menu each time that it opens, keeps it open while its boxes are clicked, and shows a cross to clear them, with `SetIsDefaultCallback` and `SetDefaultCallback` | `Read` | `DropdownButton.lua` and `MenuTemplates.lua` of `Blizzard_Menu`, the same in both games | How a menu of fifty creators scrolls |
 | `WowScrollBoxList` can have lines of several heights, with `SetElementExtentCalculator` and `SetElementFactory`. It only makes the lines that are seen, and uses them again | `Read` | `ScrollBoxListView.lua` and `ScrollBoxLinearView.lua`, the same in both games | |

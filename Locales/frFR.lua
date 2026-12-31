@@ -5,9 +5,26 @@ ns.Locales = ns.Locales or {}
 ns.Locales.frFR = {
     WINDOW_FROZEN = "Le jeu est resté figé %s à la connexion",
     WINDOW_SMOOTH = "Le jeu ne s'est pas figé à la connexion",
-    WINDOW_OWN = "SlowBoot a pris %s",
     PART_OTHERS = "Autres addons %s",
     PART_GAME = "Le jeu lui-même %s",
+
+    FILTER_SEARCH = "Chercher un addon ou un créateur",
+    FILTER_BUTTON = "Filtre",
+    FILTER_BUTTON_COUNT = "Filtre (%d)",
+    FILTER_CREATOR = "Créateur",
+    FILTER_NO_CREATOR = "Sans créateur",
+    FILTER_HIDE = "Masquer",
+    FILTER_QUIET = "Ceux qui ne figent pas",
+    FILTER_SKIPPED = "Les ignorés",
+    FILTER_CLEAR = "Effacer les filtres",
+    FILTER_EMPTY = "Aucun addon ne correspond au filtre.",
+
+    GRADE_POOR = "Rouge : plus d'une seconde",
+    GRADE_FAIR = "Orange : cela se remarque",
+    GRADE_GOOD = "Vert : à peine perceptible",
+
+    SUM_ALL = "%d addons · SlowBoot a pris %s",
+    SUM_SEEN = "%d sur %d addons · blocage %s · chargement %s · %s",
 
     COLUMN_SCORE = "Note",
     COLUMN_NAME = "Addon",
@@ -24,6 +41,7 @@ ns.Locales.frFR = {
     HELP_HISTORY = "Les dernières connexions, la plus récente à droite.",
     HELP_PATTERN = "Toujours rouge : cela arrive toujours. Un seul : c'était ponctuel. Un /reload ne compte pas.",
 
+    ROW_CREATOR = "Créateur : %s",
     ROW_WORST = "Son plus long blocage : %s",
     ROW_USUAL = "D'habitude, aux dernières connexions : %s",
     ROW_SHARED = "Le travail d'une bibliothèque que plusieurs addons partagent n'est compté que pour un seul.",

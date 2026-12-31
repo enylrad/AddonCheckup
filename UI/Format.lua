@@ -8,6 +8,10 @@ local L = ns.L
 
 local MILLISECONDS_PER_SECOND = 1000
 local KILOBYTES_PER_MEGABYTE = 1024
+local COLOR_CODE = "|cff%02x%02x%02x%s|r"
+local MAX_BYTE = 255
+local LETTER = "[%z\1-\127\194-\244][\128-\191]*" -- one, which in UTF-8 can take several bytes
+local CUT = "..."
 
 local Format = {}
 ns.Format = Format
@@ -27,4 +31,22 @@ end
 
 function Format:Megabytes(kilobytes)
     return L.UNIT_MEGABYTES:format(Number(kilobytes / KILOBYTES_PER_MEGABYTE, 1))
+end
+
+--- @param color number[] of Theme
+function Format:Paint(text, color)
+    local red, green, blue = unpack(color)
+    return COLOR_CODE:format(red * MAX_BYTE, green * MAX_BYTE, blue * MAX_BYTE, text)
+end
+
+--- Cuts a text that has more letters than these.
+function Format:Shorten(text, letters)
+    local count = 0
+    for position in text:gmatch("()" .. LETTER) do
+        count = count + 1
+        if count > letters then
+            return text:sub(1, position - 1) .. CUT
+        end
+    end
+    return text
 end

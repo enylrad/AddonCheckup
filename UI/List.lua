@@ -9,13 +9,15 @@
 ------------------------------------------------------------------------------]]
 
 local _, ns = ...
-local Database, Format, History, L, Report, Theme = ns.Database, ns.Format, ns.History, ns.L, ns.Report, ns.Theme
+local Database, Filter, Format, History = ns.Database, ns.Filter, ns.Format, ns.History
+local L, Report, Theme, Tools = ns.L, ns.Report, ns.Theme, ns.Tools
 
 local ROW_HEIGHT, ANSWER_HEIGHT, HEADER_HEIGHT = 20, 26, 22
 local BUTTON_HEIGHT = 20
 local BUTTON_PADDING = 24 -- of a button, for its text
 local MARGIN = 6
 local SCROLL_BAR_ROOM = 20
+local EMPTY_GAP = 10 -- between the text of an empty list and its button
 local SHOWN_LOGINS = 5
 local LOGIN_WIDTH, LOGIN_HEIGHT, LOGIN_GAP = 8, 10, 3
 
@@ -32,7 +34,8 @@ local COLUMNS = {
 local List = {}
 ns.List = List
 
-local summary, box
+local summary, box, empty
+local onSeen
 local headers = {}
 local sortedBy = "freeze"
 local biggest -- the longest freeze of an addon, which fills its line
@@ -93,6 +96,9 @@ local function ShowHelp(row)
     local addon = row.addon
     GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
     GameTooltip:SetText(addon.name)
+    if addon.creator ~= Filter.NO_CREATOR then
+        GameTooltip:AddLine(L.ROW_CREATOR:format(addon.creator), unpack(Theme.TEXT))
+    end
     GameTooltip:AddLine(L.ROW_WORST:format(Format:Seconds(addon.worst, 2)), unpack(Theme.TEXT))
     GameTooltip:AddLine(L.ROW_USUAL:format(Format:Seconds(History:GetUsual(addon), 2)), unpack(Theme.TEXT))
     GameTooltip:AddLine(L.ROW_SHARED, nil, nil, nil, true)
@@ -212,10 +218,10 @@ end
 --------------------------------------------------------------------------------
 
 --- The lines in their order: the ones of the addons, and the ones that go under them.
-local function BuildLines()
+local function BuildLines(addons)
     local lines = {}
     local question = Report:GetQuestion(summary)
-    for i, addon in ipairs(summary.addons) do
+    for i, addon in ipairs(addons) do
         lines[#lines + 1] = { addon = addon, isStriped = i % 2 == 0 }
         local isQuestion = addon.name == question
         if isQuestion or Database:GetAnswer(addon.name) == Database.SKIP then
@@ -230,7 +236,10 @@ function List:Refresh()
     for _, header in ipairs(headers) do
         header.arrow:SetShown(header.field == sortedBy)
     end
-    box:SetDataProvider(CreateDataProvider(BuildLines()), ScrollBoxConstants.RetainScrollPosition)
+    local seen = Filter:Apply(summary.addons)
+    empty:SetShown(#seen == 0)
+    box:SetDataProvider(CreateDataProvider(BuildLines(seen)), ScrollBoxConstants.RetainScrollPosition)
+    onSeen(seen)
 end
 
 --- Shows the addons of a summary that has its memory and its scores.
@@ -239,6 +248,7 @@ function List:Show(newSummary)
     for _, addon in ipairs(summary.addons) do
         biggest = math.max(biggest, addon.freeze)
     end
+    Tools:Show(summary.addons) -- it clears the search, and that refreshes the list too
     self:Refresh()
 end
 
@@ -278,8 +288,25 @@ local function AddHeader(parent, column, left, right)
     headers[#headers + 1] = header
 end
 
+--- What is in the list when no addon is seen.
+local function CreateEmpty(parent)
+    empty = CreateFrame("Frame", nil, parent)
+    empty:SetAllPoints()
+    local text = AddText(empty, Theme.TEXT_FONT, "CENTER")
+    text:SetPoint("CENTER", 0, BUTTON_HEIGHT)
+    text:SetText(L.FILTER_EMPTY)
+    local button = AddButton(empty, function()
+        Tools:Clear()
+        List:Refresh()
+    end)
+    button:SetPoint("TOP", text, "BOTTOM", 0, -EMPTY_GAP)
+    SetButtonText(button, L.FILTER_CLEAR)
+end
+
 --- Creates the list inside `parent`, which it fills.
-function List:Create(parent)
+--- @param onAddonsSeen function called with the addons that are seen, each time that they can be others
+function List:Create(parent, onAddonsSeen)
+    onSeen = onAddonsSeen
     local top = CreateFrame("Frame", nil, parent)
     top:SetPoint("TOPLEFT", MARGIN, 0)
     top:SetPoint("TOPRIGHT", -SCROLL_BAR_ROOM, 0)
@@ -307,4 +334,5 @@ function List:Create(parent)
         end
     end)
     ScrollUtil.InitScrollBoxListWithScrollBar(box, bar, view)
+    CreateEmpty(parent)
 end

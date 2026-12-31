@@ -5,9 +5,26 @@ ns.Locales = ns.Locales or {}
 ns.Locales.esES = {
     WINDOW_FROZEN = "El juego se quedó congelado %s al entrar",
     WINDOW_SMOOTH = "El juego no se congeló al entrar",
-    WINDOW_OWN = "SlowBoot gastó %s",
     PART_OTHERS = "Otros addons %s",
     PART_GAME = "El propio juego %s",
+
+    FILTER_SEARCH = "Buscar addon o creador",
+    FILTER_BUTTON = "Filtro",
+    FILTER_BUTTON_COUNT = "Filtro (%d)",
+    FILTER_CREATOR = "Creador",
+    FILTER_NO_CREATOR = "Sin creador",
+    FILTER_HIDE = "Ocultar",
+    FILTER_QUIET = "Los que no congelan",
+    FILTER_SKIPPED = "Los omitidos",
+    FILTER_CLEAR = "Quitar filtros",
+    FILTER_EMPTY = "Ningún addon cumple el filtro.",
+
+    GRADE_POOR = "Rojo: más de un segundo",
+    GRADE_FAIR = "Naranja: se nota",
+    GRADE_GOOD = "Verde: apenas se nota",
+
+    SUM_ALL = "%d addons · SlowBoot gastó %s",
+    SUM_SEEN = "%d de %d addons · congelaron %s · carga %s · %s",
 
     COLUMN_SCORE = "Nota",
     COLUMN_NAME = "Addon",
@@ -24,6 +41,7 @@ ns.Locales.esES = {
     HELP_HISTORY = "Las últimas entradas, la más reciente a la derecha.",
     HELP_PATTERN = "Siempre rojo: pasa siempre. Uno solo: fue puntual. Un /reload no cuenta.",
 
+    ROW_CREATOR = "Creador: %s",
     ROW_WORST = "Su tirón más largo: %s",
     ROW_USUAL = "Lo normal en las últimas entradas: %s",
     ROW_SHARED = "El trabajo de una biblioteca que comparten varios addons se cuenta solo en uno de ellos.",
