@@ -14,6 +14,9 @@ local Clock, Database, Freeze = ns.Clock, ns.Database, ns.Freeze
 local WARNING_TIME = 1000 -- frozen from which the player is warned
 local HEAVY_ADDON = 100 -- frozen by an addon alone, from which it is asked whether to skip it
 
+-- What the text of an addon can have to be painted: colors by number and by name, images and atlases.
+local MARKS = { "|c%x%x%x%x%x%x%x%x", "|cn[^:]*:", "|r", "|T.-|t", "|A.-|a" }
+
 local Report = {}
 ns.Report = Report
 
@@ -57,6 +60,19 @@ function Report:CountMemory(summary)
     UpdateAddOnMemoryUsage()
     for _, addon in ipairs(summary.addons) do
         addon.memory = GetAddOnMemoryUsage(addon.name)
+    end
+end
+
+--- Writes in the summary who created each addon, or an empty text if it does not say, and its family: the game joins
+--- the addons that are parts of one, and the family of any other is its own name.
+function Report:Describe(summary)
+    for _, addon in ipairs(summary.addons) do
+        local creator = C_AddOns.GetAddOnMetadata(addon.name, "Author") or ""
+        for _, mark in ipairs(MARKS) do
+            creator = creator:gsub(mark, "")
+        end
+        addon.creator = creator:match("^%s*(.-)%s*$")
+        addon.family = C_AddOns.GetAddOnMetadata(addon.name, "Group") or addon.name
     end
 end
 

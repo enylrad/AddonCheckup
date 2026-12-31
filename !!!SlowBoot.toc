@@ -33,6 +33,7 @@ Core\Locale.lua
 Core\Database.lua
 Core\Report.lua
 Core\History.lua
+Core\Filter.lua
 
 UI\Theme.lua
 UI\Format.lua

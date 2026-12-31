@@ -12,58 +12,41 @@ local ADDON_NAME, ns = ...
 local Database, Report = ns.Database, ns.Report
 
 local GAME_FREEZE = 1140 -- milliseconds that were of no addon
+local SKIPPED_ADDON = "YetiHairdryer"
 
 local Demo = {}
 ns.Demo = Demo
 
---- The made-up addons, in milliseconds and kilobytes. `logins` are the last ones, and this one is the newest.
+--- The made-up addons, in milliseconds and kilobytes. In each line: name, family, creator, freeze, longest freeze,
+--- load, memory, and the last logins, where this one is the newest.
 local function CreateAddons()
-    return {
-        {
-            name = "MurlocKaraoke",
-            freeze = 2870,
-            worst = 1640,
-            load = 410,
-            memory = 48200,
-            logins = { 3050, 2790, 2910, 2840, 2870 },
-        },
-        {
-            name = "GoblinTaxes",
-            freeze = 640,
-            worst = 520,
-            load = 180,
-            memory = 21700,
-            logins = { 35, 20, 41, 28, 640 },
-        },
-        {
-            name = "GnollYoga",
-            freeze = 260,
-            worst = 140,
-            load = 95,
-            memory = 9300,
-            logins = { 240, 310, 225, 270, 260 },
-        },
-        {
-            name = "YetiHairdryer",
-            freeze = 190,
-            worst = 110,
-            load = 60,
-            memory = 5100,
-            logins = { 180, 205, 175, 190, 190 },
-            answer = Database.SKIP,
-        },
-        {
-            name = "TrollDentist",
-            freeze = 72,
-            worst = 72,
-            load = 130,
-            memory = 14800,
-            logins = { 60, 85, 420, 66, 72 },
-        },
-        { name = "KoboldCandles", freeze = 18, worst = 18, load = 22, memory = 1900, logins = { 15, 12, 20, 17, 18 } },
-        { name = "HogSommelier", freeze = 0, worst = 0, load = 45, memory = 3600, logins = { 0, 0, 0 } },
-        { name = "OgreMath", freeze = 0, worst = 0, load = 8, memory = 240, logins = { 0, 0, 0, 0, 0 } },
-    }
+    local addons = {}
+    for i, line in ipairs({
+        { "MurlocKaraoke", "MurlocKaraoke", "Brasamiga", 2210, 1640, 290, 32150, { 2300, 2150, 2240, 2190, 2210 } },
+        { "MurlocKaraoke_Songs", "MurlocKaraoke", "Brasamiga", 540, 310, 98, 14540, { 610, 520, 555, 530, 540 } },
+        { "MurlocKaraoke_Lights", "MurlocKaraoke", "Brasamiga", 120, 75, 22, 1540, { 140, 120, 115, 120, 120 } },
+        { "GoblinTaxes", "GoblinTaxes", "Doña Runa", 640, 520, 180, 21700, { 35, 20, 41, 28, 640 } },
+        { "GnollYoga", "GnollYoga", "Brasamiga", 260, 140, 95, 9300, { 240, 310, 225, 270, 260 } },
+        { "YetiHairdryer", "YetiHairdryer", "Tuercas", 190, 110, 60, 5100, { 180, 205, 175, 190, 190 } },
+        { "TrollDentist", "TrollDentist", "", 72, 72, 130, 14800, { 60, 85, 420, 66, 72 } },
+        { "TrollDentist_Braces", "TrollDentist", "", 0, 0, 12, 820, { 0, 0, 0, 0, 0 } },
+        { "KoboldCandles", "KoboldCandles", "Tuercas", 18, 18, 22, 1900, { 15, 12, 20, 17, 18 } },
+        { "HogSommelier", "HogSommelier", "Doña Runa", 0, 0, 45, 3600, { 0, 0, 0 } },
+        { "OgreMath", "OgreMath", "Tuercas", 0, 0, 8, 240, { 0, 0, 0, 0, 0 } },
+    }) do
+        local name, family, creator, freeze, worst, load, memory, logins = unpack(line)
+        addons[i] = {
+            name = name,
+            family = family,
+            creator = creator,
+            freeze = freeze,
+            worst = worst,
+            load = load,
+            memory = memory,
+            logins = logins,
+        }
+    end
+    return addons
 end
 
 --- What SlowBoot measured of itself in this login.
@@ -82,13 +65,14 @@ function Demo:Build()
     Database:UseSaved()
     local real = Report:Build()
     Report:CountMemory(real)
+    Report:Describe(real)
     local own = GetOwnLine(real)
     local summary = { total = GAME_FREEZE + own.freeze, game = GAME_FREEZE, own = real.own, addons = { own } }
-    local answers, history = {}, { [ADDON_NAME] = Database:GetHistory()[ADDON_NAME] }
+    local answers, history = { [SKIPPED_ADDON] = Database.SKIP }, { [ADDON_NAME] = Database:GetHistory()[ADDON_NAME] }
     for _, addon in ipairs(CreateAddons()) do
         summary.total = summary.total + addon.freeze
         summary.addons[#summary.addons + 1] = addon
-        answers[addon.name], history[addon.name] = addon.answer, addon.logins
+        history[addon.name] = addon.logins
     end
     Database:UseExample(answers, history)
     return summary

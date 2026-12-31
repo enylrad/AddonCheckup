@@ -16,6 +16,7 @@ local game = {
     isInCombat = false,
     chat = {}, -- what the addon said in it
     memory = {}, -- kilobytes of each addon
+    metadata = {}, -- { [name] = { [field] = what its TOC says } }
     memoryCounts = 0, -- how many times the game counted them
 }
 
@@ -181,6 +182,9 @@ _G.C_AddOns = {
     end,
     GetAddOnName = function(index)
         return game.addons[index]
+    end,
+    GetAddOnMetadata = function(name, field)
+        return (game.metadata[name] or {})[field]
     end,
 }
 
