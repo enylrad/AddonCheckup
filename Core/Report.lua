@@ -1,0 +1,105 @@
+--[[----------------------------------------------------------------------------
+    SlowBoot - Report
+    What the measures mean: how long the game was frozen, which part was of each
+    addon, and whether it is worth a warning.
+
+    Only what comes after the loading screen counts as a freeze: before that,
+    nobody was waiting to play.
+------------------------------------------------------------------------------]]
+
+local ADDON_NAME, ns = ...
+local Clock, Database, Freeze = ns.Clock, ns.Database, ns.Freeze
+
+-- In milliseconds.
+local WARNING_TIME = 1000 -- frozen from which the player is warned
+local HEAVY_ADDON = 100 -- frozen by an addon alone, from which it is asked whether to skip it
+
+local Report = {}
+ns.Report = Report
+
+--- Builds the result of the measures.
+--- @return table summary
+---   total   milliseconds that the game was frozen
+---   game    the part that was not of any addon
+---   own     milliseconds that SlowBoot itself took, frozen or not
+---   addons  of each one: name, and in milliseconds freeze, worst (its longest frame) and load
+function Report:Build()
+    local summary = { total = 0, game = 0, own = Freeze.own, addons = {} }
+    local byName = {}
+    local function Find(name)
+        if not byName[name] then
+            byName[name] = { name = name, freeze = 0, worst = 0, load = 0 }
+            summary.addons[#summary.addons + 1] = byName[name]
+        end
+        return byName[name]
+    end
+
+    for _, load in ipairs(Clock.loads) do
+        Find(load.name).load = load.milliseconds
+    end
+    for _, frame in ipairs(Freeze.frames) do
+        if not frame.isBehindScreen then
+            summary.total = summary.total + frame.milliseconds
+            summary.game = summary.game + frame.milliseconds - frame.overall
+            for name, milliseconds in pairs(frame.addons) do
+                local addon = Find(name)
+                addon.freeze = addon.freeze + milliseconds
+                addon.worst = math.max(addon.worst, milliseconds)
+            end
+        end
+    end
+    return summary
+end
+
+--- Writes in the summary the kilobytes of each addon. The game counts the ones of all of them, which stops it for some
+--- tenths of a second: only for when somebody is going to read it.
+function Report:CountMemory(summary)
+    UpdateAddOnMemoryUsage()
+    for _, addon in ipairs(summary.addons) do
+        addon.memory = GetAddOnMemoryUsage(addon.name)
+    end
+end
+
+--- Whether the player is told without asking: the game was frozen for long, leaving out the addons that they skip, and
+--- some addon that they do not skip has to do with it.
+--- @return boolean
+function Report:IsWorthWarning(summary)
+    local frozen, hasHeavyAddon = summary.total, false
+    for _, addon in ipairs(summary.addons) do
+        if Database:GetAnswer(addon.name) == Database.SKIP then
+            frozen = frozen - addon.freeze
+        elseif addon.freeze >= HEAVY_ADDON and addon.name ~= ADDON_NAME then
+            hasHeavyAddon = true
+        end
+    end
+    return hasHeavyAddon and frozen > WARNING_TIME
+end
+
+--- Orders the addons by one of their fields, from more to less, or by name. The skipped ones go last.
+--- @param field string "name", "freeze", "load" or "memory"
+function Report:Sort(summary, field)
+    table.sort(summary.addons, function(one, other)
+        local isOneSkipped = Database:GetAnswer(one.name) == Database.SKIP
+        local isOtherSkipped = Database:GetAnswer(other.name) == Database.SKIP
+        if isOneSkipped ~= isOtherSkipped then
+            return isOtherSkipped
+        elseif field ~= "name" and one[field] ~= other[field] then
+            return one[field] > other[field]
+        end
+        return one.name < other.name
+    end)
+end
+
+--- The addon to ask about: of the ones that the player was never asked, the one that froze the game the most. It is one
+--- at a time, so that a first warning is not a list of questions.
+--- @return string|nil name nil if there is nothing to ask
+function Report:GetQuestion(summary)
+    local found
+    for _, addon in ipairs(summary.addons) do
+        local isAsked = addon.freeze >= HEAVY_ADDON and addon.name ~= ADDON_NAME and not Database:GetAnswer(addon.name)
+        if isAsked and (not found or addon.freeze > found.freeze) then
+            found = addon
+        end
+    end
+    return found and found.name
+end

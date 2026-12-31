@@ -12,6 +12,8 @@ local game = {
     now = 5000000, -- an arbitrary moment, in milliseconds
     addons = {}, -- the names of the ones that are installed
     isProfilerOn = true,
+    memory = {}, -- kilobytes of each addon
+    memoryCounts = 0, -- how many times the game counted them
 }
 
 local widgets = {}
@@ -164,6 +166,18 @@ _G.C_AddOns = {
         return game.addons[index]
     end,
 }
+
+--- What GetAddOnMemoryUsage answers is from the last time that this was called.
+local countedMemory = {}
+
+function _G.UpdateAddOnMemoryUsage()
+    game.memoryCounts = game.memoryCounts + 1
+    countedMemory = game.memory
+end
+
+function _G.GetAddOnMemoryUsage(name)
+    return countedMemory[name] or 0
+end
 
 -- The game has none of these, so code that uses one must fail here too.
 for _, name in ipairs({ "debug", "dofile", "io", "loadfile", "module", "os", "package", "require" }) do

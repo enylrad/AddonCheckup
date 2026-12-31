@@ -8,6 +8,7 @@ local function Enter()
     ns.Freeze:OnFinished(function()
         finished[#finished + 1] = "finished"
     end)
+    game.loadAddOn("!!!SlowBoot", 1)
     game.fire("PLAYER_LOGIN")
     game.fire("PLAYER_ENTERING_WORLD", true, false)
     return ns.Freeze, finished

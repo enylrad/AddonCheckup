@@ -1,0 +1,59 @@
+--[[----------------------------------------------------------------------------
+    SlowBoot - Database
+    Owns the saved variable SlowBootDB, which is one for the whole account.
+
+    Layout:
+      SlowBootDB = {
+          schema = <number>,    -- shape of the data, for a later version that changes it
+          isWarningOn = <bool>, -- whether the window opens by itself
+          answers = { [addon] = "SKIP" or "WARN" }, -- what the player said of each one that froze the game
+      }
+------------------------------------------------------------------------------]]
+
+local ADDON_NAME, ns = ...
+
+local SCHEMA = 1
+
+local Database = {
+    SKIP = "SKIP", -- the addon is not a reason to warn
+    WARN = "WARN", -- it is, and it was already asked
+}
+ns.Database = Database
+
+local db
+
+local frame = CreateFrame("Frame")
+frame:RegisterEvent("ADDON_LOADED")
+frame:SetScript("OnEvent", function(_, _, name)
+    if name ~= ADDON_NAME then
+        return
+    end
+    frame:UnregisterAllEvents()
+    db = type(SlowBootDB) == "table" and SlowBootDB or {}
+    db.schema = db.schema or SCHEMA
+    db.isWarningOn = db.isWarningOn ~= false
+    db.answers = type(db.answers) == "table" and db.answers or {}
+    SlowBootDB = db
+end)
+
+--- @return boolean
+function Database:IsWarningOn()
+    return db.isWarningOn
+end
+
+--- @param isOn boolean
+function Database:SetWarningOn(isOn)
+    db.isWarningOn = isOn
+end
+
+--- @param name string of an addon
+--- @return string|nil answer Database.SKIP, Database.WARN, or nil if the player has not said
+function Database:GetAnswer(name)
+    return db.answers[name]
+end
+
+--- @param name string of an addon
+--- @param answer string Database.SKIP or Database.WARN
+function Database:SetAnswer(name, answer)
+    db.answers[name] = answer
+end
