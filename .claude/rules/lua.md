@@ -23,7 +23,8 @@ paths:
 
 ## It weighs nothing
 
-- No library, and no event or `OnUpdate` left once the measure of the login is over, except the ones of `Core/Play.lua`.
+- No library, and no event or `OnUpdate` left once the measure of the login is over, except the ones of `Core/Play.lua`,
+  which the player can turn off, and then not even those.
 - In each frame, `Core/Play.lua` only adds up. It asks for every addon only in a slow frame, and when a place, a combat
   or a boss begins and ends.
 - The window is created only when it is going to be seen.

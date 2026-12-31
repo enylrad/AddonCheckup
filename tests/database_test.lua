@@ -14,6 +14,7 @@ test("what the player chose is still there the next time", function()
     equal(_G.AddonCheckupDB, {
         schema = 1,
         isWarningOn = false,
+        isPlayMeasured = true,
         answers = { GnollYoga = "SKIP" },
         history = {},
         places = {},

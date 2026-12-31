@@ -419,6 +419,15 @@ function screen.reset(button)
     cross.scripts.OnClick(cross)
 end
 
+--- Lets some seconds go by for what is on the screen. The ones that hear the game do it with game.frame.
+function screen.wait(seconds)
+    for _, widget in ipairs(widgets) do
+        if widget.scripts.OnUpdate and IsVisible(widget) then
+            widget.scripts.OnUpdate(widget, seconds)
+        end
+    end
+end
+
 --- How many widgets there are.
 function screen.count()
     return #widgets

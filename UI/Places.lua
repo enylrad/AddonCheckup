@@ -1,18 +1,21 @@
 --[[----------------------------------------------------------------------------
     AddonCheckup - Places
-    The page of the window with the last places where the player played, how much
-    they take and the way to delete them, which asks before it does. A click on a
-    place opens its Result.
+    The page of the window with the place where the player is and the last ones,
+    how much they take and the way to delete them, which asks before it does. A
+    click on a place opens its Result. It also turns the measure on and off.
 ------------------------------------------------------------------------------]]
 
-local _, ns = ...
-local Format, L, Log, Pieces = ns.Format, ns.L, ns.Log, ns.Pieces
+local ADDON_NAME, ns = ...
+local Database, Format, L, Log, Pieces = ns.Database, ns.Format, ns.L, ns.Log, ns.Pieces
 local PlaceReport, Play, Result, Theme = ns.PlaceReport, ns.Play, ns.Result, ns.Theme
 
 local MARGIN = 14
 local TITLE_TOP, HELP_TOP, LIST_TOP = 34, 62, 88 -- from the top of the window
 local SUM_HEIGHT, FOOT_HEIGHT = 26, 34
 local LINK_GAP = 4
+local COST_TOP = 40 -- from the top of the window: beside the title, which is taller
+local BUTTON_GAP = 6
+local SECONDS_OF_NOW = 1 -- how often the line of the place where the player is changes, while it is seen
 local ALL = "all" -- what is asked about, when it is not the position of a place
 local NOBODY = "·" -- in the place of an addon
 
@@ -31,7 +34,9 @@ local Places = {}
 ns.Places = Places
 
 local page, inset
+local now -- the line of the place where the player is
 local rows = {}
+local sinceNow = 0 -- seconds
 local asked -- what the player wants to delete and has not confirmed yet: a position, ALL or nil
 
 --- Deletes when it is clicked for the second time. The first one asks.
@@ -51,8 +56,10 @@ local function OnDelete(what)
 end
 
 local function OnRowClick(row)
-    page:Hide()
-    Result:Show(row.place)
+    if row.place then
+        page:Hide()
+        Result:Show(row.place)
+    end
 end
 
 local function OnRowEnter(row)
@@ -63,10 +70,11 @@ local function OnRowLeave(row)
     row.light:Hide()
 end
 
+--- @param position number under the headers, where 0 is the first line
 local function CreateRow(position)
     local row = CreateFrame("Button", nil, inset)
     row:SetHeight(Pieces.ROW_HEIGHT)
-    local top = Pieces.HEADER_HEIGHT + (position - 1) * Pieces.ROW_HEIGHT
+    local top = Pieces.HEADER_HEIGHT + position * Pieces.ROW_HEIGHT
     row:SetPoint("TOPLEFT", 0, -top)
     row:SetPoint("TOPRIGHT", 0, -top)
     if position % 2 == 0 then
@@ -86,6 +94,12 @@ local function CreateRow(position)
             row.texts[column.field] = text
         end
     end)
+    return row
+end
+
+--- The line of a place that is saved, which can be deleted.
+local function CreateSavedRow(position)
+    local row = CreateRow(position)
     row.delete = Pieces:AddLink(row, Theme.FAINT_FONT, function()
         OnDelete(position)
     end)
@@ -94,23 +108,68 @@ local function CreateRow(position)
     return row
 end
 
-local function FillRow(row, place, isAsked)
+local function FillRow(row, place, when)
     local texts = row.texts
     row.place = place
-    texts.when:SetText(Format:Moment(place.startedAt))
+    texts.when:SetText(when)
     texts.where:SetText(place.name)
     texts.length:SetText(SecondsToClock(place.seconds))
     texts.rate:SetText(Format:Whole(PlaceReport:GetRate(place)))
     texts.freezes:SetText(place.freezeCount)
     texts.addon:SetText(PlaceReport:GetMostFrequent(place) or NOBODY)
-    Pieces:SetLinkText(row.delete, isAsked and L.PLACES_SURE or L.PLACES_DELETE)
+end
+
+local function RefreshNow()
+    sinceNow = 0
+    local place = Log:GetCurrent()
+    local when = Format:Paint(L.PLACES_NOW, Theme.GRADES.GOOD)
+    page.cost:SetShown(place ~= nil)
+    if place then
+        FillRow(now, place, when)
+        local share = PlaceReport:GetView(place, PlaceReport.WHOLE).share
+        local own = place.costs[ADDON_NAME] or 0
+        page.cost:SetText(L.PLACES_COST:format(Format:Percent(share), Format:Milliseconds(own, 2)))
+        return
+    end
+    now.place = nil
+    for _, text in pairs(now.texts) do
+        text:SetText("")
+    end
+    now.texts.when:SetText(L.PLACES_NOW)
+    now.texts.where:SetText(Play:IsOn() and NOBODY or L.PLACES_OFF)
+end
+
+local function RefreshOption()
+    local isMeasured = Database:IsPlayMeasured()
+    page.check:SetChecked(isMeasured)
+    page.help:SetText(isMeasured and L.PLACES_HELP or L.PLACES_HELP_OFF)
+    page.analyze:SetShown(not isMeasured)
+    Pieces:SetButtonText(page.analyze, Play:IsOn() and L.ANALYZE_STOP or L.ANALYZE_START)
+end
+
+--- Measures until it is clicked again, and then shows what happened.
+local function OnAnalyze()
+    if not Play:IsOn() then
+        Play:Start()
+        Places:Refresh()
+        return
+    end
+    local place = Play:Stop()
+    Places:Refresh()
+    if place then
+        page:Hide()
+        Result:Show(place)
+    end
 end
 
 function Places:Refresh()
+    RefreshNow()
+    RefreshOption()
     local places = Log:GetPlaces()
     for i, place in ipairs(places) do
-        local row = rows[i] or CreateRow(i)
-        FillRow(row, place, asked == i)
+        local row = rows[i] or CreateSavedRow(i)
+        FillRow(row, place, Format:Moment(place.startedAt))
+        Pieces:SetLinkText(row.delete, asked == i and L.PLACES_SURE or L.PLACES_DELETE)
         row:Show()
     end
     for i = #places + 1, #rows do
@@ -141,9 +200,10 @@ function Places:Create(window)
     local title = Pieces:AddText(page, Theme.TITLE_FONT, "LEFT")
     title:SetPoint("TOPLEFT", MARGIN, -TITLE_TOP)
     title:SetText(L.PLACES_TITLE)
-    local help = Pieces:AddText(page, Theme.TEXT_FONT, "LEFT")
-    help:SetPoint("TOPLEFT", MARGIN, -HELP_TOP)
-    help:SetText(L.PLACES_HELP)
+    page.cost = Pieces:AddText(page, Theme.FAINT_FONT, "RIGHT")
+    page.cost:SetPoint("TOPRIGHT", -MARGIN, -COST_TOP)
+    page.help = Pieces:AddText(page, Theme.TEXT_FONT, "LEFT")
+    page.help:SetPoint("TOPLEFT", MARGIN, -HELP_TOP)
 
     inset = CreateFrame("Frame", nil, page, Theme.INSET)
     inset:SetPoint("TOPLEFT", MARGIN, -LIST_TOP)
@@ -157,6 +217,13 @@ function Places:Create(window)
             Pieces:AddHeader(top, column, left, right)
         end
     end)
+    now = CreateRow(0)
+    page:SetScript("OnUpdate", function(_, elapsed) -- it only runs while the page is seen
+        sinceNow = sinceNow + elapsed
+        if sinceNow >= SECONDS_OF_NOW then
+            RefreshNow()
+        end
+    end)
     page.empty = Pieces:AddText(inset, Theme.TEXT_FONT, "CENTER")
     page.empty:SetPoint("CENTER")
     page.empty:SetText(L.PLACES_EMPTY)
@@ -167,6 +234,18 @@ function Places:Create(window)
         OnDelete(ALL)
     end)
     page.clear:SetPoint("LEFT", page.size, "RIGHT", LINK_GAP, 0)
+
+    page.check = Pieces:AddCheck(page, L.OPTION_ALWAYS, FOOT_HEIGHT, function(isChecked)
+        Database:SetPlayMeasured(isChecked)
+        if isChecked then
+            Play:Start()
+        else
+            Play:Stop()
+        end
+        Places:Refresh()
+    end)
+    page.analyze = Pieces:AddButton(page, L.ANALYZE_START, OnAnalyze)
+    page.analyze:SetPoint("RIGHT", window.addonList, "LEFT", -BUTTON_GAP, 0)
 
     Result:Create(window, function()
         Places:SetShown(true)

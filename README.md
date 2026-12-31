@@ -12,8 +12,8 @@ a window opens by itself, never in combat, and says:
   happens from what happened once.
 
 The list can be searched by addon or creator, and filtered by score and by creator. It can also join the parts of an
-addon, or everything of a creator, in one line. Under it, a sentence tells how much memory
-the addons that are seen use together and how much longer they make the login. All of it can be copied as a text.
+addon, or everything of a creator, in one line. Under it, a sentence tells how much memory the addons that are seen use
+together and how much longer they make the login. All of it can be copied as a text.
 
 The first time that an addon is to blame, it asks whether to skip it in the check. A skipped addon is not a reason to
 warn, and it can be undone in the list. A `/reload` never opens the window by itself.
@@ -24,12 +24,16 @@ English, Spanish, French, German, Portuguese and Italian.
 
 While you play it goes on measuring, place by place: the frame rate, the freezes, the latency and what each addon takes,
 with the combats and each boss apart. In a dungeon or a raid it also counts the memory, when you enter and when you
-leave, which makes those two loading screens some tenths of a second longer. It takes about a thousandth of the time of a
-frame, as the game does most of the work. The last ten places are saved, without the ones of less than a minute and never
-in more than 42 KB.
+leave, which makes those two loading screens some tenths of a second longer. It takes about a thousandth of the time of
+a frame, as the game does most of the work. The last ten places are saved, without the ones of less than a minute and
+never in more than 42 KB.
 
-The tab "Playing" of the window lists them: when and where it was, how long, the frame rate, the freezes and the addon
-to blame for most of them. There you delete one of them or all.
+You can turn that off with "Measure always while I play". Then nothing is left running, and it only measures between a
+click on "Analyze" and another one on "Stop and see".
+
+The tab "Playing" of the window has the place where you are now, brought up to date every second, and the last ones:
+when and where it was, how long, the frame rate, the freezes and the addon to blame for most of them. There you delete
+one of them or all.
 
 A click on a place tells what happened in it: who had a part in the freezes and which ones are of the game itself, what
 the addons take of each frame, the memory that grew and the network. A line of time shows the frame rate with every

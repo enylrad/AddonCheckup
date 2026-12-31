@@ -68,6 +68,12 @@ ns.Locales.ptBR = {
 
     PLACES_TITLE = "Suas partidas",
     PLACES_HELP = "O AddonCheckup mede enquanto você joga e salva cada lugar quando você sai dele.",
+    PLACES_HELP_OFF = 'Só mede quando você pede. Clique em "Analisar", jogue e volte para ver o que aconteceu.',
+    PLACES_NOW = "Agora",
+    PLACES_OFF = "Sem medir",
+    PLACES_COST = "Seus addons gastam %s de cada quadro. AddonCheckup: %s",
+    ANALYZE_START = "Analisar",
+    ANALYZE_STOP = "Parar e ver",
     PLACES_EMPTY = "Ainda não há nada salvo. Um lugar é salvo quando você sai dele, se ficou lá um minuto.",
     PLACES_DELETE = "Excluir",
     PLACES_SURE = "Certeza?",
@@ -140,6 +146,7 @@ ns.Locales.ptBR = {
     DAY_YESTERDAY = "Ontem %s",
 
     OPTION_WARN = "Avisar ao entrar se o jogo congelou",
+    OPTION_ALWAYS = "Medir sempre enquanto jogo",
     ADDON_LIST = "Lista de addons",
     ADDON_LIST_COMBAT = "AddonCheckup: a lista de addons não pode ser aberta em combate.",
 

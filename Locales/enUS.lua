@@ -68,6 +68,12 @@ ns.Locales.enUS = {
 
     PLACES_TITLE = "Where you played",
     PLACES_HELP = "AddonCheckup measures while you play, and saves each place when you leave it.",
+    PLACES_HELP_OFF = 'It only measures when you ask for it. Click "Analyze", play, and come back to see it.',
+    PLACES_NOW = "Now",
+    PLACES_OFF = "Not measuring",
+    PLACES_COST = "Your addons take %s of each frame. AddonCheckup: %s",
+    ANALYZE_START = "Analyze",
+    ANALYZE_STOP = "Stop and see",
     PLACES_EMPTY = "Nothing is saved yet. A place is saved when you leave it, if you were there for a minute.",
     PLACES_DELETE = "Delete",
     PLACES_SURE = "Sure?",
@@ -140,6 +146,7 @@ ns.Locales.enUS = {
     DAY_YESTERDAY = "Yesterday %s",
 
     OPTION_WARN = "Warn me when I log in if there was a freeze",
+    OPTION_ALWAYS = "Measure always while I play",
     ADDON_LIST = "Addon list",
     ADDON_LIST_COMBAT = "AddonCheckup: the list of addons cannot be opened in combat.",
 

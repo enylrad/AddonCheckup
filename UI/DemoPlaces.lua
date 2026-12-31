@@ -4,7 +4,7 @@
     are written as the ones of the player, so what is seen is what there is.
 ------------------------------------------------------------------------------]]
 
-local _, ns = ...
+local ADDON_NAME, ns = ...
 local PlaceText = ns.PlaceText
 
 local HOUR = 3600 -- seconds
@@ -21,6 +21,7 @@ local ADDONS = {
     { name = "YetiHairdryer", cost = 0.05, before = 5100, after = 5100 },
     { name = "KoboldCandles", cost = 0.03, before = 1900, after = 1900 },
     { name = "OgreMath", cost = 0.01, before = 240, after = 240 },
+    { name = ADDON_NAME, cost = 0.008, before = 900, after = 900 }, -- what it was measured to take: docs/KNOWLEDGE.md
 }
 
 local PLACES = {
@@ -55,6 +56,16 @@ local PLACES = {
         fights = { { "Baron Snore", 600, 1080 }, { "The Alarm Clock", 1900, 2500 }, { "Mother Pillow", 4300, 5100 } },
     },
     { name = "Sleepy Meadow", kind = "none", hours = 98, seconds = 95, rate = 120, freezes = 0 },
+}
+
+local CURRENT = {
+    name = "Cactus Academy",
+    kind = "none",
+    hours = 0.1,
+    seconds = 344,
+    rate = 88,
+    freezes = 3,
+    addon = "GnollYoga",
 }
 
 local DemoPlaces = {}
@@ -133,4 +144,9 @@ function DemoPlaces:Build()
         texts[i] = PlaceText.Write(CreatePlace(line))
     end
     return texts
+end
+
+--- @return string place the one where the player is now
+function DemoPlaces:BuildCurrent()
+    return PlaceText.Write(CreatePlace(CURRENT))
 end

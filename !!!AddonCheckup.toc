@@ -20,6 +20,7 @@
 ## SavedVariables: AddonCheckupDB
 
 Core\Clock.lua
+Core\Database.lua
 Core\Profiler.lua
 Core\Freeze.lua
 Core\Tally.lua
@@ -34,7 +35,6 @@ Locales\ptBR.lua
 Locales\itIT.lua
 Core\Locale.lua
 
-Core\Database.lua
 Core\Log.lua
 Core\PlaceReport.lua
 Core\Report.lua
