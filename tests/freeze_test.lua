@@ -3,12 +3,12 @@ local test, equal, game = suite.test, suite.equal, suite.game
 
 --- Loads the addon and brings the character into the world. Returns Freeze, and a list that gets a line at the end.
 local function Enter()
-    game.addons = { "!!!SlowBoot", "GnollYoga", "OgreMath", "TrollDentist" }
+    game.addons = { "!!!AddonCheckup", "GnollYoga", "OgreMath", "TrollDentist" }
     local ns, finished = suite.load(), {}
     ns.Freeze:OnFinished(function()
         finished[#finished + 1] = "finished"
     end)
-    game.loadAddOn("!!!SlowBoot", 1)
+    game.loadAddOn("!!!AddonCheckup", 1)
     game.fire("PLAYER_LOGIN")
     game.fire("PLAYER_ENTERING_WORLD", true, false)
     return ns.Freeze, finished

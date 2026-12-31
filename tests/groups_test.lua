@@ -5,10 +5,10 @@ local QUIET_TIME = 3000
 
 --- Logs in without other addons, and opens the example.
 local function OpenDemo()
-    game.addons = { "!!!SlowBoot" }
+    game.addons = { "!!!AddonCheckup" }
     local ns = suite.login()
     game.quiet(QUIET_TIME)
-    _G.SlashCmdList.SLOWBOOT("demo")
+    _G.SlashCmdList.ADDONCHECKUP("demo")
     return ns
 end
 

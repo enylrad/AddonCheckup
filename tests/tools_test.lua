@@ -6,16 +6,16 @@ local SEARCH = "Search addon or creator"
 
 --- Logs in without other addons, and opens the example.
 local function OpenDemo()
-    game.addons = { "!!!SlowBoot" }
+    game.addons = { "!!!AddonCheckup" }
     local ns = suite.login()
     game.quiet(QUIET_TIME)
-    _G.SlashCmdList.SLOWBOOT("demo")
+    _G.SlashCmdList.ADDONCHECKUP("demo")
     return ns
 end
 
-test("without a filter it says how many addons there are and what SlowBoot took", function()
+test("without a filter it says how many addons there are and what AddonCheckup took", function()
     OpenDemo()
-    equal(screen.has("12 addons · SlowBoot took 0.0 ms"), true)
+    equal(screen.has("12 addons · AddonCheckup took 0.0 ms"), true)
 end)
 
 test("searching leaves the addons that match, and says what they add up to", function()
@@ -76,8 +76,8 @@ end)
 test("each time that the window opens every addon is there", function()
     OpenDemo()
     screen.choose("Filter", "Tuercas")
-    _G.SlashCmdList.SLOWBOOT("demo")
-    _G.SlashCmdList.SLOWBOOT("demo")
+    _G.SlashCmdList.ADDONCHECKUP("demo")
+    _G.SlashCmdList.ADDONCHECKUP("demo")
     equal(screen.has("GoblinTaxes"), true)
     equal(screen.has("Filter"), true)
 end)

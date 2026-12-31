@@ -4,7 +4,7 @@
     each test, so no test sees what another one left behind.
 ------------------------------------------------------------------------------]]
 
-local ADDON_NAME = "!!!SlowBoot"
+local ADDON_NAME = "!!!AddonCheckup"
 
 local readSource, addonFiles = ...
 local traceback = debug.traceback
@@ -38,7 +38,7 @@ end
 --- Logs the character in, with `saved` as the saved variables, and lets the loading screen go away. Every addon of
 --- game.addons loads in a millisecond. Returns the namespace.
 function suite.login(saved, isReload)
-    _G.SlowBootDB = saved
+    _G.AddonCheckupDB = saved
     local ns = suite.load()
     suite.game.loadAddOn(ADDON_NAME, 1)
     for _, name in ipairs(suite.game.addons) do

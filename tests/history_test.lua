@@ -6,7 +6,7 @@ local QUIET_TIME = 3000
 --- Logs in with GnollYoga freezing the game for so long, and waits for the end.
 local function LogIn(milliseconds, saved, isReload)
     game.restart()
-    game.addons = { "!!!SlowBoot", "GnollYoga", "OgreMath" }
+    game.addons = { "!!!AddonCheckup", "GnollYoga", "OgreMath" }
     local ns = suite.login(saved, isReload)
     game.frame(milliseconds, { GnollYoga = milliseconds })
     game.quiet(QUIET_TIME)
@@ -15,15 +15,15 @@ end
 
 test("each login is written down, also when the addon did nothing", function()
     LogIn(3000)
-    LogIn(400, _G.SlowBootDB)
-    local ns = LogIn(10, _G.SlowBootDB)
+    LogIn(400, _G.AddonCheckupDB)
+    local ns = LogIn(10, _G.AddonCheckupDB)
     equal(ns.History:Get("GnollYoga"), { 3000, 400, 0 })
     equal(ns.History:Get("OgreMath"), { 0, 0, 0 })
 end)
 
 test("a reload is not a login", function()
     LogIn(3000)
-    local ns = LogIn(500, _G.SlowBootDB, true)
+    local ns = LogIn(500, _G.AddonCheckupDB, true)
     equal(ns.History:Get("GnollYoga"), { 3000 })
 end)
 
@@ -56,7 +56,7 @@ test("the score falls with how long the game is frozen", function()
 end)
 
 test("the score of an addon is the one of what is usual, and the worst goes first", function()
-    game.addons = { "!!!SlowBoot", "GnollYoga", "OgreMath" }
+    game.addons = { "!!!AddonCheckup", "GnollYoga", "OgreMath" }
     local ns = suite.login({ history = { GnollYoga = { 1000, 1000, 0 }, OgreMath = { 0, 0, 9000 } } })
     local summary = ns.Report:Build()
     ns.History:Score(summary)

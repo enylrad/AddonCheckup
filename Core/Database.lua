@@ -1,9 +1,9 @@
 --[[----------------------------------------------------------------------------
-    SlowBoot - Database
-    Owns the saved variable SlowBootDB, which is one for the whole account.
+    AddonCheckup - Database
+    Owns the saved variable AddonCheckupDB, which is one for the whole account.
 
     Layout:
-      SlowBootDB = {
+      AddonCheckupDB = {
           schema = <number>,    -- shape of the data, for a later version that changes it
           isWarningOn = <bool>, -- whether the window opens by itself
           answers = { [addon] = "SKIP" or "WARN" }, -- what the player said of each one that froze the game
@@ -31,12 +31,12 @@ frame:SetScript("OnEvent", function(_, _, name)
         return
     end
     frame:UnregisterAllEvents()
-    db = type(SlowBootDB) == "table" and SlowBootDB or {}
+    db = type(AddonCheckupDB) == "table" and AddonCheckupDB or {}
     db.schema = db.schema or SCHEMA
     db.isWarningOn = db.isWarningOn ~= false
     db.answers = type(db.answers) == "table" and db.answers or {}
     db.history = type(db.history) == "table" and db.history or {}
-    SlowBootDB = db
+    AddonCheckupDB = db
     Database:UseSaved()
 end)
 

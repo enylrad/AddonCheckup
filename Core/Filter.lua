@@ -1,5 +1,5 @@
 --[[----------------------------------------------------------------------------
-    SlowBoot - Filter
+    AddonCheckup - Filter
     Which addons of a summary are seen, and what they add up to. The filter is
     not saved: each time that the window opens, every addon is there.
 ------------------------------------------------------------------------------]]

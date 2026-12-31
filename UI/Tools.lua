@@ -1,5 +1,5 @@
 --[[----------------------------------------------------------------------------
-    SlowBoot - Tools
+    AddonCheckup - Tools
     What is above the list: the box to search, the button to filter and the one
     to join the addons in groups. The menus are the ones of the game.
 ------------------------------------------------------------------------------]]

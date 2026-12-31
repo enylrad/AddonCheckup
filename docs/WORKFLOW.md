@@ -25,8 +25,8 @@ here.
 tests of the addon. `npm run format` formats the code. `./tools/setup.ps1` prepares a clone once.
 
 The rules of `.github/rulesets/` let nothing be merged into `develop` or `master` without the checks of the pull
-request. A change in those files changes nothing by itself: the owner applies them in GitHub. The `SlowBoot` artifact of
-a run is the addon as it would be published.
+request. A change in those files changes nothing by itself: the owner applies them in GitHub. The `AddonCheckup`
+artifact of a run is the addon as it would be published.
 
 ## Trying it in the game
 
@@ -39,6 +39,6 @@ loads **the branch that is checked out**: do not switch branches while trying on
 
 ## Taking a screenshot
 
-A screenshot never shows a real addon, which would be told off in public for a slow login. Type `/slowboot demo`: its
-addons do not exist, only the numbers of SlowBoot itself are true, and what is answered there is not saved. `/slowboot`
-goes back to the real ones.
+A screenshot never shows a real addon, which would be told off in public for a slow login. Type `/checkup demo`: its
+addons do not exist, only the numbers of AddonCheckup itself are true, and what is answered there is not saved.
+`/checkup` goes back to the real ones.

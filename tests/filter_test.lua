@@ -91,7 +91,7 @@ test("the sum is the one of the addons that are given", function()
 end)
 
 test("the creator is read without its colors, and the family is the one that the game says", function()
-    game.addons = { "!!!SlowBoot", "Murloc_Songs", "OgreMath" }
+    game.addons = { "!!!AddonCheckup", "Murloc_Songs", "OgreMath" }
     game.metadata = {
         Murloc_Songs = {
             Author = " |cffff0000Brasa|r|cnRED_FONT_COLOR:miga|r|TInterface\\Star:0|t ",

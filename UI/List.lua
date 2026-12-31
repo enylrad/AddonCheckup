@@ -1,5 +1,5 @@
 --[[----------------------------------------------------------------------------
-    SlowBoot - List
+    AddonCheckup - List
     The addons, one in each line, with their numbers. Under the one that is asked
     about there is a second line with the question, and under a skipped one the
     way to undo it. A group is a line that opens to show its addons.

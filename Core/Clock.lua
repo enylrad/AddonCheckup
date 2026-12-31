@@ -1,5 +1,5 @@
 --[[----------------------------------------------------------------------------
-    SlowBoot - Clock
+    AddonCheckup - Clock
     How long each addon takes to load.
 
     This is the first file of the first addon, so its frame hears each

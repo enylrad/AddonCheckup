@@ -3,7 +3,7 @@ local test, equal, game = suite.test, suite.equal, suite.game
 
 --- Logs in with a freeze of 5 seconds: 3 of GnollYoga in two frames, 0.4 of OgreMath, and 1.6 of the game.
 local function Freeze(saved)
-    game.addons = { "!!!SlowBoot", "GnollYoga", "OgreMath", "TrollDentist" }
+    game.addons = { "!!!AddonCheckup", "GnollYoga", "OgreMath", "TrollDentist" }
     local ns = suite.login(saved)
     game.frame(4000, { GnollYoga = 2500, OgreMath = 400 })
     game.frame(1000, { GnollYoga = 500 })
@@ -27,28 +27,28 @@ test("the freeze is shared out between the addons and the game", function()
 end)
 
 test("what the loading screen hides is not a freeze", function()
-    game.addons = { "!!!SlowBoot", "GnollYoga" }
+    game.addons = { "!!!AddonCheckup", "GnollYoga" }
     local ns = suite.load()
-    game.loadAddOn("!!!SlowBoot", 1)
+    game.loadAddOn("!!!AddonCheckup", 1)
     game.fire("PLAYER_ENTERING_WORLD", true, false)
     game.firstFrame({ GnollYoga = 900 })
     equal(ns.Report:Build().total, 0)
 end)
 
 test("an addon that only took long to load is there too", function()
-    game.addons = { "!!!SlowBoot", "TrollDentist" }
+    game.addons = { "!!!AddonCheckup", "TrollDentist" }
     local ns = suite.load()
-    game.loadAddOn("!!!SlowBoot", 1)
+    game.loadAddOn("!!!AddonCheckup", 1)
     game.loadAddOn("TrollDentist", 600)
     local summary = ns.Report:Build()
     ns.Report:Sort(summary, "load")
     equal(summary.addons[1], { name = "TrollDentist", freeze = 0, worst = 0, load = 600 })
 end)
 
-test("it tells what SlowBoot took, also in the frames that were not slow", function()
+test("it tells what AddonCheckup took, also in the frames that were not slow", function()
     local ns = suite.login()
-    game.frame(10, { ["!!!SlowBoot"] = 0.25 })
-    game.frame(2000, { ["!!!SlowBoot"] = 0.5 })
+    game.frame(10, { ["!!!AddonCheckup"] = 0.25 })
+    game.frame(2000, { ["!!!AddonCheckup"] = 0.5 })
     equal(ns.Report:Build().own, 0.75)
 end)
 
@@ -63,7 +63,7 @@ test("the memory is counted only when it is asked for, and once", function()
 end)
 
 test("more than a second frozen is worth a warning, and a second is not", function()
-    game.addons = { "!!!SlowBoot", "GnollYoga" }
+    game.addons = { "!!!AddonCheckup", "GnollYoga" }
     local ns = suite.login()
     game.frame(1000, { GnollYoga = 900 })
     equal(ns.Report:IsWorthWarning(ns.Report:Build()), false)
@@ -72,7 +72,7 @@ test("more than a second frozen is worth a warning, and a second is not", functi
 end)
 
 test("a freeze of the game alone is not worth a warning", function()
-    game.addons = { "!!!SlowBoot", "GnollYoga" }
+    game.addons = { "!!!AddonCheckup", "GnollYoga" }
     local ns = suite.login()
     game.frame(5000, { GnollYoga = 99 })
     equal(ns.Report:IsWorthWarning(ns.Report:Build()), false)
@@ -92,9 +92,9 @@ test("the skipped ones go last, whatever the order", function()
     local report, summary, database = Freeze()
     database:SetAnswer("GnollYoga", database.SKIP)
     report:Sort(summary, "freeze")
-    equal(Names(summary), { "OgreMath", "!!!SlowBoot", "TrollDentist", "GnollYoga" })
+    equal(Names(summary), { "OgreMath", "!!!AddonCheckup", "TrollDentist", "GnollYoga" })
     report:Sort(summary, "name")
-    equal(Names(summary), { "!!!SlowBoot", "OgreMath", "TrollDentist", "GnollYoga" })
+    equal(Names(summary), { "!!!AddonCheckup", "OgreMath", "TrollDentist", "GnollYoga" })
 end)
 
 test("it asks once about each heavy addon, the heaviest first", function()

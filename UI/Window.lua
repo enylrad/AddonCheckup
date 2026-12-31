@@ -1,5 +1,5 @@
 --[[----------------------------------------------------------------------------
-    SlowBoot - Window
+    AddonCheckup - Window
     How long the game was frozen, whose fault it was, and the list of the addons.
     It is created the first time that it is shown.
 ------------------------------------------------------------------------------]]
@@ -8,7 +8,7 @@ local _, ns = ...
 local Copy, Database, Filter, Format, L = ns.Copy, ns.Database, ns.Filter, ns.Format, ns.L
 local History, List, Pieces, Theme, Tools = ns.History, ns.List, ns.Pieces, ns.Theme, ns.Tools
 
-local FRAME_NAME = "SlowBootWindow" -- the game needs one to close it with Escape
+local FRAME_NAME = "AddonCheckupWindow" -- the game needs one to close it with Escape
 local WIDTH, HEIGHT = 600, 470
 local MARGIN = 14
 local TITLE_TOP, BAR_TOP, KEY_TOP, TOOLS_TOP, LIST_TOP = 34, 60, 80, 100, 130 -- from the top of the window
@@ -101,7 +101,7 @@ local function Create()
     window:RegisterForDrag("LeftButton")
     window:SetScript("OnDragStart", window.StartMoving)
     window:SetScript("OnDragStop", window.StopMovingOrSizing)
-    window.TitleContainer.TitleText:SetText("SlowBoot")
+    window.TitleContainer.TitleText:SetText("AddonCheckup")
     tinsert(UISpecialFrames, FRAME_NAME)
 
     local close = CreateFrame("Button", nil, window, Theme.CLOSE_BUTTON)

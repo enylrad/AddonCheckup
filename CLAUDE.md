@@ -1,10 +1,10 @@
-# SlowBoot
+# AddonCheckup
 
-SlowBoot is an addon for World of Warcraft: Forever and Retail. It tells the player which addons freeze the game when
-they log in, how long each one takes to load and how much memory it takes. It must weigh almost nothing itself, and do
-nothing at all once it has measured.
+AddonCheckup is an addon for World of Warcraft: Forever and Retail. It tells the player which addons freeze the game
+when they log in, how long each one takes to load and how much memory it takes. It must weigh almost nothing itself, and
+do nothing at all once it has measured.
 
-This file is about SlowBoot. The rules that hold in any repository of the owner (working together, code, git) are in
+This file is about AddonCheckup. The rules that hold in any repository of the owner (working together, code, git) are in
 `.claude/rules/general/`. Claude Code loads both; with another assistant, read them.
 
 ## Where things are
@@ -16,7 +16,7 @@ Read what the task needs, not everything.
 | Write Lua, or know what the addon never does | [.claude/rules/lua.md](.claude/rules/lua.md) |
 | Write or translate a text | [.claude/rules/texts.md](.claude/rules/texts.md) |
 | Write a test, or know what is checked where | [.claude/rules/tests.md](.claude/rules/tests.md) |
-| Know what loads, and in which order | [!!!SlowBoot.toc](!!!SlowBoot.toc) |
+| Know what loads, and in which order | [!!!AddonCheckup.toc](!!!AddonCheckup.toc) |
 | Follow the process, run the checks, try a change in the game | [docs/WORKFLOW.md](docs/WORKFLOW.md) |
 | Know what the game answered already, before asking the owner to try it | [docs/KNOWLEDGE.md](docs/KNOWLEDGE.md) |
 

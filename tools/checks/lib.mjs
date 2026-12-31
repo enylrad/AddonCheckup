@@ -7,7 +7,7 @@ import luaparse from 'luaparse';
 export const repositoryRoot = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 /** The folder of the addon in the game. It loads them by name, and the marks put this one before the others. */
-export const ADDON_NAME = '!!!SlowBoot';
+export const ADDON_NAME = '!!!AddonCheckup';
 export const TOC_FILE = `${ADDON_NAME}.toc`;
 
 /** Folders whose Lua is not the addon's own code. `.claude` can hold whole copies of the repository, in `worktrees`. */

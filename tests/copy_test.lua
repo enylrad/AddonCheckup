@@ -5,10 +5,10 @@ local QUIET_TIME = 3000
 
 --- Logs in without other addons, and opens the example.
 local function OpenDemo()
-    game.addons = { "!!!SlowBoot" }
+    game.addons = { "!!!AddonCheckup" }
     suite.login()
     game.quiet(QUIET_TIME)
-    _G.SlashCmdList.SLOWBOOT("demo")
+    _G.SlashCmdList.ADDONCHECKUP("demo")
 end
 
 test("the report has what the list shows, selected to be copied and without colors", function()
@@ -19,7 +19,7 @@ test("the report has what the list shows, selected to be copied and without colo
     equal(
         screen.selected,
         table.concat({
-            "SlowBoot · The game was frozen for 5.2 s when you logged in",
+            "AddonCheckup · The game was frozen for 5.2 s when you logged in",
             "2 of 12 addons · froze 0.66 s · load 0.12 s · 15.7 MB",
             "",
             "Freeze · Load · Memory · Score · Addon",
@@ -35,8 +35,8 @@ test("the report closes with its button, and with the window", function()
     screen.click("Close")
     equal(screen.has("Close"), false)
     screen.click("Copy report")
-    _G.SlashCmdList.SLOWBOOT("demo")
-    _G.SlashCmdList.SLOWBOOT("demo")
+    _G.SlashCmdList.ADDONCHECKUP("demo")
+    _G.SlashCmdList.ADDONCHECKUP("demo")
     equal(screen.has("Close"), false)
 end)
 

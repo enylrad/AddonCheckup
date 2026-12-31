@@ -1,4 +1,4 @@
--- SlowBoot - Spanish texts, the ones of Spain.
+-- AddonCheckup - Spanish texts, the ones of Spain.
 local _, ns = ...
 
 ns.Locales = ns.Locales or {}
@@ -28,7 +28,7 @@ ns.Locales.esES = {
     GRADE_FAIR = "Naranja: se nota",
     GRADE_GOOD = "Verde: apenas se nota",
 
-    SUM_ALL = "%d addons · SlowBoot gastó %s",
+    SUM_ALL = "%d addons · AddonCheckup gastó %s",
     SUM_SEEN = "%d de %d addons · congelaron %s · carga %s · %s",
 
     COLUMN_SCORE = "Nota",
@@ -64,10 +64,10 @@ ns.Locales.esES = {
 
     OPTION_WARN = "Avisar al entrar si hubo tirones",
 
-    COMMAND_MEASURING = "SlowBoot sigue midiendo. La ventana se abrirá al acabar.",
-    COMMAND_COMBAT = "SlowBoot: la ventana se abrirá cuando acabe el combate.",
-    COMMAND_NO_PROFILER = "SlowBoot: este juego no mide sus addons, así que no hay nada que mostrar.",
-    COMMAND_DEMO = "SlowBoot: esto es un ejemplo, y estos addons no existen. Escribe /slowboot para ver los tuyos.",
+    COMMAND_MEASURING = "AddonCheckup sigue midiendo. La ventana se abrirá al acabar.",
+    COMMAND_COMBAT = "AddonCheckup: la ventana se abrirá cuando acabe el combate.",
+    COMMAND_NO_PROFILER = "AddonCheckup: este juego no mide sus addons, así que no hay nada que mostrar.",
+    COMMAND_DEMO = "AddonCheckup: esto es un ejemplo, y estos addons no existen. Escribe /checkup para ver los tuyos.",
 
     DECIMAL_SEPARATOR = ",",
     UNIT_SECONDS = "%s s",

@@ -1,5 +1,5 @@
 --[[----------------------------------------------------------------------------
-    SlowBoot - Pieces
+    AddonCheckup - Pieces
     The small pieces that several parts of the window are made of.
 ------------------------------------------------------------------------------]]
 
