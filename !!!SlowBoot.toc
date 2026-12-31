@@ -9,8 +9,11 @@
 ## Category-esES: Herramientas de desarrollo
 ## Category-esMX: Herramientas de desarrollo
 ## IconTexture: Interface\Icons\INV_Misc_PocketWatch_01
+## SavedVariables: SlowBootDB
 
 Core\Clock.lua
 Core\Freeze.lua
+Core\Database.lua
+Core\Report.lua
 
 SlowBoot.lua

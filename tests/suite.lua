@@ -34,6 +34,19 @@ function suite.load()
     return ns
 end
 
+--- Logs the character in, with `saved` as the saved variables, and lets the loading screen go away. Returns the
+--- namespace.
+function suite.login(saved)
+    _G.SlowBootDB = saved
+    local ns = suite.load()
+    suite.game.loadAddOn(ADDON_NAME, 1)
+    suite.game.fire("PLAYER_LOGIN")
+    suite.game.fire("PLAYER_ENTERING_WORLD", true, false)
+    suite.game.fire("LOADING_SCREEN_DISABLED")
+    suite.game.frame(10)
+    return ns
+end
+
 --------------------------------------------------------------------------------
 -- Comparing
 --------------------------------------------------------------------------------

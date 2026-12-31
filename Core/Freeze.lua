@@ -13,7 +13,7 @@
     running.
 ------------------------------------------------------------------------------]]
 
-local _, ns = ...
+local ADDON_NAME, ns = ...
 
 -- In milliseconds.
 local SLOW_FRAME = 50 -- 20 frames per second: from here on it is noticed
@@ -28,6 +28,7 @@ local Freeze = {
     --   overall         the part of all the addons
     --   addons          { [name] = the part of each one }, without the ones that did nothing
     frames = {},
+    own = 0, -- milliseconds that this addon took while it measured
 }
 ns.Freeze = Freeze
 
@@ -70,9 +71,11 @@ local function Record(milliseconds, overall)
 end
 
 local function OnUpdate()
-    local overall = C_AddOnProfiler.GetOverallMetric(Enum.AddOnProfilerMetric.LastTime)
+    local profiler, lastTime = C_AddOnProfiler, Enum.AddOnProfilerMetric.LastTime
+    Freeze.own = Freeze.own + profiler.GetAddOnMetric(ADDON_NAME, lastTime)
+    local overall = profiler.GetOverallMetric(lastTime)
     -- The game does not say how long the first frame was, but it does say what the addons took of it.
-    local milliseconds = math.max(C_AddOnProfiler.GetApplicationMetric(Enum.AddOnProfilerMetric.LastTime), overall)
+    local milliseconds = math.max(profiler.GetApplicationMetric(lastTime), overall)
     if milliseconds > SLOW_FRAME then
         Record(milliseconds, overall)
         quiet = 0
