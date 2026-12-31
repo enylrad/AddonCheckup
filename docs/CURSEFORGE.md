@@ -6,6 +6,8 @@ You press _Enter World_, the loading screen goes away, and nothing moves for som
 
 🎮 **World of Warcraft: Forever and Retail** · 🌍 **English, Spanish, French, German, Portuguese and Italian** · _En español, más abajo_ ⬇️
 
+![The list of addons when you log in, with the one that froze the game](https://media.forgecdn.net/attachments/2569/287/1-at-login-png.png)
+
 _The addons in the pictures are made up._
 
 ***
@@ -30,6 +32,8 @@ _The addons in the pictures are made up._
 *   🧮 **The total, in one sentence**: how much memory all your addons use, and how much longer they make your login.
 
 ### ⚔️ While you play
+
+![What happened in a place, with its line of time](https://media.forgecdn.net/attachments/2569/289/3-what-happened-png.png)
 
 *   📍 **Each place apart**: dungeons, raids and the open world, with your FPS, your freezes and your network. The last ten are saved.
 *   📈 **A line of time** with every freeze and every boss. Click on a freeze to see who took each part of it.
@@ -87,6 +91,8 @@ Tell us in the comments. The text of the error helps a lot (turn errors on with 
 Entras con tu personaje, se va la pantalla de carga y durante unos segundos no se mueve nada. Alguno de tus addons está haciendo algo, pero ¿cuál? AddonCheckup carga antes que todos, los mide y te lo dice **con palabras fáciles**. También vigila **mientras juegas**, para que sepas quién estaba detrás de ese tirón en mitad de un jefe.
 
 🎮 **World of Warcraft: Forever y Retail** · 🌍 **Inglés, español, francés, alemán, portugués e italiano**
+
+🖼️ Las imágenes están más arriba, en inglés. El addon habla español.
 
 ***
 
