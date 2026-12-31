@@ -13,12 +13,11 @@
 ------------------------------------------------------------------------------]]
 
 local _, ns = ...
-local Freeze, Profiler = ns.Freeze, ns.Profiler
+local Freeze, Profiler, Tally = ns.Freeze, ns.Profiler, ns.Tally
 
 local MILLISECONDS_PER_SECOND = 1000
 local SECONDS_OF_RATE = 1
 local MAX_RATES = 120 -- of the line of the frame rate: a raid of three hours takes the same as a dungeon
-local LOW_SHARE = 0.05 -- the part of the seconds, the worst ones, that the low rate is of
 local MAX_FREEZES = 30 -- the longest ones of a place
 local LEAST_PART = 1 -- milliseconds of a freeze: an addon that took less is not to blame
 
@@ -33,22 +32,16 @@ ns.Play = Play
 
 local listeners = {}
 local place -- the one where the player is: see Play:OnPlaceFinished
-local before -- the averages of the game when it began to measure, or nil while it does not
 local isBehindScreen = true
 local frameCount = 0 -- since the login, as the averages of the game are since then
 local usual = SHORTEST_USUAL -- milliseconds of a frame
 local secondTime, secondFrames -- of the second that is going on
 local rateSum, rateCount -- of the point of the line that is not complete yet
-local secondsByRate -- { [frames per second] = how many seconds had it }
 
---- Calls `run` with each place that the player leaves. It has:
+--- Calls `run` with each place that the player leaves. It is a closed Tally, which also has:
 ---   id, name, kind   as GetInstanceInfo calls them: the kind is "none" in the world, "party" in a dungeon, "raid"...
 ---   startedAt        the time of the game
----   seconds, frames  that were measured
----   overall          milliseconds of each frame that all the addons took
----   costs            { [name] = milliseconds of each frame that it took }
 ---   rates            the line of the frame rate: each point is the average of `secondsPerRate`
----   lowRate          the average of the worst seconds, or nil if there was not a whole one
 ---   latency          { average, worst } in milliseconds, or nil if there was not a whole second
 ---   freezes          the longest ones, in order: { at, milliseconds, overall, addons = { [name] = its part } }
 ---   freezeCount      all of them
@@ -62,52 +55,18 @@ end
 
 local function StartPlace()
     local name, kind, _, _, _, _, _, id = GetInstanceInfo()
-    place = {
-        id = id,
-        name = name,
-        kind = kind,
-        startedAt = time(),
-        seconds = 0,
-        frames = 0,
-        overall = 0,
-        costs = {},
-        rates = {},
-        secondsPerRate = SECONDS_OF_RATE,
-        freezes = {},
-        freezeCount = 0,
-    }
-    secondTime, secondFrames, rateSum, rateCount, secondsByRate = 0, 0, 0, 0, {}
-end
-
-local function GetLowRate()
-    local rates, seconds = {}, 0
-    for rate, count in pairs(secondsByRate) do
-        rates[#rates + 1] = rate
-        seconds = seconds + count
-    end
-    if seconds == 0 then
-        return nil
-    end
-    table.sort(rates)
-    local worst = math.ceil(seconds * LOW_SHARE)
-    local left, sum = worst, 0
-    for _, rate in ipairs(rates) do
-        local taken = math.min(left, secondsByRate[rate])
-        left, sum = left - taken, sum + taken * rate
-    end
-    return sum / worst
+    place = Tally.New()
+    place.id, place.name, place.kind, place.startedAt = id, name, kind, time()
+    place.rates, place.secondsPerRate = {}, SECONDS_OF_RATE
+    place.freezes, place.freezeCount = {}, 0
+    secondTime, secondFrames, rateSum, rateCount = 0, 0, 0, 0
 end
 
 local function FinishPlace()
     if place.frames == 0 then
         return
     end
-    -- Until here they were sums.
-    place.overall = place.overall / place.frames
-    for name, taken in pairs(place.costs) do
-        place.costs[name] = taken / place.frames
-    end
-    place.lowRate = GetLowRate()
+    Tally.Close(place)
     for i = 1, #listeners do
         listeners[i](place)
     end
@@ -115,14 +74,6 @@ end
 
 local function ReadAverages()
     return { frame = frameCount, values = Profiler:Read(Enum.AddOnProfilerMetric.SessionAverageTime) }
-end
-
---- An average by its frames is a sum, and what one sum has more than another is what an addon took between them.
-local function AddCosts(after)
-    for name, average in pairs(after.values) do
-        local taken = average * after.frame - (before.values[name] or 0) * before.frame
-        place.costs[name] = (place.costs[name] or 0) + math.max(taken, 0)
-    end
 end
 
 --------------------------------------------------------------------------------
@@ -158,8 +109,7 @@ end
 
 local function FinishSecond()
     local rate = secondFrames / secondTime
-    local rounded = math.floor(rate + 0.5)
-    secondsByRate[rounded] = (secondsByRate[rounded] or 0) + 1
+    Tally.AddSecond(place, rate)
     AddRate(rate)
     AddLatency()
     secondTime, secondFrames = 0, 0
@@ -209,8 +159,8 @@ local function OnUpdate(_, elapsed)
     frameCount = frameCount + 1
     if not place or isBehindScreen then
         return
-    elseif not before then
-        before = ReadAverages() -- the last frame was still behind the screen, so it is not counted
+    elseif not Tally.IsRunning(place) then
+        Tally.Start(place, ReadAverages()) -- the last frame was still behind the screen, so it is not counted
         return
     end
     local milliseconds = elapsed * MILLISECONDS_PER_SECOND
@@ -220,8 +170,7 @@ local function OnUpdate(_, elapsed)
         AddFreeze(milliseconds, overall)
     end
     usual = math.max(usual + (math.min(milliseconds, longest) - usual) * WEIGHT_OF_LAST, SHORTEST_USUAL)
-    place.seconds, place.frames = place.seconds + elapsed, place.frames + 1
-    place.overall = place.overall + overall
+    Tally.AddFrame(place, elapsed, overall)
     secondTime, secondFrames = secondTime + elapsed, secondFrames + 1
     if secondTime >= SECONDS_OF_RATE then
         FinishSecond()
@@ -236,9 +185,8 @@ local EVENTS = {}
 
 function EVENTS.PLAYER_LEAVING_WORLD()
     isBehindScreen = true
-    if before then
-        AddCosts(ReadAverages())
-        before = nil
+    if place then
+        Tally.Stop(place, ReadAverages())
     end
 end
 

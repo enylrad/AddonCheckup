@@ -22,6 +22,7 @@
 Core\Clock.lua
 Core\Profiler.lua
 Core\Freeze.lua
+Core\Tally.lua
 Core\Play.lua
 
 Locales\enUS.lua
