@@ -31,6 +31,8 @@ local TIMES_THE_USUAL = 2
 local WEIGHT_OF_LAST = 0.1
 local SHORTEST_USUAL = Profiler.SLOW_FRAME / TIMES_THE_USUAL
 
+local LEAST_DIFFERENCE = 100 -- milliseconds: with less, the frames before the /reload cannot be told
+
 local Play = {}
 ns.Play = Play
 
@@ -38,7 +40,11 @@ local listeners = {}
 local place -- the one where the player is: see Play:OnPlaceFinished
 local fight -- the one of the boss that is going on, also behind a loading screen
 local isBehindScreen = true
-local frameCount = 0 -- since the login, as the average of all the addons is since then
+local frameCount = 0 -- since the login or the /reload
+local earlierFrames = 0 -- the ones before the /reload, which the averages of the game also have
+local first -- { frame, average }: what the average of all the addons was when the first place began
+local spent = 0 -- milliseconds that all the addons took since then
+local bestDifference = LEAST_DIFFERENCE -- the one that earlierFrames came from
 local usual = SHORTEST_USUAL -- milliseconds of a frame
 local secondTime, secondFrames -- of the second that is going on
 local rateSum, rateCount -- of the point of the line that is not complete yet
@@ -104,16 +110,32 @@ local function FinishPlace(memory)
     end
 end
 
+local function ReadAverageOfAll()
+    return C_AddOnProfiler.GetOverallMetric(Enum.AddOnProfilerMetric.SessionAverageTime)
+end
+
+--- The averages of the game go on after a /reload, and it does not say of how many frames they are. But an average that
+--- changes slowly while the addons take much more or much less than it says is of many frames. The further away that
+--- what they took is from what the average said, the surer.
+local function CountEarlierFrames()
+    local average = ReadAverageOfAll()
+    local frames = frameCount - first.frame
+    local difference = average * frames - spent
+    if math.abs(difference) > bestDifference and average ~= first.average then
+        bestDifference = math.abs(difference)
+        earlierFrames = math.max(difference / (first.average - average) - first.frame, 0)
+    end
+end
+
 --- The game shares out the time of each addon among more frames than the ones that went by, and does not say how many.
 --- But the average of all of them together is of the ones that went by, and it has to be the same time.
 local function ReadAverages()
-    local metric = Enum.AddOnProfilerMetric.SessionAverageTime
-    local values, sum = Profiler:Read(metric), 0
+    local values, sum = Profiler:Read(Enum.AddOnProfilerMetric.SessionAverageTime), 0
     for _, average in pairs(values) do
         sum = sum + average
     end
-    local total = C_AddOnProfiler.GetOverallMetric(metric) * frameCount
-    return { frames = sum > 0 and total / sum or frameCount, values = values }
+    local ratio = sum > 0 and ReadAverageOfAll() / sum or 1
+    return { frame = frameCount, ratio = ratio, values = values }
 end
 
 --------------------------------------------------------------------------------
@@ -163,6 +185,7 @@ local function FinishSecond()
     AddToEach(Tally.AddSecond, rate)
     AddRate(rate)
     AddLatency()
+    CountEarlierFrames()
     secondTime, secondFrames = 0, 0
 end
 
@@ -208,6 +231,7 @@ end
 
 local function StartMeasuring()
     local averages = ReadAverages()
+    first = first or { frame = frameCount, average = ReadAverageOfAll() }
     Tally.Start(place, averages)
     if InCombatLockdown() then
         Tally.Start(place.combat, averages)
@@ -216,13 +240,17 @@ end
 
 local function StopMeasuring()
     local averages = ReadAverages()
-    Tally.Stop(place, averages)
-    Tally.Stop(place.combat, averages)
+    Tally.Stop(place, averages, earlierFrames)
+    Tally.Stop(place.combat, averages, earlierFrames)
 end
 
 --- `elapsed` is how long the last frame took, which is the one that the game tells the time of.
 local function OnUpdate(_, elapsed)
+    local overall = C_AddOnProfiler.GetOverallMetric(Enum.AddOnProfilerMetric.LastTime)
     frameCount = frameCount + 1
+    if first then
+        spent = spent + overall
+    end
     if not place or isBehindScreen then
         return
     elseif not Tally.IsRunning(place) then
@@ -230,7 +258,6 @@ local function OnUpdate(_, elapsed)
         return
     end
     local milliseconds = elapsed * MILLISECONDS_PER_SECOND
-    local overall = C_AddOnProfiler.GetOverallMetric(Enum.AddOnProfilerMetric.LastTime)
     local longest = usual * TIMES_THE_USUAL
     if milliseconds > longest then
         AddFreeze(milliseconds, overall)
@@ -288,7 +315,7 @@ end
 
 function EVENTS.PLAYER_REGEN_ENABLED()
     if place and Tally.IsRunning(place.combat) then
-        Tally.Stop(place.combat, ReadAverages())
+        Tally.Stop(place.combat, ReadAverages(), earlierFrames)
     end
 end
 

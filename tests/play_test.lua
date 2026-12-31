@@ -77,6 +77,26 @@ test("what an addon took at the login does not count in the place that comes aft
     equal({ Round(dungeon.costs.GnollYoga), Round(dungeon.costs.OgreMath) }, { 1, 0.5 })
 end)
 
+test("after a /reload, what an addon took before it does not count", function()
+    game.addons = { "!!!AddonCheckup", "GnollYoga", "OgreMath" }
+    game.playedBefore(20000, { GnollYoga = 3, OgreMath = 0.1 })
+    local ns, places = suite.login(nil, true), {}
+    ns.Play:OnPlaceFinished(function(place)
+        places[#places + 1] = place
+    end)
+    game.quiet(3000)
+    Play(10, 50, { GnollYoga = 1, OgreMath = 0.5 })
+    game.setCombat(true)
+    Play(4, 50, { GnollYoga = 2, OgreMath = 4 })
+    game.setCombat(false)
+    game.travel(DUNGEON)
+    Play(10, 50, { GnollYoga = 0.5, OgreMath = 0.25 })
+    game.travel(WORLD)
+    local world, dungeon = places[1], places[2]
+    equal({ Round(world.combat.costs.GnollYoga), Round(world.combat.costs.OgreMath) }, { 2, 4 })
+    equal({ Round(dungeon.costs.GnollYoga), Round(dungeon.costs.OgreMath) }, { 0.5, 0.25 })
+end)
+
 test("a loading screen inside the same place does not finish it, and is not counted", function()
     local places = EnterDungeon()
     Play(2, 50, { GnollYoga = 2 })

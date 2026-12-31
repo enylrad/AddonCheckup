@@ -21,20 +21,24 @@ function Tally.New()
     return { seconds = 0, frames = 0, overall = 0, costs = {}, secondsByRate = {} }
 end
 
---- @param averages table { frames, values }: the average of each addon since the login, and of how many frames it is
+--- @param averages table { frame, ratio, values }: the average of each addon, the frame when it was read, and among how
+---   many times the frames that went by it is shared out
 function Tally.Start(tally, averages)
     tally.before = tally.before or averages
 end
 
 --- An average by its frames is a sum, and what one sum has more than another is what an addon took between them.
-function Tally.Stop(tally, averages)
+--- @param earlierFrames number the ones that the averages have from before the first frame
+function Tally.Stop(tally, averages, earlierFrames)
     local before, costs = tally.before, tally.costs
     if not before then
         return
     end
     tally.before = nil
+    local framesBefore = (earlierFrames + before.frame) * before.ratio
+    local framesAfter = (earlierFrames + averages.frame) * averages.ratio
     for name, average in pairs(averages.values) do
-        local taken = average * averages.frames - (before.values[name] or 0) * before.frames
+        local taken = average * framesAfter - (before.values[name] or 0) * framesBefore
         costs[name] = (costs[name] or 0) + math.max(taken, 0)
     end
 end
