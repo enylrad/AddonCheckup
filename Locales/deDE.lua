@@ -107,6 +107,11 @@ ns.Locales.deDE = {
     FOUND_LATENCY_SLOW = "Das Netzwerk war langsam: %s",
     FOUND_LATENCY_HELP = "Der schlimmste Moment: %s.",
     FOUND_NOTHING = "Zu diesem Moment gibt es nichts zu sagen.",
+    FOUND_SEE = "Ansehen",
+
+    FREEZE_TITLE = "Bei %s stand das Spiel %s still",
+    FREEZE_GAME = "Das Spiel selbst",
+    FREEZE_OTHERS = "Andere Addons",
 
     COLUMN_WHEN = "Wann",
     COLUMN_WHERE = "Wo",

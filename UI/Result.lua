@@ -5,7 +5,7 @@
 ------------------------------------------------------------------------------]]
 
 local _, ns = ...
-local Findings, Format, L = ns.Findings, ns.Format, ns.L
+local Findings, Format, FreezeParts, L = ns.Findings, ns.Format, ns.FreezeParts, ns.L
 local Pieces, PlaceReport, Theme = ns.Pieces, ns.PlaceReport, ns.Theme
 
 local MARGIN = 14
@@ -26,6 +26,7 @@ ns.Result = Result
 
 local page, moments
 local place, view -- the one that is seen, and the moment of it
+local freeze -- the one that is seen apart, or nil
 
 local function DescribeMoment(moment)
     if moment == PlaceReport.WHOLE then
@@ -52,13 +53,30 @@ local function GetValues()
     }
 end
 
+local function ShowBody()
+    if freeze then
+        Findings:Hide()
+        FreezeParts:Show(freeze)
+    else
+        FreezeParts:Hide()
+        Findings:Show(PlaceReport:GetFindings(place, view), view, function(finding)
+            return finding.freeze ~= nil
+        end)
+    end
+end
+
+local function SetFreeze(newFreeze)
+    freeze = newFreeze
+    ShowBody()
+end
+
 local function SetMoment(moment)
     view = PlaceReport:GetView(place, moment)
     moments:SetText(DescribeMoment(moment))
     for i, value in ipairs(GetValues()) do
         page.values[i]:SetText(value)
     end
-    Findings:Show(PlaceReport:GetFindings(place, view), view)
+    SetFreeze(nil)
 end
 
 local function FillMoments(_, menu)
@@ -104,7 +122,13 @@ function Result:Create(window, onBack)
     page = CreateFrame("Frame", nil, window)
     page:SetAllPoints()
     page:Hide()
-    local back = Pieces:AddButton(page, L.RESULT_BACK, onBack)
+    local back = Pieces:AddButton(page, L.RESULT_BACK, function()
+        if freeze then
+            SetFreeze(nil)
+        else
+            onBack()
+        end
+    end)
     back:SetPoint("TOPLEFT", MARGIN, -BACK_TOP)
     page.title = Pieces:AddText(page, Theme.TITLE_FONT, "LEFT")
     page.title:SetPoint("LEFT", back, "RIGHT", TITLE_GAP, 0)
@@ -119,7 +143,10 @@ function Result:Create(window, onBack)
     local body = CreateFrame("Frame", nil, page, Theme.INSET)
     body:SetPoint("TOPLEFT", MARGIN, -BODY_TOP)
     body:SetPoint("BOTTOMRIGHT", -MARGIN, FOOT_HEIGHT + SUM_HEIGHT)
-    Findings:Create(body)
+    Findings:Create(body, function(finding)
+        SetFreeze(finding.freeze)
+    end)
+    FreezeParts:Create(body)
 
     page.when = Pieces:AddText(page, Theme.TEXT_FONT, "LEFT")
     page.when:SetPoint("LEFT", page, "BOTTOMLEFT", MARGIN, FOOT_HEIGHT + SUM_HEIGHT / 2)

@@ -10,11 +10,12 @@ local MARGIN = 10
 local ROW_HEIGHT = 33 -- the six that there can be fit without scrolling
 local TITLE_TOP, HELP_TOP = 4, 18 -- from the top of the row
 local DOT_SIZE, DOT_GAP = 8, 10
+local LINK_ROOM = 70
 
 local Findings = {}
 ns.Findings = Findings
 
-local frame, empty
+local frame, empty, onSee
 local rows = {}
 
 --- How many of the freezes. When there were too many, only the longest are kept, and it says so.
@@ -85,32 +86,47 @@ local function CreateRow(position)
     local left = MARGIN + DOT_SIZE + DOT_GAP
     row.title = Pieces:AddText(row, Theme.TEXT_FONT, "LEFT")
     row.title:SetPoint("TOPLEFT", left, -TITLE_TOP)
-    row.title:SetPoint("RIGHT", -MARGIN, 0)
+    row.title:SetPoint("RIGHT", -LINK_ROOM, 0)
     row.help = Pieces:AddText(row, Theme.FAINT_FONT, "LEFT")
     row.help:SetPoint("TOPLEFT", left, -HELP_TOP)
-    row.help:SetPoint("RIGHT", -MARGIN, 0)
+    row.help:SetPoint("RIGHT", -LINK_ROOM, 0)
+    row.see = Pieces:AddLink(row, Theme.HEADER_FONT, function()
+        onSee(row.finding)
+    end)
+    row.see:SetPoint("RIGHT", -MARGIN, 0)
+    Pieces:SetLinkText(row.see, L.FOUND_SEE)
     rows[position] = row
     return row
 end
 
 --- @param findings table[] of PlaceReport:GetFindings
-function Findings:Show(findings, view)
+--- @param canSee function called with a finding: whether there is something more to see of it
+function Findings:Show(findings, view, canSee)
     for i, finding in ipairs(findings) do
         local row = rows[i] or CreateRow(i)
         local title, help = self:Describe(finding, view)
+        row.finding = finding
         row.dot:SetColorTexture(unpack(Theme.GRADES[finding.grade]))
         row.title:SetText(title)
         row.help:SetText(help)
+        row.see:SetShown(canSee(finding))
         row:Show()
     end
     for i = #findings + 1, #rows do
         rows[i]:Hide()
     end
     empty:SetShown(#findings == 0)
+    frame:Show()
+end
+
+function Findings:Hide()
+    frame:Hide()
 end
 
 --- Creates them inside `parent`, which they fill.
-function Findings:Create(parent)
+--- @param onSeen function called with the finding that the player wants to see more of
+function Findings:Create(parent, onSeen)
+    onSee = onSeen
     frame = CreateFrame("Frame", nil, parent)
     frame:SetAllPoints()
     empty = Pieces:AddText(frame, Theme.TEXT_FONT, "CENTER")
