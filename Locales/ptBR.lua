@@ -58,6 +58,10 @@ ns.Locales.ptBR = {
     SKIP_NOTE = "Ele não é motivo para avisar.",
     SKIP_UNDO = "Voltar a avisar",
 
+    COPY_BUTTON = "Copiar relatório",
+    COPY_HELP = "Pressione Ctrl+C para copiar o que a lista mostra.",
+    COPY_CLOSE = "Fechar",
+
     OPTION_WARN = "Avisar ao entrar se o jogo congelou",
 
     COMMAND_MEASURING = "O SlowBoot ainda está medindo. A janela abrirá no final.",

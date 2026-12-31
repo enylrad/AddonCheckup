@@ -58,6 +58,10 @@ ns.Locales.itIT = {
     SKIP_NOTE = "Non è un motivo per avvisare.",
     SKIP_UNDO = "Avvisa di nuovo",
 
+    COPY_BUTTON = "Copia resoconto",
+    COPY_HELP = "Premi Ctrl+C per copiare ciò che mostra la lista.",
+    COPY_CLOSE = "Chiudi",
+
     OPTION_WARN = "Avvisami all'accesso se il gioco si è bloccato",
 
     COMMAND_MEASURING = "SlowBoot sta ancora misurando. La finestra si aprirà alla fine.",

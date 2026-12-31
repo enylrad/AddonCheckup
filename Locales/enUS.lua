@@ -58,6 +58,10 @@ ns.Locales.enUS = {
     SKIP_NOTE = "It is not a reason to warn.",
     SKIP_UNDO = "Warn again",
 
+    COPY_BUTTON = "Copy report",
+    COPY_HELP = "Press Ctrl+C to copy what the list shows.",
+    COPY_CLOSE = "Close",
+
     OPTION_WARN = "Warn me when I log in if there was a freeze",
 
     COMMAND_MEASURING = "SlowBoot is still measuring. The window opens when it ends.",

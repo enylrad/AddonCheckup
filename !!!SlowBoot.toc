@@ -38,8 +38,10 @@ Core\Groups.lua
 
 UI\Theme.lua
 UI\Format.lua
+UI\Pieces.lua
 UI\Tools.lua
 UI\List.lua
+UI\Copy.lua
 UI\Window.lua
 UI\Demo.lua
 

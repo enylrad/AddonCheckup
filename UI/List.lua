@@ -10,11 +10,9 @@
 
 local _, ns = ...
 local Database, Filter, Format, Groups, History = ns.Database, ns.Filter, ns.Format, ns.Groups, ns.History
-local L, Report, Theme, Tools = ns.L, ns.Report, ns.Theme, ns.Tools
+local L, Pieces, Report, Theme, Tools = ns.L, ns.Pieces, ns.Report, ns.Theme, ns.Tools
 
 local ROW_HEIGHT, ANSWER_HEIGHT, HEADER_HEIGHT = 20, 26, 22
-local BUTTON_HEIGHT = 20
-local BUTTON_PADDING = 24 -- of a button, for its text
 local MARGIN = 6
 local SCROLL_BAR_ROOM = 20
 local GROUP_NAME = "%s %s (%d)" -- the sign, the name and how many addons
@@ -43,13 +41,6 @@ local headers = {}
 local sortedBy = "freeze"
 local biggest -- the longest freeze of a line, which fills it
 local opened = {} -- { [name of a group] = true }
-
-local function AddText(parent, font, align)
-    local text = parent:CreateFontString(nil, "ARTWORK", font)
-    text:SetJustifyH(align)
-    text:SetWordWrap(false)
-    return text
-end
 
 local function AddColor(parent, layer, color)
     local texture = parent:CreateTexture(nil, layer)
@@ -150,7 +141,7 @@ local function CreateRow(row)
     row.texts = {}
     ForEachColumn(function(column, left, right)
         if column.field then
-            local text = AddText(row, Theme.TEXT_FONT, column.align)
+            local text = Pieces:AddText(row, Theme.TEXT_FONT, column.align)
             PlaceInColumn(text, column, left, right)
             row.texts[column.field] = text
         end
@@ -205,17 +196,6 @@ end
 -- The line of the question, or of the way back
 --------------------------------------------------------------------------------
 
-local function AddButton(parent, onClick)
-    local button = CreateFrame("Button", nil, parent, Theme.BUTTON)
-    button:SetScript("OnClick", onClick)
-    return button
-end
-
-local function SetButtonText(button, text)
-    button:SetText(text)
-    button:SetSize(button:GetTextWidth() + BUTTON_PADDING, BUTTON_HEIGHT)
-end
-
 local function Answer(line, answer)
     Database:SetAnswer(line.addon.name, answer)
     List:Refresh()
@@ -224,16 +204,15 @@ end
 local function CreateAnswerRow(row)
     row.back = AddColor(row, "BACKGROUND", Theme.QUESTION)
     row.back:SetAllPoints()
-    row.warn = AddButton(row, function()
+    row.warn = Pieces:AddButton(row, L.SKIP_NO, function()
         Answer(row.line, Database.WARN)
     end)
     row.warn:SetPoint("RIGHT", -MARGIN, 0)
-    row.skip = AddButton(row, function()
+    row.skip = Pieces:AddButton(row, L.SKIP_YES, function()
         Answer(row.line, Database.SKIP)
     end)
     row.skip:SetPoint("RIGHT", row.warn, "LEFT", -MARGIN, 0)
-    SetButtonText(row.skip, L.SKIP_YES)
-    row.text = AddText(row, Theme.HEADER_FONT, "LEFT")
+    row.text = Pieces:AddText(row, Theme.HEADER_FONT, "LEFT")
     row.text:SetPoint("LEFT", MARGIN, 0)
     row.text:SetPoint("RIGHT", row.skip, "LEFT", -MARGIN, 0)
 end
@@ -246,7 +225,7 @@ local function FillAnswerRow(row, line)
     row.back:SetShown(line.isQuestion)
     row.skip:SetShown(line.isQuestion)
     row.text:SetText(line.isQuestion and L.SKIP_QUESTION or L.SKIP_NOTE)
-    SetButtonText(row.warn, line.isQuestion and L.SKIP_NO or L.SKIP_UNDO)
+    Pieces:SetButtonText(row.warn, line.isQuestion and L.SKIP_NO or L.SKIP_UNDO)
 end
 
 --------------------------------------------------------------------------------
@@ -321,7 +300,7 @@ local function AddHeader(parent, column, left, right)
     header:SetHeight(HEADER_HEIGHT)
     PlaceInColumn(header, column, left, right)
     header.field, header.title, header.help = column.field, column.title, column.help
-    header.label = AddText(header, Theme.HEADER_FONT, column.align)
+    header.label = Pieces:AddText(header, Theme.HEADER_FONT, column.align)
     header.label:SetPoint(column.align)
     header.label:SetText(L[column.title])
     header.arrow = header:CreateTexture(nil, "ARTWORK")
@@ -346,15 +325,14 @@ end
 local function CreateEmpty(parent)
     empty = CreateFrame("Frame", nil, parent)
     empty:SetAllPoints()
-    local text = AddText(empty, Theme.TEXT_FONT, "CENTER")
-    text:SetPoint("CENTER", 0, BUTTON_HEIGHT)
+    local text = Pieces:AddText(empty, Theme.TEXT_FONT, "CENTER")
+    text:SetPoint("CENTER", 0, Pieces.BUTTON_HEIGHT)
     text:SetText(L.FILTER_EMPTY)
-    local button = AddButton(empty, function()
+    local button = Pieces:AddButton(empty, L.FILTER_CLEAR, function()
         Tools:Clear()
         List:Refresh()
     end)
     button:SetPoint("TOP", text, "BOTTOM", 0, -EMPTY_GAP)
-    SetButtonText(button, L.FILTER_CLEAR)
 end
 
 --- Creates the list inside `parent`, which it fills.

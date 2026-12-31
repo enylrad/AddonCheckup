@@ -58,6 +58,10 @@ ns.Locales.esES = {
     SKIP_NOTE = "No cuenta para avisar.",
     SKIP_UNDO = "Volver a avisar",
 
+    COPY_BUTTON = "Copiar informe",
+    COPY_HELP = "Pulsa Ctrl+C para copiar lo que muestra la lista.",
+    COPY_CLOSE = "Cerrar",
+
     OPTION_WARN = "Avisar al entrar si hubo tirones",
 
     COMMAND_MEASURING = "SlowBoot sigue midiendo. La ventana se abrirá al acabar.",
