@@ -8,6 +8,7 @@
 ------------------------------------------------------------------------------]]
 
 local ADDON_NAME, ns = ...
+local TITLE = "AddonCheckup"
 local Clock, Database, Freeze, Profiler = ns.Clock, ns.Database, ns.Freeze, ns.Profiler
 
 -- In milliseconds.
@@ -90,6 +91,12 @@ function Report:IsWorthWarning(summary)
     return hasHeavyAddon and frozen > WARNING_TIME
 end
 
+--- What the player reads of an addon. The marks that make this one load the first look like an alarm.
+--- @param name string
+function Report:GetTitle(name)
+    return name == ADDON_NAME and TITLE or name
+end
+
 --- Whether the player skips an addon. A group is never skipped, although one of its addons can have its name.
 --- @param addon table of a summary, or a group: see Groups
 function Report:IsSkipped(addon)
@@ -115,7 +122,7 @@ function Report:Sort(summary, order)
             end
             return one[field] > other[field]
         end
-        return one.name < other.name
+        return self:GetTitle(one.name) < self:GetTitle(other.name)
     end)
 end
 

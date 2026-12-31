@@ -4,7 +4,7 @@
 ------------------------------------------------------------------------------]]
 
 local ADDON_NAME, ns = ...
-local Format, L, Pieces, Theme = ns.Format, ns.L, ns.Pieces, ns.Theme
+local Format, L, Pieces, Report, Theme = ns.Format, ns.L, ns.Pieces, ns.Report, ns.Theme
 
 local MARGIN = Pieces.LIST_MARGIN
 local LEAST_GROWTH = 512 -- kilobytes: less than this is not told
@@ -19,7 +19,7 @@ local COLUMNS = {
     { field = "share", title = "COLUMN_SHARE", help = { "HELP_SHARE" }, width = 56, align = "RIGHT" },
     { field = "count", title = "COLUMN_FREEZES", help = { "HELP_COUNT" }, width = 70, align = "RIGHT" },
     { field = "worst", title = "COLUMN_WORST", help = { "HELP_WORST" }, width = 66, align = "RIGHT" },
-    { field = "growth", title = "COLUMN_MEMORY", help = { "HELP_GROWTH" }, width = 110, align = "RIGHT" },
+    { field = "growth", title = "COLUMN_MEMORY", help = { "HELP_GROWTH" }, width = 96, align = "RIGHT" },
 }
 
 local PlaceAddons = {}
@@ -45,7 +45,7 @@ local function IsBefore(one, other)
             end
         end
     end
-    return one.name < other.name
+    return Report:GetTitle(one.name) < Report:GetTitle(other.name)
 end
 
 local function DescribeMemory(addon)
@@ -61,10 +61,11 @@ local function DescribeMemory(addon)
 end
 
 local function DescribeName(addon)
+    local title = Report:GetTitle(addon.name)
     if addon.name ~= ADDON_NAME then
-        return addon.name
+        return title
     end
-    return WITH_NOTE:format(addon.name, Format:Paint(L.ROW_OWN, Theme.FAINT_TEXT))
+    return WITH_NOTE:format(title, Format:Paint(L.ROW_OWN, Theme.FAINT_TEXT))
 end
 
 local function CreateRow(row)
@@ -102,7 +103,7 @@ end
 local function GetSeen(all)
     local seen = {}
     for _, addon in ipairs(all) do
-        if addon.name:lower():find(search, 1, true) then
+        if Report:GetTitle(addon.name):lower():find(search, 1, true) then
             seen[#seen + 1] = addon
         end
     end
@@ -157,7 +158,7 @@ function PlaceAddons:Describe(described, separator)
             Format:Percent(addon.share),
             addon.count,
             Format:Seconds(addon.worst, 2),
-            addon.name,
+            Report:GetTitle(addon.name),
         }, separator)
     end
     return lines

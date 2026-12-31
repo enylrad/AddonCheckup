@@ -89,7 +89,7 @@ ns.Locales.enUS = {
     CARD_RATE = "FPS on average",
     CARD_LOW = "FPS at the worst",
     CARD_FREEZES = "freezes",
-    CARD_SHARE = "taken by the addons",
+    CARD_SHARE = "for the addons",
     CARD_LATENCY = "of network",
 
     MOMENT_WHOLE = "The whole place",

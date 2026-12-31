@@ -26,7 +26,7 @@ test("the example shows none of the addons of the player, and tells the truth ab
     Command("demo")
     equal(screen.has("RealAddon"), false)
     equal(screen.has("MurlocKaraoke 2.2 s"), true)
-    equal(screen.getLine("!!!AddonCheckup").memory, "1.0 MB")
+    equal(screen.getLine("AddonCheckup").memory, "1.0 MB")
     equal(game.chat, { "AddonCheckup: this is an example, and these addons do not exist. Type /checkup to see yours." })
 end)
 

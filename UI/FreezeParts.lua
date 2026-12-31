@@ -4,7 +4,7 @@
 ------------------------------------------------------------------------------]]
 
 local _, ns = ...
-local Format, L, Pieces, Theme = ns.Format, ns.L, ns.Pieces, ns.Theme
+local Format, L, Pieces, Report, Theme = ns.Format, ns.L, ns.Pieces, ns.Report, ns.Theme
 
 local MARGIN = 10
 local TITLE_TOP, HELP_TOP, PARTS_TOP = 6, 20, 40
@@ -22,7 +22,7 @@ local rows = {}
 local function GetParts(freeze)
     local parts, named = {}, 0
     for name, taken in pairs(freeze.addons) do
-        parts[#parts + 1] = { name = name, milliseconds = taken, color = Theme.WORST_ADDON }
+        parts[#parts + 1] = { name = Report:GetTitle(name), milliseconds = taken, color = Theme.WORST_ADDON }
         named = named + taken
     end
     local others, game = freeze.overall - named, freeze.milliseconds - freeze.overall
