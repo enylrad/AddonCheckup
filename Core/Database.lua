@@ -22,6 +22,7 @@ local Database = {
 ns.Database = Database
 
 local db
+local answers, history -- the ones of the player, or the ones of the example
 
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("ADDON_LOADED")
@@ -36,7 +37,18 @@ frame:SetScript("OnEvent", function(_, _, name)
     db.answers = type(db.answers) == "table" and db.answers or {}
     db.history = type(db.history) == "table" and db.history or {}
     SlowBootDB = db
+    Database:UseSaved()
 end)
+
+--- Works with other answers and another history, which are never saved, until UseSaved.
+function Database:UseExample(exampleAnswers, exampleHistory)
+    answers, history = exampleAnswers, exampleHistory
+end
+
+--- Goes back to the ones of the player.
+function Database:UseSaved()
+    answers, history = db.answers, db.history
+end
 
 --- @return boolean
 function Database:IsWarningOn()
@@ -50,17 +62,17 @@ end
 
 --- @return table history what each addon froze the game in the last logins. What is written in it is saved
 function Database:GetHistory()
-    return db.history
+    return history
 end
 
 --- @param name string of an addon
 --- @return string|nil answer Database.SKIP, Database.WARN, or nil if the player has not said
 function Database:GetAnswer(name)
-    return db.answers[name]
+    return answers[name]
 end
 
 --- @param name string of an addon
 --- @param answer string Database.SKIP or Database.WARN
 function Database:SetAnswer(name, answer)
-    db.answers[name] = answer
+    answers[name] = answer
 end

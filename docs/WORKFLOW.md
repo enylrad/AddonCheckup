@@ -36,3 +36,9 @@ loads **the branch that is checked out**: do not switch branches while trying on
 - A new addon, or a new file in the TOC, needs the game to be restarted. Any other change loads with `/reload`.
 - `/console scriptErrors 1` shows the errors of Lua.
 - The game writes what is saved on `/reload` and on logout, and not before.
+
+## Taking a screenshot
+
+A screenshot never shows a real addon, which would be told off in public for a slow login. Type `/slowboot demo`: its
+addons do not exist, only the numbers of SlowBoot itself are true, and what is answered there is not saved. `/slowboot`
+goes back to the real ones.

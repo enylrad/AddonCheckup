@@ -40,6 +40,7 @@ ns.Locales.frFR = {
     COMMAND_MEASURING = "SlowBoot mesure encore. La fenêtre s'ouvrira à la fin.",
     COMMAND_COMBAT = "SlowBoot : la fenêtre s'ouvrira à la fin du combat.",
     COMMAND_NO_PROFILER = "SlowBoot : ce jeu ne mesure pas ses addons, il n'y a donc rien à montrer.",
+    COMMAND_DEMO = "SlowBoot : ceci est un exemple, et ces addons n'existent pas. Pour les vôtres : /slowboot.",
 
     DECIMAL_SEPARATOR = ",",
     UNIT_SECONDS = "%s s",

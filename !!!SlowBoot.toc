@@ -38,5 +38,6 @@ UI\Theme.lua
 UI\Format.lua
 UI\List.lua
 UI\Window.lua
+UI\Demo.lua
 
 SlowBoot.lua
