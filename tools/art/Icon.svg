@@ -1,0 +1,25 @@
+<!-- The icon of the addon. Media/Icon.tga is this at 32 pixels: every edge is on an even number, so that it falls on
+     a whole pixel. How it is written is in docs/WORKFLOW.md. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#1d3038"/>
+  <path d="M0 64L64 0V64Z" fill="#16252c"/>
+  <g fill="#cfe0dc">
+    <path d="M4 48V34A6 6 0 0 1 16 34V48Z"/>
+    <path d="M26 48V22A6 6 0 0 1 38 22V48Z"/>
+    <path d="M48 48V10A6 6 0 0 1 60 10V48Z"/>
+  </g>
+  <path d="M4 38H10V48H4Z" fill="#45b84f"/>
+  <path d="M10 38H16V48H10Z" fill="#36963f"/>
+  <path d="M26 28H32V48H26Z" fill="#f5a623"/>
+  <path d="M32 28H38V48H32Z" fill="#cf8512"/>
+  <path d="M48 12H54V48H48Z" fill="#e0321f"/>
+  <path d="M54 12H60V48H54Z" fill="#b32416"/>
+  <g fill="none" stroke="#070d10" stroke-width="2">
+    <path d="M3 47V34A7 7 0 0 1 17 34V47"/>
+    <path d="M25 47V22A7 7 0 0 1 39 22V47"/>
+    <path d="M47 47V10A7 7 0 0 1 61 10V47"/>
+  </g>
+  <path d="M2 46H62V60H2Z" fill="#070d10"/>
+  <path d="M4 48H60V58H4Z" fill="#d99a2b"/>
+  <path d="M4 48H60V52H4Z" fill="#f6cf6a"/>
+</svg>
