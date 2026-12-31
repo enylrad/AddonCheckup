@@ -40,6 +40,7 @@ ns.Locales.esES = {
     COMMAND_MEASURING = "SlowBoot sigue midiendo. La ventana se abrirá al acabar.",
     COMMAND_COMBAT = "SlowBoot: la ventana se abrirá cuando acabe el combate.",
     COMMAND_NO_PROFILER = "SlowBoot: este juego no mide sus addons, así que no hay nada que mostrar.",
+    COMMAND_DEMO = "SlowBoot: esto es un ejemplo, y estos addons no existen. Escribe /slowboot para ver los tuyos.",
 
     DECIMAL_SEPARATOR = ",",
     UNIT_SECONDS = "%s s",

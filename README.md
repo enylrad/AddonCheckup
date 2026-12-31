@@ -14,8 +14,8 @@ for more than a second, a window opens by itself, never in combat, and says:
 The first time that an addon is to blame, it asks whether to skip it in the check. A skipped addon is not a reason to
 warn, and it can be undone in the list. A `/reload` never opens the window by itself.
 
-`/slowboot` opens and closes the window at any moment. It speaks English, Spanish, French, German, Portuguese and
-Italian.
+`/slowboot` opens and closes the window at any moment, and `/slowboot demo` shows an example with addons that do not
+exist. It speaks English, Spanish, French, German, Portuguese and Italian.
 
 It is in development, and there is no published version yet.
 

@@ -40,6 +40,7 @@ ns.Locales.deDE = {
     COMMAND_MEASURING = "SlowBoot misst noch. Das Fenster öffnet sich danach.",
     COMMAND_COMBAT = "SlowBoot: Das Fenster öffnet sich nach dem Kampf.",
     COMMAND_NO_PROFILER = "SlowBoot: Dieses Spiel misst seine Addons nicht, daher gibt es nichts zu zeigen.",
+    COMMAND_DEMO = "SlowBoot: Dies ist ein Beispiel, und diese Addons gibt es nicht. Eure zeigt /slowboot.",
 
     DECIMAL_SEPARATOR = ",",
     UNIT_SECONDS = "%s s",
