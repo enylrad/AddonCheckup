@@ -24,6 +24,7 @@ to try something.** The other addons of the owner have a file like this one.
 | `LOADING_SCREEN_DISABLED` comes after `PLAYER_ENTERING_WORLD` and before the first `OnUpdate`, 1.3 and 2.1 seconds later | `Once` | The same | A `/reload` |
 | `LoadFirst` in the TOC is only for the addons of Blizzard | `Told` | [Wiki](https://warcraft.wiki.gg/wiki/TOC_format), among the restricted ones | |
 | `ADDON_LOADED` comes when all the files and the saved variables of an addon are loaded, then `PLAYER_LOGIN`, then `PLAYER_ENTERING_WORLD` | `Told` | The same wiki | When the loading screen goes away |
+| `PLAYER_LOGOUT` is the last event before the saved variables are written, on a logout and on a `/reload`. After a crash nothing is saved | `Told` | [Wiki](https://warcraft.wiki.gg/wiki/Saving_variables_between_game_sessions), read in a search on 2026-12-31 | That the averages of the game can still be read there |
 
 ## What the game measures
 
