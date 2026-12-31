@@ -37,6 +37,11 @@ to try something.** The other addons of the owner have a file like this one.
 | It also gives the same numbers for all the addons together and for the whole application | `Read` | The same | |
 | The time of the application is the one from a frame to the next, so the wait of the limit of frames counts | `Once` | The probe: it was the `elapsed` of `OnUpdate`, also in quiet frames | A very low limit |
 | The time goes to the addon that created the frame or the timer, whoever wrote the code that runs. So a library that several share is blamed on one of them | `Told` | [Wiki](https://warcraft.wiki.gg/wiki/API:C_AddOnProfiler.GetAddOnMetric) | |
+| The numbers are read also in combat, against a boss and in a raid: the restrictions on addons do not hide them, nor the frame rate, `GetNetStats` or `GetInstanceInfo` | `Solid` | A probe on 2026-12-31: in both games with each restriction forced, where 20 milliseconds wasted were told as 20.0, and in Retail against one real boss | A real boss in Forever |
+| **`SessionAverageTime` at two moments, each one by the frames that went by since the login, gives what an addon took between them.** It was 4 and 5 % over the real average | `Once` | The same probe in Retail, in two stretches of 2350 and 7906 frames, against the sum of `LastTime` in every frame | Forever, and after a `/reload` |
+| Looking at every addon once a second is no good for an average: it was 15, 24 and 39 % away | `Solid` | The same, three times in Forever | |
+| To add up in each frame and ask only for all the addons together takes 0.005 to 0.009 milliseconds of a frame, about 0.1 %. To ask for each addon in every frame takes 0.034 to 0.054 | `Solid` | The same in both games, with 65 and 106 addons loaded, in quiet and in combat | |
+| To ask once for each of 106 addons takes 0.04 to 0.05 milliseconds | `Once` | The same, in Retail | |
 | The numbers start again on `/reload` | `Told` | The same wiki. The source says "since application startup" | Which of the two is right |
 | The memory is only known after `UpdateAddOnMemoryUsage`, which counts every addon | `Read` | `Blizzard_AddOnList`, noted by OMW? on 2026-12-30 | How long it stops the game |
 

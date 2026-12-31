@@ -1,8 +1,8 @@
 # AddonCheckup
 
 AddonCheckup is an addon for World of Warcraft: Forever and Retail. It tells the player which addons freeze the game
-when they log in, how long each one takes to load and how much memory it takes. It must weigh almost nothing itself, and
-do nothing at all once it has measured.
+when they log in, how long each one takes to load and how much memory it takes. It also measures them while the player
+plays. It must weigh almost nothing itself: an addon that slows the game down has no right to blame others for it.
 
 This file is about AddonCheckup. The rules that hold in any repository of the owner (working together, code, git) are in
 `.claude/rules/general/`. Claude Code loads both; with another assistant, read them.

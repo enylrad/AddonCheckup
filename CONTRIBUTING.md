@@ -31,7 +31,7 @@ A small one that does one thing is read and answered soonest.
 What makes one easy to accept:
 
 - **One topic**, and about 400 lines at most. Formatting and renames go apart from logic.
-- **It weighs almost nothing**, and leaves nothing running once it has measured.
+- **It weighs almost nothing.** Only the measure of the play is always on, and it only adds up in each frame.
 - **Every new text is in all the languages the addon speaks.** Write the ones you know and say which are missing.
 - A fix for a fault comes with a test that shows it, in `tests/`. `npm run test:core` runs them, without the game.
 - **Nothing copied from another addon**, neither code nor data.

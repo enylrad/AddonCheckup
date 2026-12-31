@@ -67,7 +67,7 @@ test("what the loading screen hides is told apart, also in the frame where it go
     equal(hidden, { true, true, false })
 end)
 
-test("it ends after three seconds without a slow frame, and nothing is left running", function()
+test("it ends after three seconds without a slow frame, and only the measure of the play is left running", function()
     local _, finished = Enter()
     game.fire("LOADING_SCREEN_DISABLED")
     game.quiet(2000)
@@ -76,7 +76,7 @@ test("it ends after three seconds without a slow frame, and nothing is left runn
     equal(finished, {})
     game.quiet(10)
     equal(finished, { "finished" })
-    equal(game.countBusyWidgets(), 0)
+    equal(game.countBusyWidgets(), suite.ALWAYS_BUSY)
 end)
 
 test("a freeze that begins while it was quiet is not taken for the end", function()
