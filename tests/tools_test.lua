@@ -13,17 +13,23 @@ local function OpenDemo()
     return ns
 end
 
-test("without a filter it says how many addons there are and what AddonCheckup took", function()
-    OpenDemo()
-    equal(screen.has("12 addons · AddonCheckup took 0.0 ms"), true)
-end)
+test(
+    "without a filter it says what all the addons use, how much they delay the login and what AddonCheckup took",
+    function()
+        OpenDemo()
+        equal(
+            screen.has("Your 12 addons use 103.2 MB of memory and make your login 5.0 s longer. AddonCheckup: 0.0 ms"),
+            true
+        )
+    end
+)
 
 test("searching leaves the addons that match, and says what they add up to", function()
     OpenDemo()
     screen.write(SEARCH, "karaoke")
     equal(screen.has("GoblinTaxes"), false)
     equal(screen.getLine("MurlocKaraoke_Songs").order, 3, "after the first one and its question")
-    equal(screen.has("3 of 12 addons · froze 2.87 s · load 0.41 s · 47.1 MB"), true)
+    equal(screen.has("3 of your 12 addons use 47.1 MB of memory and make your login 3.3 s longer"), true)
     equal(screen.has("MurlocKaraoke 2.2 s"), true, "the bar is still the one of the whole login")
 end)
 

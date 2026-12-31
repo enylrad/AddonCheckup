@@ -20,7 +20,7 @@ test("the report has what the list shows, selected to be copied and without colo
         screen.selected,
         table.concat({
             "AddonCheckup · The game was frozen for 5.2 s when you logged in",
-            "2 of 12 addons · froze 0.66 s · load 0.12 s · 15.7 MB",
+            "2 of your 12 addons use 15.7 MB of memory and make your login 0.8 s longer",
             "",
             "Freeze · Load · Memory · Score · Addon",
             "0.54 s · 0.10 s · 14.2 MB · 61 · MurlocKaraoke_Songs",

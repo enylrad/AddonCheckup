@@ -61,15 +61,15 @@ local function DescribeFreeze(color)
     return L.WINDOW_FROZEN:format(color and Format:Paint(time, color) or time)
 end
 
---- What the addons of the list add up to.
+--- What the addons of the list add up to. Both times are a wait of the player: one behind the loading screen, and the
+--- other one with the game frozen.
 local function DescribeSum()
-    if not Filter:IsOn() then
-        return L.SUM_ALL:format(#seen, Format:Milliseconds(summary.own))
-    end
     local sum = Filter:Sum(seen)
-    local freeze, load, memory =
-        Format:Seconds(sum.freeze, 2), Format:Seconds(sum.load, 2), Format:Megabytes(sum.memory)
-    return L.SUM_SEEN:format(#seen, #summary.addons, freeze, load, memory)
+    local memory, delay = Format:Megabytes(sum.memory), Format:Seconds(sum.load + sum.freeze)
+    if not Filter:IsOn() then
+        return L.SUM_ALL:format(#seen, memory, delay, Format:Milliseconds(summary.own))
+    end
+    return L.SUM_SEEN:format(#seen, #summary.addons, memory, delay)
 end
 
 local function AddFoot()
