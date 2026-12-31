@@ -8,7 +8,7 @@
 ------------------------------------------------------------------------------]]
 
 local ADDON_NAME, ns = ...
-local Clock, Database, Freeze = ns.Clock, ns.Database, ns.Freeze
+local Clock, Database, Freeze, Profiler = ns.Clock, ns.Database, ns.Freeze, ns.Profiler
 
 -- In milliseconds.
 local WARNING_TIME = 1000 -- frozen from which the player is warned
@@ -57,9 +57,9 @@ end
 --- Writes in the summary the kilobytes of each addon. The game counts the ones of all of them, which stops it for some
 --- tenths of a second: only for when somebody is going to read it.
 function Report:CountMemory(summary)
-    UpdateAddOnMemoryUsage()
+    local memory = Profiler:CountMemory()
     for _, addon in ipairs(summary.addons) do
-        addon.memory = GetAddOnMemoryUsage(addon.name)
+        addon.memory = memory[addon.name] or 0
     end
 end
 

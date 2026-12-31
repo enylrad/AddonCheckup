@@ -20,6 +20,9 @@ local SECONDS_OF_RATE = 1
 local MAX_RATES = 120 -- of the line of the frame rate: a raid of three hours takes the same as a dungeon
 local MAX_FREEZES = 30 -- the longest ones of a place
 local MAX_FIGHTS = 20 -- the last ones of a place
+
+-- To count the memory makes a loading screen some tenths of a second longer, so it is done only where it is worth it.
+local HAS_MEMORY = { party = true, raid = true }
 local LEAST_PART = 1 -- milliseconds of a freeze: an addon that took less is not to blame
 
 -- For who always plays with slow frames, a freeze is much longer than the usual frame. The usual one follows the last
@@ -51,6 +54,8 @@ local rateSum, rateCount -- of the point of the line that is not complete yet
 ---   combat           a closed Tally of all its combats together
 ---   fights           the last bosses, in order: closed Tallies with name, from and to, which are seconds of the place,
 ---                    and isWon, or nil if the player left before the end
+---   memory           { before, after }: the kilobytes of each addon by its name when the player came in and when they
+---                    left. Only of a dungeon or a raid, and nil if the player logged in there
 function Play:OnPlaceFinished(run)
     listeners[#listeners + 1] = run
 end
@@ -59,13 +64,15 @@ end
 -- The place
 --------------------------------------------------------------------------------
 
-local function StartPlace()
+--- @param memory table|nil the one of each addon, if it was counted
+local function StartPlace(memory)
     local name, kind, _, _, _, _, _, id = GetInstanceInfo()
     place = Tally.New()
     place.id, place.name, place.kind, place.startedAt = id, name, kind, time()
     place.rates, place.secondsPerRate = {}, SECONDS_OF_RATE
     place.freezes, place.freezeCount = {}, 0
     place.combat, place.fights = Tally.New(), {}
+    place.memory = memory and HAS_MEMORY[kind] and { before = memory } or nil
     secondTime, secondFrames, rateSum, rateCount = 0, 0, 0, 0
 end
 
@@ -83,13 +90,16 @@ local function FinishFight(isWon)
     fight = nil
 end
 
-local function FinishPlace()
+local function FinishPlace(memory)
     FinishFight()
     if place.frames == 0 then
         return
     end
     Tally.Close(place)
     Tally.Close(place.combat)
+    if place.memory then
+        place.memory.after = memory
+    end
     for i = 1, #listeners do
         listeners[i](place)
     end
@@ -237,11 +247,13 @@ end
 
 --- It also comes with a loading screen inside the same place, which goes on then.
 function EVENTS.PLAYER_ENTERING_WORLD()
-    local id = select(8, GetInstanceInfo())
-    if place and place.id ~= id then
-        FinishPlace()
-        StartPlace()
+    local _, kind, _, _, _, _, _, id = GetInstanceInfo()
+    if not place or place.id == id then
+        return
     end
+    local memory = (place.memory or HAS_MEMORY[kind]) and Profiler:CountMemory() or nil
+    FinishPlace(memory)
+    StartPlace(memory)
 end
 
 function EVENTS.LOADING_SCREEN_DISABLED()
@@ -281,5 +293,7 @@ if C_AddOnProfiler.IsEnabled() then
         EVENTS[event](...)
     end)
     frame:SetScript("OnUpdate", OnUpdate)
-    Freeze:OnFinished(StartPlace)
+    Freeze:OnFinished(function()
+        StartPlace()
+    end)
 end

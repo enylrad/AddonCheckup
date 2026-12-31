@@ -43,7 +43,10 @@ to try something.** The other addons of the owner have a file like this one.
 | To add up in each frame and ask only for all the addons together takes 0.005 to 0.009 milliseconds of a frame, about 0.1 %. To ask for each addon in every frame takes 0.034 to 0.054 | `Solid` | The same in both games, with 65 and 106 addons loaded, in quiet and in combat | |
 | To ask once for each of 106 addons takes 0.04 to 0.05 milliseconds | `Once` | The same, in Retail | |
 | The numbers start again on `/reload` | `Told` | The same wiki. The source says "since application startup" | Which of the two is right |
-| The memory is only known after `UpdateAddOnMemoryUsage`, which counts every addon | `Read` | `Blizzard_AddOnList`, noted by OMW? on 2026-12-30 | How long it stops the game |
+| The memory is only known after `UpdateAddOnMemoryUsage`, which counts every addon and stops the game while it does: 97 to 119 milliseconds with 65 addons loaded, and 167 to 226 with 106 | `Solid` | A probe on 2026-12-31, eight times in Forever and four in Retail | |
+| Counted in `PLAYER_ENTERING_WORLD` it is behind the loading screen, which was 1.2 to 2.1 seconds from going away, some 0.2 more than without it | `Solid` | The same, in four of eight loading screens of Retail | Forever |
+| `EncounterAverageTime`, read in `ENCOUNTER_END`, is the average of each addon in that boss | `Once` | The same, against one boss in Retail: 7 % away from what `SessionAverageTime` gives for it | Forever, and read after a loading screen |
+| The name of the boss is read in `ENCOUNTER_START` and `ENCOUNTER_END`, with the restrictions on addons on | `Once` | The same boss | Forever |
 
 ## What an addon says of itself
 

@@ -3,6 +3,8 @@ local test, equal, game = suite.test, suite.equal, suite.game
 
 local WORLD = { name = "Azeroth", kind = "none", id = 0 }
 local DUNGEON = { name = "The Sunken Kitchen", kind = "party", id = 36 }
+local RAID = { name = "The Great Pantry", kind = "raid", id = 409 }
+local OTHER_WORLD = { name = "Outland", kind = "none", id = 530 }
 
 --- Logs in, waits for the end of that measure and goes into the dungeon. Returns the places that are finished later.
 local function EnterDungeon()
@@ -235,6 +237,46 @@ test("only the last twenty bosses are kept", function()
     end
     local fights = Leave(places).fights
     equal({ #fights, fights[1].name, fights[20].name }, { 20, "Cook 3", "Cook 22" })
+end)
+
+test("the memory of a dungeon is the one when the player came in and when they left", function()
+    game.memory = { GnollYoga = 1000, OgreMath = 500 }
+    local places = EnterDungeon()
+    Play(1, 50)
+    game.memory = { GnollYoga = 5000, OgreMath = 400 }
+    equal(Leave(places).memory, {
+        before = { GnollYoga = 1000, OgreMath = 500 },
+        after = { GnollYoga = 5000, OgreMath = 400 },
+    })
+end)
+
+test("the memory is counted only when entering and leaving a dungeon or a raid, once each time", function()
+    local places = EnterDungeon()
+    equal(game.memoryCounts, 1)
+    Play(1, 50)
+    game.travel(DUNGEON)
+    equal(game.memoryCounts, 1)
+    game.travel(RAID)
+    equal(game.memoryCounts, 2)
+    Play(1, 50)
+    game.travel(WORLD)
+    equal(game.memoryCounts, 3)
+    Play(1, 50)
+    game.travel(OTHER_WORLD)
+    equal(game.memoryCounts, 3)
+    equal(places[3].memory, nil)
+end)
+
+test("who logs in inside a dungeon has no memory to compare, so it is not counted", function()
+    game.addons = { "!!!AddonCheckup", "GnollYoga" }
+    game.place = DUNGEON
+    local ns, places = suite.login(), {}
+    ns.Play:OnPlaceFinished(function(place)
+        places[#places + 1] = place
+    end)
+    game.quiet(4000)
+    game.travel(WORLD)
+    equal({ places[1].name, places[1].memory, game.memoryCounts }, { "The Sunken Kitchen", nil, 0 })
 end)
 
 test("a place that is over before the first frame is not told", function()
