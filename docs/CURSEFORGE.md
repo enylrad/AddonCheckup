@@ -6,8 +6,6 @@ You press _Enter World_, the loading screen goes away, and nothing moves for som
 
 🎮 **World of Warcraft: Forever and Retail** · 🌍 **English, Spanish, French, German, Portuguese and Italian** · _En español, más abajo_ ⬇️
 
-🧪 **This is a beta.** Everything is there, and it needs people to try it. Tell us what is wrong!
-
 _The addons in the pictures are made up._
 
 ***
@@ -89,8 +87,6 @@ Tell us in the comments. The text of the error helps a lot (turn errors on with 
 Entras con tu personaje, se va la pantalla de carga y durante unos segundos no se mueve nada. Alguno de tus addons está haciendo algo, pero ¿cuál? AddonCheckup carga antes que todos, los mide y te lo dice **con palabras fáciles**. También vigila **mientras juegas**, para que sepas quién estaba detrás de ese tirón en mitad de un jefe.
 
 🎮 **World of Warcraft: Forever y Retail** · 🌍 **Inglés, español, francés, alemán, portugués e italiano**
-
-🧪 **Esto es una beta.** Está todo, y hace falta gente que lo pruebe. ¡Cuéntanos qué falla!
 
 ***
 

@@ -4,18 +4,15 @@
 ask the owner before publishing**: pushing a `v*` tag uploads the addon to CurseForge within seconds, and a published
 file cannot be taken back.
 
-**The first version to be published is 1.0.0-beta.1.** Version 0.1.0 is the one of the development: it has no tag, no
-release and no file on CurseForge.
-
-**A beta** is written `1.0.0-beta.1`, and the next one `1.0.0-beta.2`. The word in the tag is what makes the packager
+**A beta** is written `1.1.0-beta.1`, and the next one `1.1.0-beta.2`. The word in the tag is what makes the packager
 upload it as a beta, which the CurseForge app gives only to who chose to get them, and which GitHub shows as a
-*Pre-release*. It takes the same steps as any other version. The notes of 1.0.0 will tell everything again, because who
+*Pre-release*. It takes the same steps as any other version. The notes of 1.1.0 then tell everything again, because who
 never had a beta reads only those. While the newest version is a beta, the README and [CURSEFORGE.md](CURSEFORGE.md)
 say so.
 
-## Before the first one
+## The project on CurseForge
 
-Only the owner can do this, once:
+Only the owner can do this, and once, before the first version:
 
 1. Create the project on CurseForge, for World of Warcraft, and give its number. It goes in the TOC, in a line
    `## X-Curse-Project-ID: <number>`: without it the release stops. Its automatic packaging stays off, because
