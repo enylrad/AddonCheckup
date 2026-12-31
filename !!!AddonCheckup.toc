@@ -16,7 +16,7 @@
 ## Category-deDE: Entwicklungswerkzeuge
 ## Category-ptBR: Ferramentas de desenvolvimento
 ## Category-itIT: Strumenti di sviluppo
-## IconTexture: Interface\Icons\INV_Misc_PocketWatch_01
+## IconTexture: Interface\AddOns\!!!AddonCheckup\Media\Icon
 ## SavedVariables: AddonCheckupDB
 
 Core\Clock.lua
