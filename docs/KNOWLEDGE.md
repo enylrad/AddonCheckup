@@ -40,6 +40,13 @@ to try something.** The other addons of the owner have a file like this one.
 | The numbers start again on `/reload` | `Told` | The same wiki. The source says "since application startup" | Which of the two is right |
 | The memory is only known after `UpdateAddOnMemoryUsage`, which counts every addon | `Read` | `Blizzard_AddOnList`, noted by OMW? on 2026-12-30 | How long it stops the game |
 
+## What an addon says of itself
+
+| Fact | Proof | How it was tried | Not covered |
+| --- | --- | --- | --- |
+| `C_AddOns.GetAddOnMetadata(name, "Group")` is the family of an addon. The game sets it by itself for the ones with similar names and dependencies, and it is their own name for the others | `Read` | The comment in `AddonList_Update` of `Blizzard_AddOnList`, the same in both games | How it decides that two names are similar |
+| `Author` can be missing, name several people, and have the codes that paint a text | `Solid` | The TOC of the 130 addons of a Retail and the 69 of a Forever, on 2026-12-31: 27 and 18 have none, 12 and 6 name several, and the longest has 99 letters | |
+
 ## The interface
 
 | Fact | Proof | How it was tried | Not covered |

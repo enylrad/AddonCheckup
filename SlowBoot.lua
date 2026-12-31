@@ -20,6 +20,7 @@ local function Open()
     Database:UseSaved()
     local summary = Report:Build()
     Report:CountMemory(summary)
+    Report:Describe(summary)
     History:Score(summary)
     Window:Show(summary)
 end

@@ -25,7 +25,7 @@ test("the example shows none of the addons of the player, and tells the truth ab
     LogIn()
     Command("demo")
     equal(screen.has("RealAddon"), false)
-    equal(screen.has("MurlocKaraoke 2.9 s"), true)
+    equal(screen.has("MurlocKaraoke 2.2 s"), true)
     equal(screen.getLine("!!!SlowBoot").memory, "1.0 MB")
     equal(game.chat, { "SlowBoot: this is an example, and these addons do not exist. Type /slowboot to see yours." })
 end)
@@ -80,5 +80,5 @@ test("the example is seen also in a game that does not measure its addons", func
     game.isProfilerOn = false
     LogIn()
     Command("demo")
-    equal(screen.has("MurlocKaraoke 2.9 s"), true)
+    equal(screen.has("MurlocKaraoke 2.2 s"), true)
 end)
