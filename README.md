@@ -27,3 +27,10 @@ Once after cloning, install the tools and turn on the git hooks (needs Node.js, 
 
 `npm run check` runs every check. How a change is made is in [docs/WORKFLOW.md](docs/WORKFLOW.md), and what the game
 answers is in [docs/KNOWLEDGE.md](docs/KNOWLEDGE.md).
+
+## License
+
+GNU Lesser General Public License v3.0 (LGPL-3.0). See [LICENSE](LICENSE) for the LGPL terms and [COPYING](COPYING) for
+the GNU GPL v3 they build on.
+
+World of Warcraft belongs to Blizzard Entertainment. This addon is not made or endorsed by Blizzard.
