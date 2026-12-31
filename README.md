@@ -45,9 +45,11 @@ freeze and every boss: a click on a freeze tells who took each part of it, and o
 at the whole place, only at its combats, out of them, or at each boss, and see it addon by addon. All of it can be
 copied as a text.
 
-It is in development, and there is no published version yet.
-
 ## Install
+
+From CurseForge, where it is called AddonCheckup, or with the zip of the
+[last version](https://github.com/enylrad/AddonCheckup/releases/latest), unpacked in the `Interface\AddOns` folder of the
+game.
 
 From a clone, link it into both games:
 

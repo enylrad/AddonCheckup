@@ -8,7 +8,7 @@
 ## Notes-ptBR: Diz quais addons congelam o jogo ao entrar e quanto pesa cada um.
 ## Notes-itIT: Ti dice quali addon bloccano il gioco all'accesso e quanto pesa ciascuno.
 ## Author: enylrad
-## Version: 0.1.0
+## Version: 1.0.0
 ## Category: Development Tools
 ## Category-esES: Herramientas de desarrollo
 ## Category-esMX: Herramientas de desarrollo
