@@ -4,18 +4,18 @@ local test, equal, game, screen = suite.test, suite.equal, suite.game, suite.scr
 local QUIET_TIME = 3000
 local QUESTION = "Skip this addon in the check?"
 
---- Logs in with a freeze of 5 seconds: 3 of Attune, 0.4 of Pawn, and 1.6 of the game. `options` can have what was
---- saved, whether it is a /reload, and a function to call before the measure ends.
+--- Logs in with a freeze of 5 seconds: 3 of GnollYoga, 0.4 of OgreMath, and 1.6 of the game. `options` can have what
+--- was saved, whether it is a /reload, and a function to call before the measure ends.
 local function LogIn(options)
     options = options or {}
-    game.addons = { "!!!SlowBoot", "Attune", "Pawn", "WIM" }
-    game.memory = { Attune = 2048, Pawn = 512 }
+    game.addons = { "!!!SlowBoot", "GnollYoga", "OgreMath", "TrollDentist" }
+    game.memory = { GnollYoga = 2048, OgreMath = 512 }
     local ns = suite.login(options.saved, options.isReload)
     if options.before then
         options.before()
     end
-    game.frame(4000, { Attune = 2500, Pawn = 400 })
-    game.frame(1000, { Attune = 500 })
+    game.frame(4000, { GnollYoga = 2500, OgreMath = 400 })
+    game.frame(1000, { GnollYoga = 500 })
     game.quiet(QUIET_TIME)
     return ns
 end
@@ -27,7 +27,7 @@ end
 test("after a freeze it says how long it was and whose fault it was", function()
     LogIn()
     equal(screen.has("The game was frozen for |cffff594c5.0 s|r when you logged in"), true)
-    equal(screen.has("Attune 3.0 s"), true)
+    equal(screen.has("GnollYoga 3.0 s"), true)
     equal(screen.has("Other addons 0.4 s"), true)
     equal(screen.has("The game itself 1.6 s"), true)
 end)
@@ -35,23 +35,23 @@ end)
 test("each addon has its numbers, the worst first", function()
     LogIn()
     equal(
-        screen.getLine("Attune"),
-        { order = 1, score = "31", name = "Attune", freeze = "3.00 s", load = "0.00 s", memory = "2.0 MB" }
+        screen.getLine("GnollYoga"),
+        { order = 1, score = "31", name = "GnollYoga", freeze = "3.00 s", load = "0.00 s", memory = "2.0 MB" }
     )
-    equal(screen.getLine("Pawn").order, 3, "after the question")
-    equal(screen.getLine("Pawn").score, "66")
+    equal(screen.getLine("OgreMath").order, 3, "after the question")
+    equal(screen.getLine("OgreMath").score, "66")
 end)
 
 test("the numbers are written as in the language of the player", function()
     game.locale = "esES"
     LogIn()
-    equal(screen.getLine("Attune").freeze, "3,00 s")
+    equal(screen.getLine("GnollYoga").freeze, "3,00 s")
     equal(screen.has("El propio juego 1,6 s"), true)
 end)
 
 test("the last logins are told apart by their color, and a missing one too", function()
-    local ns = LogIn({ saved = { history = { Attune = { 0, 500 } } } })
-    local _, row = screen.getLine("Attune")
+    local ns = LogIn({ saved = { history = { GnollYoga = { 0, 500 } } } })
+    local _, row = screen.getLine("GnollYoga")
     local colors = {}
     for i, login in ipairs(row.logins) do
         colors[i] = login.color
@@ -65,41 +65,41 @@ test("clicking a column orders by it", function()
     screen.click("Addon")
     equal(screen.getLine("!!!SlowBoot").order, 1)
     screen.click("Memory")
-    equal(screen.getLine("Attune").order, 1)
+    equal(screen.getLine("GnollYoga").order, 1)
 end)
 
 test("a skipped addon goes last and faint, and the next one is asked about", function()
     local ns = LogIn()
     equal(screen.has(QUESTION), true)
     screen.click("Skip")
-    equal(ns.Database:GetAnswer("Attune"), "SKIP")
-    equal(screen.getLine("Pawn").order, 1)
-    equal(screen.getLine("Attune (skipped)").order, 5)
-    equal(screen.getColor("Attune (skipped)"), ns.Theme.FAINT_TEXT)
-    equal(screen.has(QUESTION), true, "about Pawn")
+    equal(ns.Database:GetAnswer("GnollYoga"), "SKIP")
+    equal(screen.getLine("OgreMath").order, 1)
+    equal(screen.getLine("GnollYoga (skipped)").order, 5)
+    equal(screen.getColor("GnollYoga (skipped)"), ns.Theme.FAINT_TEXT)
+    equal(screen.has(QUESTION), true, "about OgreMath")
     screen.click("Keep warning")
-    equal(ns.Database:GetAnswer("Pawn"), "WARN")
+    equal(ns.Database:GetAnswer("OgreMath"), "WARN")
     equal(screen.has(QUESTION), false)
 end)
 
 test("skipping is undone in its own line, and it does not ask again", function()
-    local ns = LogIn({ saved = { answers = { Attune = "SKIP", Pawn = "WARN" } }, before = Command })
+    local ns = LogIn({ saved = { answers = { GnollYoga = "SKIP", OgreMath = "WARN" } }, before = Command })
     screen.click("Warn again")
-    equal(ns.Database:GetAnswer("Attune"), "WARN")
-    equal(screen.getLine("Attune").order, 1)
-    equal(screen.getColor("Attune"), ns.Theme.TEXT)
+    equal(ns.Database:GetAnswer("GnollYoga"), "WARN")
+    equal(screen.getLine("GnollYoga").order, 1)
+    equal(screen.getColor("GnollYoga"), ns.Theme.TEXT)
     equal(screen.has(QUESTION), false)
 end)
 
 test("pointing at an addon tells its longest freeze, and at a column what it is", function()
     LogIn()
-    equal(screen.point("Attune")[2], "Its longest freeze: 2.50 s")
+    equal(screen.point("GnollYoga")[2], "Its longest freeze: 2.50 s")
     equal(#screen.point("Score"), 3)
 end)
 
 test("nothing of the window is created if there was no freeze", function()
     local widgets = screen.count()
-    game.addons = { "!!!SlowBoot", "Attune" }
+    game.addons = { "!!!SlowBoot", "GnollYoga" }
     suite.login()
     game.quiet(QUIET_TIME)
     equal(screen.count(), widgets)
@@ -108,7 +108,7 @@ test("nothing of the window is created if there was no freeze", function()
 end)
 
 test("the command opens it without a freeze, and closes it", function()
-    game.addons = { "!!!SlowBoot", "Attune" }
+    game.addons = { "!!!SlowBoot", "GnollYoga" }
     suite.login()
     game.quiet(QUIET_TIME)
     Command()
@@ -126,31 +126,31 @@ end)
 test("it does not open by itself with the warning off, for a skipped addon, or after a reload", function()
     local quiet = {
         { saved = { isWarningOn = false } },
-        { saved = { answers = { Attune = "SKIP", Pawn = "SKIP" } } },
+        { saved = { answers = { GnollYoga = "SKIP", OgreMath = "SKIP" } } },
         { isReload = true },
     }
     for i, options in ipairs(quiet) do
         game.restart()
         LogIn(options)
-        equal(screen.has("Attune 3.0 s"), false, "case " .. i)
+        equal(screen.has("GnollYoga 3.0 s"), false, "case " .. i)
     end
 end)
 
 test("in combat it waits for the end", function()
     game.isInCombat = true
     LogIn()
-    equal(screen.has("Attune 3.0 s"), false)
+    equal(screen.has("GnollYoga 3.0 s"), false)
     equal(game.memoryCounts, 0)
     game.isInCombat = false
     game.fire("PLAYER_REGEN_ENABLED")
-    equal(screen.has("Attune 3.0 s"), true)
+    equal(screen.has("GnollYoga 3.0 s"), true)
     equal(game.countBusyWidgets(), 0)
 end)
 
 test("the command in the middle of the measure opens it when it ends", function()
     LogIn({ isReload = true, before = Command })
     equal(game.chat, { "SlowBoot is still measuring. The window opens when it ends." })
-    equal(screen.has("Attune 3.0 s"), true)
+    equal(screen.has("GnollYoga 3.0 s"), true)
 end)
 
 test("without the profiler of the game the command says why there is nothing", function()
@@ -162,12 +162,12 @@ test("without the profiler of the game the command says why there is nothing", f
 end)
 
 test("a part that would read 0.0 s is not shown", function()
-    game.addons = { "!!!SlowBoot", "Attune", "Pawn" }
+    game.addons = { "!!!SlowBoot", "GnollYoga", "OgreMath" }
     suite.login()
-    game.frame(100.1, { Attune = 40.1, Pawn = 0.3 })
-    game.frame(2000.2, { Attune = 1000.3 })
+    game.frame(100.1, { GnollYoga = 40.1, OgreMath = 0.3 })
+    game.frame(2000.2, { GnollYoga = 1000.3 })
     game.quiet(QUIET_TIME)
-    equal(screen.has("Attune 1.0 s"), true)
+    equal(screen.has("GnollYoga 1.0 s"), true)
     equal(screen.has("Other addons 0.0 s"), false)
 end)
 
