@@ -12,6 +12,7 @@ local game = {
     now = 5000000, -- an arbitrary moment, in milliseconds
     addons = {}, -- the names of the ones that are installed
     isProfilerOn = true,
+    locale = "enUS",
     memory = {}, -- kilobytes of each addon
     memoryCounts = 0, -- how many times the game counted them
 }
@@ -179,6 +180,10 @@ _G.C_AddOns = {
         return game.addons[index]
     end,
 }
+
+function _G.GetLocale()
+    return game.locale
+end
 
 --- What GetAddOnMemoryUsage answers is from the last time that this was called.
 local countedMemory = {}
