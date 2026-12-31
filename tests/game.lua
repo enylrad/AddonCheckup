@@ -77,6 +77,14 @@ function game.loadAddOn(name, milliseconds)
     game.fire("ADDON_LOADED", name)
 end
 
+--- Has already played for so many frames, as before a /reload: the averages of the game go on after it.
+function game.playedBefore(frames, addons)
+    session.frames = frames
+    for name, taken in pairs(addons) do
+        session.addons[name] = taken * frames
+    end
+end
+
 --- Lets a frame go by that takes so many milliseconds. `addons` is what the game says that each one took of it.
 --- `ahead` is how much of the next one has already gone when the addon hears of this one: the events of a frame come
 --- before its OnUpdate.
