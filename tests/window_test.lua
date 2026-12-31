@@ -104,7 +104,7 @@ test("nothing of the window is created if there was no freeze", function()
     game.quiet(QUIET_TIME)
     equal(screen.count(), widgets)
     equal(game.memoryCounts, 0)
-    equal(game.countBusyWidgets(), 0)
+    equal(game.countBusyWidgets(), suite.ALWAYS_BUSY)
 end)
 
 test("the command opens it without a freeze, and closes it", function()
@@ -144,7 +144,7 @@ test("in combat it waits for the end", function()
     game.isInCombat = false
     game.fire("PLAYER_REGEN_ENABLED")
     equal(screen.has("GnollYoga 3.0 s"), true)
-    equal(game.countBusyWidgets(), 0)
+    equal(game.countBusyWidgets(), suite.ALWAYS_BUSY)
 end)
 
 test("the command in the middle of the measure opens it when it ends", function()

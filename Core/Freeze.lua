@@ -14,9 +14,9 @@
 ------------------------------------------------------------------------------]]
 
 local ADDON_NAME, ns = ...
+local Profiler = ns.Profiler
 
 -- In milliseconds.
-local SLOW_FRAME = 50 -- 20 frames per second: from here on it is noticed
 local QUIET_TIME = 3000 -- without a slow frame, to say that it is over
 local LONGEST_WATCH = 30000 -- for who always plays with slow frames
 
@@ -36,7 +36,6 @@ ns.Freeze = Freeze
 
 local listeners = {}
 local frame = CreateFrame("Frame")
-local names = {}
 local isScreenGone = false
 local watched, quiet = 0, 0 -- milliseconds of the frames so far, and of the ones since the last slow one
 local hadScreen
@@ -57,19 +56,11 @@ end
 
 --- Writes down the last frame, with what each addon took of it.
 local function Record(milliseconds, overall)
-    local profiler, lastTime = C_AddOnProfiler, Enum.AddOnProfilerMetric.LastTime
-    local addons = {}
-    for i = 1, #names do
-        local taken = profiler.GetAddOnMetric(names[i], lastTime)
-        if taken > 0 then
-            addons[names[i]] = taken
-        end
-    end
     Freeze.frames[#Freeze.frames + 1] = {
         milliseconds = milliseconds,
         isBehindScreen = hadScreen,
         overall = overall,
-        addons = addons,
+        addons = Profiler:Read(Enum.AddOnProfilerMetric.LastTime),
     }
 end
 
@@ -79,7 +70,7 @@ local function OnUpdate()
     local overall = profiler.GetOverallMetric(lastTime)
     -- The game does not say how long the first frame was, but it does say what the addons took of it.
     local milliseconds = math.max(profiler.GetApplicationMetric(lastTime), overall)
-    if milliseconds > SLOW_FRAME then
+    if milliseconds > Profiler.SLOW_FRAME then
         Record(milliseconds, overall)
         quiet = 0
     else
@@ -93,9 +84,6 @@ local function OnUpdate()
 end
 
 local function Start()
-    for i = 1, C_AddOns.GetNumAddOns() do
-        names[i] = C_AddOns.GetAddOnName(i)
-    end
     hadScreen = not isScreenGone
     frame:UnregisterEvent("PLAYER_ENTERING_WORLD") -- it also comes with each later loading screen
     frame:SetScript("OnUpdate", OnUpdate)

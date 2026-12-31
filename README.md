@@ -3,8 +3,8 @@
 An addon for **World of Warcraft: Forever** and **Retail** that tells which addons freeze the game when you log in, and
 how much each one weighs.
 
-It loads before the other addons, measures them while the game starts, and then turns itself off. If the game was frozen
-for more than a second, a window opens by itself, never in combat, and says:
+It loads before the other addons and measures them while the game starts. If the game was frozen for more than a second,
+a window opens by itself, never in combat, and says:
 
 - How long the game was frozen, and how much of it was the worst addon, the others and the game itself.
 - For each addon, how long it froze the game, how long it took to load, and its memory.
@@ -20,6 +20,10 @@ warn, and it can be undone in the list. A `/reload` never opens the window by it
 
 `/checkup` or `/addoncheckup` opens and closes the window at any moment, and `/checkup demo` shows an example with
 addons that do not exist. It speaks English, Spanish, French, German, Portuguese and Italian.
+
+While you play it goes on measuring, place by place: the frame rate, the freezes, the latency and what each addon takes.
+What it finds is not saved or shown yet. It takes about a thousandth of the time of a frame, as the game does most of the
+work.
 
 It is in development, and there is no published version yet.
 

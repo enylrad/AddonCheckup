@@ -18,12 +18,16 @@ local game = {
     memory = {}, -- kilobytes of each addon
     metadata = {}, -- { [name] = { [field] = what its TOC says } }
     memoryCounts = 0, -- how many times the game counted them
+    place = { name = "Azeroth", kind = "none", id = 0 }, -- where the character is
+    latency = 40, -- milliseconds to the world
 }
 
 local widgets = {}
 local errors = {}
 -- What the game says of the last frame: { application, overall, addons = { [name] = milliseconds } }.
 local lastFrame = { application = 0, overall = 0, addons = {} }
+-- Milliseconds of each addon since the start, and the frames that they are of.
+local session = { frames = 0, addons = {} }
 
 --- The errors of the addon since the last time, which the game would have shown.
 function game.takeErrors()
@@ -79,6 +83,10 @@ function game.frame(milliseconds, addons, ahead)
         overall = overall + taken
     end
     lastFrame = { application = milliseconds, overall = overall, addons = addons or {} }
+    session.frames = session.frames + 1
+    for name, taken in pairs(addons or {}) do
+        session.addons[name] = (session.addons[name] or 0) + taken
+    end
     game.now = game.now + milliseconds + (ahead or 0)
     for _, widget in ipairs(widgets) do
         if widget.scripts.OnUpdate then
@@ -98,6 +106,16 @@ function game.quiet(milliseconds)
     for _ = 1, milliseconds / SMOOTH_FRAME do
         game.frame(SMOOTH_FRAME)
     end
+end
+
+--- Takes the character through a loading screen to a place, or to another part of the same one.
+function game.travel(place)
+    game.fire("PLAYER_LEAVING_WORLD")
+    game.frame(3000)
+    game.place = place
+    game.fire("PLAYER_ENTERING_WORLD", false, false)
+    game.fire("LOADING_SCREEN_DISABLED")
+    game.frame(2000) -- the last one of the screen, which is told when it is gone
 end
 
 --- How many frames of the addon still wait for an event, or run on every frame of the game.
@@ -147,10 +165,12 @@ end
 
 _G.Enum = {
     AddOnProfilerMetric = {
+        SessionAverageTime = 0,
         LastTime = 3,
     },
 }
 
+local SESSION_AVERAGE = _G.Enum.AddOnProfilerMetric.SessionAverageTime
 local LAST_TIME = _G.Enum.AddOnProfilerMetric.LastTime
 
 _G.C_AddOnProfiler = {
@@ -158,6 +178,9 @@ _G.C_AddOnProfiler = {
         return game.isProfilerOn
     end,
     GetAddOnMetric = function(name, metric)
+        if metric == SESSION_AVERAGE then
+            return (session.addons[name] or 0) / math.max(session.frames, 1)
+        end
         return metric == LAST_TIME and lastFrame.addons[name] or 0
     end,
     GetOverallMetric = function(metric)
@@ -187,6 +210,20 @@ _G.C_AddOns = {
         return (game.metadata[name] or {})[field]
     end,
 }
+
+function _G.GetInstanceInfo()
+    local place = game.place
+    return place.name, place.kind, 0, "", 0, 0, false, place.id
+end
+
+--- Kilobytes in and out, and the milliseconds to the home server and to the world.
+function _G.GetNetStats()
+    return 0, 0, 20, game.latency
+end
+
+function _G.time()
+    return math.floor(game.now / MILLISECONDS_PER_SECOND)
+end
 
 function _G.InCombatLockdown()
     return game.isInCombat

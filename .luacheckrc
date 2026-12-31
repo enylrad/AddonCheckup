@@ -18,8 +18,9 @@ globals = { "SLASH_ADDONCHECKUP1", "SLASH_ADDONCHECKUP2", "SlashCmdList", "Addon
 -- this list in the commit that starts using it, in alphabetical order.
 read_globals = {
     "C_AddOnProfiler", "C_AddOns", "CreateDataProvider", "CreateFrame", "CreateScrollBoxListLinearView", "Enum",
-    "GameTooltip", "GetAddOnMemoryUsage", "GetLocale", "GetTimePreciseSec", "InCombatLockdown", "ScrollBoxConstants",
-    "ScrollUtil", "tinsert", "UIParent", "UISpecialFrames", "UpdateAddOnMemoryUsage",
+    "GameTooltip", "GetAddOnMemoryUsage", "GetInstanceInfo", "GetLocale", "GetNetStats", "GetTimePreciseSec",
+    "InCombatLockdown", "ScrollBoxConstants", "ScrollUtil", "time", "tinsert", "UIParent", "UISpecialFrames",
+    "UpdateAddOnMemoryUsage",
 }
 
 -- The tests put the game in place, and take away what it does not have.

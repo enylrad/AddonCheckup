@@ -16,6 +16,9 @@ end
 local suite = { game = LoadFile("tests/game.lua") }
 suite.screen = LoadFile("tests/widgets.lua")
 
+--- What the addon leaves running: the frame of Play, which is always on.
+suite.ALWAYS_BUSY = 1
+
 local tests = {}
 
 function suite.test(name, run)

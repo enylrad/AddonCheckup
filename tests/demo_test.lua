@@ -73,7 +73,7 @@ test("in combat the example waits for the end", function()
     game.isInCombat = false
     game.fire("PLAYER_REGEN_ENABLED")
     equal(screen.has("MurlocKaraoke"), true)
-    equal(game.countBusyWidgets(), 0)
+    equal(game.countBusyWidgets(), suite.ALWAYS_BUSY)
 end)
 
 test("the example is seen also in a game that does not measure its addons", function()

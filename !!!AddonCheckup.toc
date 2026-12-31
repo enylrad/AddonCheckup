@@ -20,7 +20,9 @@
 ## SavedVariables: AddonCheckupDB
 
 Core\Clock.lua
+Core\Profiler.lua
 Core\Freeze.lua
+Core\Play.lua
 
 Locales\enUS.lua
 Locales\esES.lua
