@@ -12,8 +12,8 @@ local _, ns = ...
 local Database, Filter, Format, Groups, History = ns.Database, ns.Filter, ns.Format, ns.Groups, ns.History
 local L, Pieces, Report, Theme, Tools = ns.L, ns.Pieces, ns.Report, ns.Theme, ns.Tools
 
-local ROW_HEIGHT, ANSWER_HEIGHT, HEADER_HEIGHT = 20, 26, 22
-local MARGIN = 6
+local ANSWER_HEIGHT = 26
+local MARGIN = Pieces.LIST_MARGIN
 local SCROLL_BAR_ROOM = 20
 local GROUP_NAME = "%s %s (%d)" -- the sign, the name and how many addons
 local OPEN_SIGN, CLOSED_SIGN = "-", "+"
@@ -41,47 +41,6 @@ local headers = {}
 local sortedBy = "freeze"
 local biggest -- the longest freeze of a line, which fills it
 local opened = {} -- { [name of a group] = true }
-
-local function AddColor(parent, layer, color)
-    local texture = parent:CreateTexture(nil, layer)
-    texture:SetColorTexture(unpack(color))
-    return texture
-end
-
---- Calls `place` with each column, and how far its sides are from the ones of a line.
-local function ForEachColumn(place)
-    local right = MARGIN
-    for i = #COLUMNS, 1, -1 do
-        local column = COLUMNS[i]
-        if not column.width then
-            break
-        end
-        place(column, nil, right)
-        right = right + column.width
-    end
-    local left = MARGIN
-    for _, column in ipairs(COLUMNS) do
-        if not column.width then
-            place(column, left, right)
-            break
-        end
-        place(column, left, nil)
-        left = left + column.width
-    end
-end
-
---- Puts something in its column, across the whole height of the line.
-local function PlaceInColumn(region, column, left, right)
-    if left then
-        region:SetPoint("LEFT", left, 0)
-    end
-    if right then
-        region:SetPoint("RIGHT", -right, 0)
-    end
-    if column.width then
-        region:SetWidth(column.width)
-    end
-end
 
 --------------------------------------------------------------------------------
 -- The line of an addon
@@ -119,10 +78,6 @@ local function ShowHelp(row)
     GameTooltip:Show()
 end
 
-local function HideHelp()
-    GameTooltip:Hide()
-end
-
 --- Opens or closes a group.
 local function OnRowClick(row)
     local name = row.addon.name
@@ -133,16 +88,16 @@ local function OnRowClick(row)
 end
 
 local function CreateRow(row)
-    row.stripe = AddColor(row, "BACKGROUND", Theme.STRIPE)
+    row.stripe = Pieces:AddColor(row, "BACKGROUND", Theme.STRIPE)
     row.stripe:SetAllPoints()
-    row.fill = AddColor(row, "BORDER", Theme.ROW_FILL)
+    row.fill = Pieces:AddColor(row, "BORDER", Theme.ROW_FILL)
     row.fill:SetPoint("TOPLEFT")
     row.fill:SetPoint("BOTTOMLEFT")
     row.texts = {}
-    ForEachColumn(function(column, left, right)
+    Pieces:ForEachColumn(COLUMNS, MARGIN, function(column, left, right)
         if column.field then
             local text = Pieces:AddText(row, Theme.TEXT_FONT, column.align)
-            PlaceInColumn(text, column, left, right)
+            Pieces:PlaceInColumn(text, column, left, right)
             row.texts[column.field] = text
         end
     end)
@@ -155,7 +110,7 @@ local function CreateRow(row)
     end
     row:SetScript("OnClick", OnRowClick)
     row:SetScript("OnEnter", ShowHelp)
-    row:SetScript("OnLeave", HideHelp)
+    row:SetScript("OnLeave", Pieces.HideHelp)
 end
 
 local function FillRow(row, line)
@@ -202,7 +157,7 @@ local function Answer(line, answer)
 end
 
 local function CreateAnswerRow(row)
-    row.back = AddColor(row, "BACKGROUND", Theme.QUESTION)
+    row.back = Pieces:AddColor(row, "BACKGROUND", Theme.QUESTION)
     row.back:SetAllPoints()
     row.warn = Pieces:AddButton(row, L.SKIP_NO, function()
         Answer(row.line, Database.WARN)
@@ -285,24 +240,9 @@ function List:Show(newSummary)
     self:Refresh()
 end
 
-local function ShowColumnHelp(header)
-    GameTooltip:SetOwner(header, "ANCHOR_TOP")
-    GameTooltip:SetText(L[header.title])
-    local red, green, blue = unpack(Theme.TEXT)
-    for _, key in ipairs(header.help) do
-        GameTooltip:AddLine(L[key], red, green, blue, true)
-    end
-    GameTooltip:Show()
-end
-
 local function AddHeader(parent, column, left, right)
-    local header = CreateFrame("Button", nil, parent)
-    header:SetHeight(HEADER_HEIGHT)
-    PlaceInColumn(header, column, left, right)
-    header.field, header.title, header.help = column.field, column.title, column.help
-    header.label = Pieces:AddText(header, Theme.HEADER_FONT, column.align)
-    header.label:SetPoint(column.align)
-    header.label:SetText(L[column.title])
+    local header = Pieces:AddHeader(parent, column, left, right)
+    header.field = column.field
     header.arrow = header:CreateTexture(nil, "ARTWORK")
     header.arrow:SetAtlas(Theme.SORT_ARROW, true)
     local side = column.align == "LEFT" and "RIGHT" or "LEFT"
@@ -313,10 +253,6 @@ local function AddHeader(parent, column, left, right)
             sortedBy = column.field
             List:Refresh()
         end)
-    end
-    if column.help then
-        header:SetScript("OnEnter", ShowColumnHelp)
-        header:SetScript("OnLeave", HideHelp)
     end
     headers[#headers + 1] = header
 end
@@ -342,8 +278,8 @@ function List:Create(parent, onAddonsSeen)
     local top = CreateFrame("Frame", nil, parent)
     top:SetPoint("TOPLEFT", MARGIN, 0)
     top:SetPoint("TOPRIGHT", -SCROLL_BAR_ROOM, 0)
-    top:SetHeight(HEADER_HEIGHT)
-    ForEachColumn(function(column, left, right)
+    top:SetHeight(Pieces.HEADER_HEIGHT)
+    Pieces:ForEachColumn(COLUMNS, MARGIN, function(column, left, right)
         AddHeader(top, column, left, right)
     end)
 
@@ -356,7 +292,7 @@ function List:Create(parent, onAddonsSeen)
 
     local view = CreateScrollBoxListLinearView()
     view:SetElementExtentCalculator(function(_, line)
-        return line.isAnswer and ANSWER_HEIGHT or ROW_HEIGHT
+        return line.isAnswer and ANSWER_HEIGHT or Pieces.ROW_HEIGHT
     end)
     view:SetElementFactory(function(factory, line)
         if line.isAnswer then
