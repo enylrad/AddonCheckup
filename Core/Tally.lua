@@ -21,7 +21,7 @@ function Tally.New()
     return { seconds = 0, frames = 0, overall = 0, costs = {}, secondsByRate = {} }
 end
 
---- @param averages table { frame, values }: the averages that the game has since the login, and how many frames went by
+--- @param averages table { frames, values }: the average of each addon since the login, and of how many frames it is
 function Tally.Start(tally, averages)
     tally.before = tally.before or averages
 end
@@ -34,7 +34,7 @@ function Tally.Stop(tally, averages)
     end
     tally.before = nil
     for name, average in pairs(averages.values) do
-        local taken = average * averages.frame - (before.values[name] or 0) * before.frame
+        local taken = average * averages.frames - (before.values[name] or 0) * before.frames
         costs[name] = (costs[name] or 0) + math.max(taken, 0)
     end
 end

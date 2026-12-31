@@ -38,7 +38,7 @@ local listeners = {}
 local place -- the one where the player is: see Play:OnPlaceFinished
 local fight -- the one of the boss that is going on, also behind a loading screen
 local isBehindScreen = true
-local frameCount = 0 -- since the login, as the averages of the game are since then
+local frameCount = 0 -- since the login, as the average of all the addons is since then
 local usual = SHORTEST_USUAL -- milliseconds of a frame
 local secondTime, secondFrames -- of the second that is going on
 local rateSum, rateCount -- of the point of the line that is not complete yet
@@ -104,8 +104,16 @@ local function FinishPlace(memory)
     end
 end
 
+--- The game shares out the time of each addon among more frames than the ones that went by, and does not say how many.
+--- But the average of all of them together is of the ones that went by, and it has to be the same time.
 local function ReadAverages()
-    return { frame = frameCount, values = Profiler:Read(Enum.AddOnProfilerMetric.SessionAverageTime) }
+    local metric = Enum.AddOnProfilerMetric.SessionAverageTime
+    local values, sum = Profiler:Read(metric), 0
+    for _, average in pairs(values) do
+        sum = sum + average
+    end
+    local total = C_AddOnProfiler.GetOverallMetric(metric) * frameCount
+    return { frames = sum > 0 and total / sum or frameCount, values = values }
 end
 
 --------------------------------------------------------------------------------

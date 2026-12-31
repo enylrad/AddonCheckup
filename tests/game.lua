@@ -7,6 +7,8 @@
 ------------------------------------------------------------------------------]]
 
 local MILLISECONDS_PER_SECOND = 1000
+-- The average of an addon since the login is of more frames than the one of all of them: see docs/KNOWLEDGE.md.
+local UNSEEN_FRAMES = 780
 
 local game = {
     now = 5000000, -- an arbitrary moment, in milliseconds
@@ -200,11 +202,19 @@ _G.C_AddOnProfiler = {
     GetAddOnMetric = function(name, metric)
         if metric == SESSION_AVERAGE or metric == ENCOUNTER_AVERAGE then
             local stretch = metric == SESSION_AVERAGE and session or encounter
-            return (stretch.addons[name] or 0) / math.max(stretch.frames, 1)
+            local unseen = metric == SESSION_AVERAGE and UNSEEN_FRAMES or 0
+            return (stretch.addons[name] or 0) / math.max(stretch.frames + unseen, 1)
         end
         return metric == LAST_TIME and lastFrame.addons[name] or 0
     end,
     GetOverallMetric = function(metric)
+        if metric == SESSION_AVERAGE then
+            local sum = 0
+            for _, taken in pairs(session.addons) do
+                sum = sum + taken
+            end
+            return sum / math.max(session.frames, 1)
+        end
         return metric == LAST_TIME and lastFrame.overall or 0
     end,
     GetApplicationMetric = function(metric)
