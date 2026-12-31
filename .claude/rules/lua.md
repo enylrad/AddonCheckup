@@ -24,8 +24,8 @@ paths:
 ## It weighs nothing
 
 - No library, and no event or `OnUpdate` left once the measure of the login is over, except the ones of `Core/Play.lua`.
-- In each frame, `Core/Play.lua` only adds up. It asks for every addon only in a slow frame, and when a place, a combat or
-  a boss begins and ends.
+- In each frame, `Core/Play.lua` only adds up. It asks for every addon only in a slow frame, and when a place, a combat
+  or a boss begins and ends.
 - The window is created only when it is going to be seen.
 - What stops the game, such as counting the memory, is only done when somebody is going to read it, or behind the
   loading screen of a dungeon or a raid.
